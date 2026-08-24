@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -207,7 +207,10 @@ function AuthPage() {
         )}
 
         <p className="text-center font-mono text-[10px] leading-relaxed tracking-wide text-ink-faint">
-          Educational reference only — not medical advice.
+          Educational reference only — not medical advice.{" "}
+          <Link to="/privacy" className="underline underline-offset-2">
+            Privacy policy
+          </Link>
         </p>
       </div>
     </DetailShell>

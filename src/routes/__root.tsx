@@ -94,13 +94,44 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "theme-color", content: "#0D9488" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { name: "apple-mobile-web-app-title", content: "neoviv" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "32x32",
+        href: "/icons/favicon-32.png",
+      },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      {
+        rel: "apple-touch-startup-image",
+        href: "/splash/launch-1290x2796.png",
+        media:
+          "(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)",
+      },
+      {
+        rel: "apple-touch-startup-image",
+        href: "/splash/launch-1179x2556.png",
+        media:
+          "(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)",
+      },
+      {
+        rel: "apple-touch-startup-image",
+        href: "/splash/launch-1170x2532.png",
+        media:
+          "(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)",
+      },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",
@@ -126,7 +157,59 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        {/* Branded launch screen: SSR'd inline so it paints before any CSS/JS
+            loads (also the cold-start view inside the native shell).
+            RootComponent fades and removes it after hydration. */}
+        <div
+          id="launch-splash"
+          aria-hidden="true"
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "#FCFAF7",
+            transition: "opacity 320ms ease",
+          }}
+        >
+          <svg
+            width="52"
+            height="60"
+            viewBox="0 0 24 28"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 1C12 1 22 14.5 22 19.5C22 24.19 17.52 27.5 12 27.5C6.48 27.5 2 24.19 2 19.5C2 14.5 12 1 12 1Z"
+              fill="url(#launchdrop)"
+            />
+            <defs>
+              <linearGradient
+                id="launchdrop"
+                x1="4"
+                y1="2"
+                x2="20"
+                y2="27"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stopColor="#8FE0D4" />
+                <stop offset="0.55" stopColor="#16B0A2" />
+                <stop offset="1" stopColor="#0A6A63" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
         {children}
+        {/* Failsafe: if hydration ever fails or stalls, still dismiss the
+            launch splash so users never stare at a frozen drop. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "setTimeout(function(){var s=document.getElementById('launch-splash');if(s){s.style.opacity='0';setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},360)}},3500)",
+          }}
+        />
         <Scripts />
       </body>
     </html>
@@ -135,6 +218,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // Fade out the branded launch splash once the app has hydrated.
+  useEffect(() => {
+    const splash = document.getElementById("launch-splash");
+    if (!splash) return;
+    splash.style.opacity = "0";
+    const timer = window.setTimeout(() => splash.remove(), 360);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

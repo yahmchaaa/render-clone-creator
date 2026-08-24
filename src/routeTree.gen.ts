@@ -15,6 +15,7 @@ import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as InfusionsRouteImport } from './routes/infusions'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as ApiDroppyRouteImport } from './routes/api/droppy'
 import { Route as LibraryIndexRouteImport } from './routes/library.index'
@@ -51,6 +52,11 @@ const MembershipRoute = MembershipRouteImport.update({
   path: '/membership',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
@@ -84,6 +90,7 @@ export interface FileRoutesByFullPath {
   '/infusions': typeof InfusionsRoute
   '/library': typeof LibraryRouteWithChildren
   '/membership': typeof MembershipRoute
+  '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
   '/api/droppy': typeof ApiDroppyRoute
   '/library/$category': typeof LibraryCategoryRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByTo {
   '/glossary': typeof GlossaryRoute
   '/infusions': typeof InfusionsRoute
   '/membership': typeof MembershipRoute
+  '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
   '/api/droppy': typeof ApiDroppyRoute
   '/library/$category': typeof LibraryCategoryRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/infusions': typeof InfusionsRoute
   '/library': typeof LibraryRouteWithChildren
   '/membership': typeof MembershipRoute
+  '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
   '/api/droppy': typeof ApiDroppyRoute
   '/library/$category': typeof LibraryCategoryRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
     | '/infusions'
     | '/library'
     | '/membership'
+    | '/privacy'
     | '/saved'
     | '/api/droppy'
     | '/library/$category'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/infusions'
     | '/membership'
+    | '/privacy'
     | '/saved'
     | '/api/droppy'
     | '/library/$category'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/infusions'
     | '/library'
     | '/membership'
+    | '/privacy'
     | '/saved'
     | '/api/droppy'
     | '/library/$category'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   InfusionsRoute: typeof InfusionsRoute
   LibraryRoute: typeof LibraryRouteWithChildren
   MembershipRoute: typeof MembershipRoute
+  PrivacyRoute: typeof PrivacyRoute
   SavedRoute: typeof SavedRoute
   ApiDroppyRoute: typeof ApiDroppyRoute
   PeptideCodeRoute: typeof PeptideCodeRoute
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       path: '/membership'
       fullPath: '/membership'
       preLoaderRoute: typeof MembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/saved': {
@@ -271,6 +291,7 @@ const rootRouteChildren: RootRouteChildren = {
   InfusionsRoute: InfusionsRoute,
   LibraryRoute: LibraryRouteWithChildren,
   MembershipRoute: MembershipRoute,
+  PrivacyRoute: PrivacyRoute,
   SavedRoute: SavedRoute,
   ApiDroppyRoute: ApiDroppyRoute,
   PeptideCodeRoute: PeptideCodeRoute,

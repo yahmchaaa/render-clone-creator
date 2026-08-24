@@ -1,9 +1,21 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { BadgeCheck, LibraryBig, Loader2, Sparkles } from "lucide-react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import {
+  BadgeCheck,
+  BadgePercent,
+  CalendarCheck,
+  Loader2,
+  LogOut,
+  Mail,
+  Sparkles,
+  Trash2,
+} from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
+import { deleteAccount } from "@/lib/account.functions";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth";
 import { createCheckoutSession } from "@/lib/billing.functions";
 import {
   MEMBERSHIP_PERKS,
@@ -13,7 +25,7 @@ import {
 import { BILLING_LIVE, useMembership } from "@/lib/membership";
 
 /** Icon order matches MEMBERSHIP_PERKS in @/lib/data. */
-const PERK_ICONS = [LibraryBig, DropIcon, Sparkles, BadgeCheck];
+const PERK_ICONS = [BadgePercent, Sparkles, Mail, CalendarCheck];
 
 export const Route = createFileRoute("/membership")({
   head: () => ({
@@ -22,13 +34,13 @@ export const Route = createFileRoute("/membership")({
       {
         name: "description",
         content:
-          "Go limitless: every peptide profile and drip deep-dive. 3-day free trial, then $4.99/mo. Cancel anytime.",
+          "The neoviv deals club: 30% off your first drip, member-only infusion pricing, and the Drop newsletter. 3-day free trial, then $4.99/mo.",
       },
       { property: "og:title", content: "Membership — neoviv" },
       {
         property: "og:description",
         content:
-          "Go limitless: every peptide profile and drip deep-dive. 3-day free trial, then $4.99/mo. Cancel anytime.",
+          "The neoviv deals club: 30% off your first drip, member-only infusion pricing, and the Drop newsletter. 3-day free trial, then $4.99/mo.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -70,11 +82,11 @@ function Membership() {
             <span>neoviv membership</span>
           </Eyebrow>
           <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
-            Go limitless
+            Member drip deals
           </h1>
           <p className="text-sm leading-relaxed text-ink-soft">
-            Every profile, every drip deep-dive, every answer from Droppy — the
-            whole guide, unlocked.
+            The whole guide — every profile, every drip deep-dive, Droppy —
+            stays free, always. Membership is the deals club.
           </p>
         </header>
 
@@ -109,7 +121,7 @@ function Membership() {
           <p className="inline-block rounded-full border border-teal-300/60 bg-paper-raised px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-teal-700">
             {BILLING_LIVE
               ? `${MEMBERSHIP_TRIAL_DAYS}-day free trial`
-              : "Early access — everything free"}
+              : "Early access — deals on us"}
           </p>
           <p className="font-display text-4xl font-bold tracking-tight text-ink">
             {BILLING_LIVE ? (
@@ -126,7 +138,7 @@ function Membership() {
           <p className="text-xs leading-snug text-ink-soft">
             {BILLING_LIVE
               ? `Free for ${MEMBERSHIP_TRIAL_DAYS} days, then ${MEMBERSHIP_PRICE}/mo. Cancel anytime — no emails, no phone calls.`
-              : `The full guide is free while we're in early access. Membership (${MEMBERSHIP_PRICE}/mo after a ${MEMBERSHIP_TRIAL_DAYS}-day trial) starts when we launch publicly.`}
+              : `Everything's free while we're in early access — deals included. Membership (${MEMBERSHIP_PRICE}/mo after a ${MEMBERSHIP_TRIAL_DAYS}-day trial) starts at public launch. The library and drip menu stay free either way.`}
           </p>
 
           {membership.isMember ? (
@@ -139,10 +151,10 @@ function Membership() {
                 {!BILLING_LIVE
                   ? "Everything's unlocked during early access."
                   : membership.status === "trialing" && membership.trialEndsAt
-                  ? `Trial ends ${new Date(membership.trialEndsAt).toLocaleDateString()}`
-                  : membership.currentPeriodEnd
-                    ? `Renews ${new Date(membership.currentPeriodEnd).toLocaleDateString()}`
-                    : "Full access active"}
+                    ? `Trial ends ${new Date(membership.trialEndsAt).toLocaleDateString()}`
+                    : membership.currentPeriodEnd
+                      ? `Renews ${new Date(membership.currentPeriodEnd).toLocaleDateString()}`
+                      : "Full access active"}
               </p>
             </div>
           ) : membership.status === "anonymous" ? (
@@ -178,11 +190,86 @@ function Membership() {
           )}
         </section>
 
+        <AccountSection />
+
         <p className="text-center font-mono text-[11px] leading-relaxed tracking-wide text-ink-faint">
           Educational reference only — not medical advice. IV therapy is
-          provided separately by NeoViv's licensed nurses.
+          provided separately by NeoViv's licensed nurses.{" "}
+          <Link to="/privacy" className="underline underline-offset-2">
+            Privacy policy
+          </Link>
         </p>
       </div>
     </DetailShell>
+  );
+}
+
+/** Signed-in account controls: sign out + self-serve deletion (App Store 5.1.1(v)). */
+function AccountSection() {
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  const [deleting, setDeleting] = useState(false);
+
+  if (loading || !user) return null;
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    toast.success("Signed out — see you soon.");
+    void navigate({ to: "/" });
+  };
+
+  const onDelete = async () => {
+    if (deleting) return;
+    const confirmed = window.confirm(
+      "Delete your neoviv account for good? Your sign-in and membership record are removed permanently. Saved profiles on this device stay until you clear them.",
+    );
+    if (!confirmed) return;
+    setDeleting(true);
+    try {
+      await deleteAccount({ data: undefined });
+      await supabase.auth.signOut();
+      toast.success("Account deleted. Take care!");
+      void navigate({ to: "/" });
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Couldn't delete your account — try again.",
+      );
+      setDeleting(false);
+    }
+  };
+
+  return (
+    <section
+      aria-label="Account"
+      className="space-y-3 rounded-2xl border border-line bg-paper-raised p-4 shadow-sm"
+    >
+      <Eyebrow>Account</Eyebrow>
+      <p className="truncate text-sm font-semibold text-ink">{user.email}</p>
+      <div className="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          onClick={() => void signOut()}
+          className="pressable flex items-center justify-center gap-1.5 rounded-xl border border-line bg-paper px-3 py-2.5 text-xs font-semibold text-ink-soft transition-colors hover:text-ink"
+        >
+          <LogOut className="size-3.5" />
+          Sign out
+        </button>
+        <button
+          type="button"
+          onClick={() => void onDelete()}
+          disabled={deleting}
+          className="pressable flex items-center justify-center gap-1.5 rounded-xl border border-line bg-paper px-3 py-2.5 text-xs font-semibold text-ink-soft transition-colors hover:border-red-300 hover:text-red-600 disabled:opacity-50"
+        >
+          {deleting ? (
+            <Loader2 className="size-3.5 animate-spin" />
+          ) : (
+            <Trash2 className="size-3.5" />
+          )}
+          Delete account
+        </button>
+      </div>
+    </section>
   );
 }

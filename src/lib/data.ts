@@ -974,6 +974,7 @@ export function categoryCount(category: string): number {
 /* ---- NeoViv IV therapy (the service behind this guide) ---- */
 
 export const NEOVIV_URL = "https://neoviv.app";
+export const SUPPORT_EMAIL = "support@neoviv.app";
 
 export const INFUSION_INTRO =
   "An IV (intravenous) infusion delivers fluids, electrolytes, and vitamins directly into the bloodstream through a small drip — the same delivery method hospitals rely on, adapted by NeoViv into a calm, concierge wellness visit.";
@@ -1044,27 +1045,31 @@ export const INFUSION_SAFETY_NOTE =
 export const MEMBERSHIP_PRICE = "$4.99";
 export const MEMBERSHIP_TRIAL_DAYS = 3;
 
-/** Order pairs with the icon list on the Membership screen. */
+/**
+ * Order pairs with the icon list on the Membership screen. Membership is the
+ * deals tier only — the guide itself (library, profiles, drip menu,
+ * deep-dives, glossary, Droppy) is free for everyone, always.
+ */
 export const MEMBERSHIP_PERKS: InfusionPoint[] = [
   {
-    title: "Every full profile",
+    title: "30% off your first drip",
     detail:
-      "Research summaries and studied uses for all 40+ peptides in the library — no locks.",
+      "Members get launch pricing on their first NeoViv infusion — code NEODROP30 at booking.",
   },
   {
-    title: "Drip deep-dives",
+    title: "Members-only drip pricing",
     detail:
-      "Longer, plain-language guides on recovery, energy, glow, and reset infusions.",
+      "Monthly deals on recovery, energy, glow, and reset infusions across South Florida.",
   },
   {
-    title: "Droppy, your sidekick",
+    title: "The Drop newsletter",
     detail:
-      "The AI guide that knows the whole library and answers in plain language.",
+      "New drips, fresh research in plain language, and member deals — first, in your inbox.",
   },
   {
-    title: "New drops monthly",
+    title: "Priority booking",
     detail:
-      "Fresh profiles and guides as the research conversation moves.",
+      "First dibs on weekend, event, and group slots when the schedule fills up.",
   },
 ];
 
