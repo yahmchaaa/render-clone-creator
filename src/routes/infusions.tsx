@@ -7,7 +7,6 @@ import {
   ChevronDown,
   Clock3,
   Dumbbell,
-  Lock,
   MapPin,
   Plus,
   RotateCcw,
@@ -32,7 +31,7 @@ import {
   NEOVIV_URL,
   type InfusionType,
 } from "@/lib/data";
-import { useMembership } from "@/lib/membership";
+import { BILLING_LIVE, useMembership } from "@/lib/membership";
 import { cn } from "@/lib/utils";
 
 /** Icon order matches INFUSION_PILLARS / INFUSION_STEPS in @/lib/data. */
@@ -392,92 +391,76 @@ function Infusions() {
 
         <section aria-labelledby="drip-guides" className="space-y-2.5">
           <Eyebrow>
-            <span id="drip-guides">Members · Drip deep-dives</span>
+            <span id="drip-guides">Drip deep-dives</span>
           </Eyebrow>
 
-          {membership.isMember ? (
-            <div className="space-y-2.5">
-              {DRIP_GUIDES.map((g) => {
-                const open = openGuide === g.slug;
-                return (
-                  <article
-                    key={g.slug}
-                    className="rounded-2xl border border-line bg-paper-raised shadow-sm"
+          <div className="space-y-2.5">
+            {DRIP_GUIDES.map((g) => {
+              const open = openGuide === g.slug;
+              return (
+                <article
+                  key={g.slug}
+                  className="rounded-2xl border border-line bg-paper-raised shadow-sm"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenGuide(open ? null : g.slug)}
+                    aria-expanded={open}
+                    className="flex w-full items-start gap-3 p-3.5 text-left"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setOpenGuide(open ? null : g.slug)}
-                      aria-expanded={open}
-                      className="flex w-full items-start gap-3 p-3.5 text-left"
-                    >
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-bold text-ink">
-                          {g.title}
-                        </span>
-                        <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
-                          {g.teaser}
-                        </span>
-                        <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
-                          {g.minutes}
-                        </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-bold text-ink">
+                        {g.title}
                       </span>
-                      <ChevronDown
-                        className={cn(
-                          "mt-0.5 size-4 flex-none text-teal-700 transition-transform",
-                          open && "rotate-180",
-                        )}
-                      />
-                    </button>
-                    {open && (
-                      <div className="space-y-3 border-t border-line px-3.5 py-3.5">
-                        {g.sections.map((s) => (
-                          <div key={s.heading}>
-                            <h2 className="text-sm font-bold text-ink">
-                              {s.heading}
-                            </h2>
-                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-                              {s.body}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          ) : membership.status === "loading" ? (
-            <div
-              className="h-44 animate-pulse rounded-2xl bg-muted"
-              aria-hidden="true"
-            />
-          ) : (
-            <div className="space-y-2.5">
-              <div className="grid grid-cols-2 gap-2.5">
-                {DRIP_GUIDES.map((g) => (
-                  <div
-                    key={g.slug}
-                    className="rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm"
-                  >
-                    <Lock className="size-3.5 text-ink-faint" />
-                    <p className="mt-2 text-sm leading-tight font-bold text-ink">
-                      {g.title}
-                    </p>
-                    <p className="mt-1 line-clamp-2 text-xs leading-snug text-ink-soft">
-                      {g.teaser}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <MemberGate
-                title="Drip deep-dives are members-only"
-                blurb="Recovery, NAD+ energy, glow, and the morning-after reset — full guides, free for 3 days."
-              />
-            </div>
-          )}
+                      <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
+                        {g.teaser}
+                      </span>
+                      <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+                        {g.minutes}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "mt-0.5 size-4 flex-none text-teal-700 transition-transform",
+                        open && "rotate-180",
+                      )}
+                    />
+                  </button>
+                  {open && (
+                    <div className="space-y-3 border-t border-line px-3.5 py-3.5">
+                      {g.sections.map((s) => (
+                        <div key={s.heading}>
+                          <h2 className="text-sm font-bold text-ink">
+                            {s.heading}
+                          </h2>
+                          <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                            {s.body}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
         </section>
 
-        <InfusionOffer />
+        {/* Deals tier — the only thing membership ever gates. The guide
+            itself (library, profiles, drip menu, deep-dives) stays free. */}
+        {!BILLING_LIVE || membership.isMember ? (
+          <InfusionOffer />
+        ) : membership.status === "loading" ? (
+          <div
+            className="h-44 animate-pulse rounded-2xl bg-muted"
+            aria-hidden="true"
+          />
+        ) : (
+          <MemberGate
+            title="Drip deals are a member perk"
+            blurb="Members get 30% off their first NeoViv infusion, member-only drip pricing, and the Drop newsletter."
+          />
+        )}
 
         <div className="space-y-3 rounded-2xl border border-teal-300/60 bg-teal-tint p-4">
           <div className="flex items-center gap-1.5 font-display text-lg font-bold tracking-tight text-ink">

@@ -23,7 +23,7 @@ export function MemberGate({
       </p>
       <p className="text-sm leading-snug text-ink-soft">
         {blurb ??
-          "Members get the full field guide — every peptide profile and drip deep-dive."}
+          "Members get 30% off their first drip, member-only pricing, and the Drop newsletter."}
       </p>
       <Link
         to="/membership"
