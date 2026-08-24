@@ -46,7 +46,7 @@ function Membership() {
     setBusy(true);
     try {
       const { url } = (await createCheckoutSession({
-        data: {},
+        data: undefined,
       })) as { url: string };
       window.location.href = url;
     } catch (error) {

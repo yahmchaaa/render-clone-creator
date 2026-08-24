@@ -139,3 +139,37 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Droppy markdown bubbles (no typography plugin in this project) */
+.droppy-md {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--color-ink, inherit);
+}
+.droppy-md p {
+  margin: 0 0 0.5rem;
+}
+.droppy-md p:last-child {
+  margin-bottom: 0;
+}
+.droppy-md ul,
+.droppy-md ol {
+  margin: 0.25rem 0 0.5rem;
+  padding-left: 1.1rem;
+}
+.droppy-md ul {
+  list-style: disc;
+}
+.droppy-md ol {
+  list-style: decimal;
+}
+.droppy-md li {
+  margin-bottom: 0.15rem;
+}
+.droppy-md strong {
+  font-weight: 700;
+}
+.droppy-md a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

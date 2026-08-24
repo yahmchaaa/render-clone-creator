@@ -107,7 +107,7 @@ export function Droppy() {
                   {m.role === "user" ? (
                     text
                   ) : (
-                    <div className="prose prose-sm prose-neutral max-w-none">
+                    <div className="droppy-md">
                       <ReactMarkdown>{text}</ReactMarkdown>
                     </div>
                   )}
