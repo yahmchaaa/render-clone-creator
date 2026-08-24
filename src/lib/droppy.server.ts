@@ -31,6 +31,9 @@ ${catalog}
 Glossary:
 ${terms}
 
+Drip menu (US-market IV infusion types — free in the app, explain them freely):
+${drips}
+
 Drip deep-dive guides (members-only in the app — describe them, don't reproduce them):
 ${guides}`;
 }
