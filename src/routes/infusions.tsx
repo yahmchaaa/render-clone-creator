@@ -14,6 +14,7 @@ import {
 import { useState } from "react";
 import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
+import { InfusionOffer } from "@/components/neoviv/InfusionOffer";
 import { MemberGate } from "@/components/neoviv/MemberGate";
 import {
   DRIP_GUIDES,
