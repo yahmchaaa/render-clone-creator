@@ -970,3 +970,71 @@ export function getByCategory(category: string): Peptide[] {
 export function categoryCount(category: string): number {
   return getByCategory(category).length;
 }
+
+/* ---- NeoViv IV therapy (the service behind this guide) ---- */
+
+export const NEOVIV_URL = "https://neoviv.app";
+
+export const INFUSION_INTRO =
+  "An IV (intravenous) infusion delivers fluids, electrolytes, and vitamins directly into the bloodstream through a small drip — the same delivery method hospitals rely on, adapted by NeoViv into a calm, concierge wellness visit.";
+
+export interface InfusionPoint {
+  title: string;
+  detail: string;
+}
+
+/** Order pairs with the icon list on the Infusions screen. */
+export const INFUSION_BENEFITS: InfusionPoint[] = [
+  {
+    title: "Rapid hydration",
+    detail:
+      "Fluids reach the bloodstream immediately — rehydrating far faster than drinking water alone when you're already depleted.",
+  },
+  {
+    title: "Full absorption",
+    detail:
+      "Digestion breaks down much of an oral supplement. IV delivery bypasses the gut, so close to 100% of each nutrient stays available.",
+  },
+  {
+    title: "Natural energy",
+    detail:
+      "B-vitamins and amino blends support the body's own energy production — no caffeine spike, no crash.",
+  },
+  {
+    title: "Faster recovery",
+    detail:
+      "Electrolytes and antioxidants replenish what training, heat, and long South Florida days take out of you.",
+  },
+  {
+    title: "Immune support",
+    detail:
+      "Vitamin C, zinc, and other micronutrients play well-documented roles in normal immune function.",
+  },
+  {
+    title: "Travel & events",
+    detail:
+      "A favorite before and after flights, festivals, and race weekends — when you need to feel right on a schedule.",
+  },
+];
+
+/** Order pairs with the icon list on the Infusions screen. */
+export const INFUSION_STEPS: InfusionPoint[] = [
+  {
+    title: "Book online",
+    detail:
+      "Choose a treatment and a time at neoviv.app. A short health review makes sure the drip is a good fit.",
+  },
+  {
+    title: "A nurse comes to you",
+    detail:
+      "A licensed NeoViv nurse arrives at your home, hotel, office, gym, or event — anywhere across South Florida.",
+  },
+  {
+    title: "Relax for 45–60 min",
+    detail:
+      "The drip runs while you rest, work, or get ready. Most people step straight back into their day.",
+  },
+];
+
+export const INFUSION_SAFETY_NOTE =
+  "Every NeoViv infusion is administered by a licensed nurse after a health review. This page is educational, not medical advice — talk to a qualified clinician about what's right for you.";
