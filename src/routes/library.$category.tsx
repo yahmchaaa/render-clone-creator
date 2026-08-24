@@ -54,8 +54,8 @@ function CategoryList() {
           </h1>
         </div>
         <div className="space-y-2.5">
-          {peptides.map((p) => (
-            <PeptideRow key={p.code} peptide={p} />
+          {peptides.map((p, i) => (
+            <PeptideRow key={p.code} peptide={p} index={i} />
           ))}
         </div>
       </div>
