@@ -202,6 +202,14 @@ function RootShell({ children }: { children: ReactNode }) {
           </svg>
         </div>
         {children}
+        {/* Failsafe: if hydration ever fails or stalls, still dismiss the
+            launch splash so users never stare at a frozen drop. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "setTimeout(function(){var s=document.getElementById('launch-splash');if(s){s.style.opacity='0';setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},360)}},3500)",
+          }}
+        />
         <Scripts />
       </body>
     </html>
