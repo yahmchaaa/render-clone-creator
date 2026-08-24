@@ -11,16 +11,19 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-import { useState } from "react";
-import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
+import { useMemo, useState } from "react";
+import { DetailShell, Eyebrow, LoadMore } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
 import { InfusionOffer } from "@/components/neoviv/InfusionOffer";
 import { MemberGate } from "@/components/neoviv/MemberGate";
+import { usePaged } from "@/hooks/use-paged";
 import {
   DRIP_GUIDES,
   INFUSION_PILLARS,
   INFUSION_SAFETY_NOTE,
   INFUSION_STEPS,
+  INFUSION_TYPE_CATEGORIES,
+  INFUSION_TYPES,
   NEOVIV_URL,
 } from "@/lib/data";
 import { useMembership } from "@/lib/membership";
