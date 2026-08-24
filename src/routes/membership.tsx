@@ -107,15 +107,26 @@ function Membership() {
           className="space-y-4 rounded-2xl border border-teal-300/60 bg-teal-tint p-5 text-center shadow-sm"
         >
           <p className="inline-block rounded-full border border-teal-300/60 bg-paper-raised px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-teal-700">
-            {MEMBERSHIP_TRIAL_DAYS}-day free trial
+            {BILLING_LIVE
+              ? `${MEMBERSHIP_TRIAL_DAYS}-day free trial`
+              : "Early access — everything free"}
           </p>
           <p className="font-display text-4xl font-bold tracking-tight text-ink">
-            {MEMBERSHIP_PRICE}
-            <span className="text-base font-semibold text-ink-soft">/mo</span>
+            {BILLING_LIVE ? (
+              <>
+                {MEMBERSHIP_PRICE}
+                <span className="text-base font-semibold text-ink-soft">
+                  /mo
+                </span>
+              </>
+            ) : (
+              "Free"
+            )}
           </p>
           <p className="text-xs leading-snug text-ink-soft">
-            Free for {MEMBERSHIP_TRIAL_DAYS} days, then {MEMBERSHIP_PRICE}/mo.
-            Cancel anytime — no emails, no phone calls.
+            {BILLING_LIVE
+              ? `Free for ${MEMBERSHIP_TRIAL_DAYS} days, then ${MEMBERSHIP_PRICE}/mo. Cancel anytime — no emails, no phone calls.`
+              : `The full guide is free while we're in early access. Membership (${MEMBERSHIP_PRICE}/mo after a ${MEMBERSHIP_TRIAL_DAYS}-day trial) starts when we launch publicly.`}
           </p>
 
           {membership.isMember ? (
@@ -125,7 +136,9 @@ function Membership() {
                 You're a member
               </p>
               <p className="text-xs text-ink-soft">
-                {membership.status === "trialing" && membership.trialEndsAt
+                {!BILLING_LIVE
+                  ? "Everything's unlocked during early access."
+                  : membership.status === "trialing" && membership.trialEndsAt
                   ? `Trial ends ${new Date(membership.trialEndsAt).toLocaleDateString()}`
                   : membership.currentPeriodEnd
                     ? `Renews ${new Date(membership.currentPeriodEnd).toLocaleDateString()}`
