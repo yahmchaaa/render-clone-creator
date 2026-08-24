@@ -1248,8 +1248,8 @@ export const INFUSION_TYPES: InfusionType[] = [
     tagline:
       "The coenzyme your cells use to make energy — slow-dripped, because fast isn't the point.",
     whatItDoes:
-      "NAD+ sits at the center of how cells turn food into ATP, your energy currency — and levels naturally decline with age. Oral NAD+ is largely broken down in digestion, which is why clinics infuse it. Sessions run slow (one to two hours) because a fast drip can cause temporary flushing or nausea. People commonly describe clearer energy and focus building over the days after; broader longevity research is active but still early.",
-    goodFor: ["Deep energy", "Focus blocks", "Longevity-curious"],
+      "NAD+ sits at the center of how cells turn food into ATP, your energy currency — and levels naturally decline with age, which is why oral precursors like NMN and NR became supplement staples. IV NAD+ skips digestion entirely (oral NAD+ is largely broken down before it lands). Sessions run slow, one to two hours, because a fast drip can cause temporary flushing, chest pressure, or nausea — nurses pace it to how you feel, and clinics often schedule it as a short series rather than a one-off. People commonly describe clearer energy and focus building over the days after; broader longevity research is active but still early.",
+    goodFor: ["Deep energy", "Focus blocks", "Longevity-curious", "Series programs"],
   },
   {
     slug: "b12-energy",
