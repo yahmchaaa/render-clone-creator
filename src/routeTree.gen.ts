@@ -10,33 +10,111 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GlossaryRouteImport } from './routes/glossary'
+import { Route as LibraryRouteImport } from './routes/library'
+import { Route as SavedRouteImport } from './routes/saved'
+import { Route as LibraryIndexRouteImport } from './routes/library.index'
+import { Route as LibraryCategoryRouteImport } from './routes/library.$category'
+import { Route as PeptideCodeRouteImport } from './routes/peptide.$code'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GlossaryRoute = GlossaryRouteImport.update({
+  id: '/glossary',
+  path: '/glossary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryRoute = LibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LibraryIndexRoute = LibraryIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const LibraryCategoryRoute = LibraryCategoryRouteImport.update({
+  id: '/$category',
+  path: '/$category',
+  getParentRoute: () => LibraryRoute,
+} as any)
+const PeptideCodeRoute = PeptideCodeRouteImport.update({
+  id: '/peptide/$code',
+  path: '/peptide/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/glossary': typeof GlossaryRoute
+  '/library': typeof LibraryRouteWithChildren
+  '/saved': typeof SavedRoute
+  '/library/$category': typeof LibraryCategoryRoute
+  '/peptide/$code': typeof PeptideCodeRoute
+  '/library/': typeof LibraryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/glossary': typeof GlossaryRoute
+  '/saved': typeof SavedRoute
+  '/library/$category': typeof LibraryCategoryRoute
+  '/peptide/$code': typeof PeptideCodeRoute
+  '/library': typeof LibraryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/glossary': typeof GlossaryRoute
+  '/library': typeof LibraryRouteWithChildren
+  '/saved': typeof SavedRoute
+  '/library/$category': typeof LibraryCategoryRoute
+  '/peptide/$code': typeof PeptideCodeRoute
+  '/library/': typeof LibraryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/glossary'
+    | '/library'
+    | '/saved'
+    | '/library/$category'
+    | '/peptide/$code'
+    | '/library/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/glossary'
+    | '/saved'
+    | '/library/$category'
+    | '/peptide/$code'
+    | '/library'
+  id:
+    | '__root__'
+    | '/'
+    | '/glossary'
+    | '/library'
+    | '/saved'
+    | '/library/$category'
+    | '/peptide/$code'
+    | '/library/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GlossaryRoute: typeof GlossaryRoute
+  LibraryRoute: typeof LibraryRouteWithChildren
+  SavedRoute: typeof SavedRoute
+  PeptideCodeRoute: typeof PeptideCodeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +126,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/glossary': {
+      id: '/glossary'
+      path: '/glossary'
+      fullPath: '/glossary'
+      preLoaderRoute: typeof GlossaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library': {
+      id: '/library'
+      path: '/library'
+      fullPath: '/library'
+      preLoaderRoute: typeof LibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/library/': {
+      id: '/library/'
+      path: '/'
+      fullPath: '/library/'
+      preLoaderRoute: typeof LibraryIndexRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/library/$category': {
+      id: '/library/$category'
+      path: '/$category'
+      fullPath: '/library/$category'
+      preLoaderRoute: typeof LibraryCategoryRouteImport
+      parentRoute: typeof LibraryRoute
+    }
+    '/peptide/$code': {
+      id: '/peptide/$code'
+      path: '/peptide/$code'
+      fullPath: '/peptide/$code'
+      preLoaderRoute: typeof PeptideCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface LibraryRouteChildren {
+  LibraryCategoryRoute: typeof LibraryCategoryRoute
+  LibraryIndexRoute: typeof LibraryIndexRoute
+}
+
+const LibraryRouteChildren: LibraryRouteChildren = {
+  LibraryCategoryRoute: LibraryCategoryRoute,
+  LibraryIndexRoute: LibraryIndexRoute,
+}
+
+const LibraryRouteWithChildren =
+  LibraryRoute._addFileChildren(LibraryRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GlossaryRoute: GlossaryRoute,
+  LibraryRoute: LibraryRouteWithChildren,
+  SavedRoute: SavedRoute,
+  PeptideCodeRoute: PeptideCodeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

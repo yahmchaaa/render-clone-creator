@@ -1,24 +1,194 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Search } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
+import { PeptideRow } from "@/components/neoviv/PeptideRow";
+import { SafetyBanner } from "@/components/neoviv/SafetyBanner";
+import { StatusPill } from "@/components/neoviv/StatusPill";
+import {
+  CATEGORIES,
+  GLOSSARY,
+  PEPTIDES,
+  categorySlug,
+  getFeatured,
+} from "@/lib/data";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "neoviv — a field guide for peptides" },
+      {
+        name: "description",
+        content:
+          "Plain-language peptide profiles, categories, and a glossary. Educational reference only — not medical advice.",
+      },
+      { property: "og:title", content: "neoviv — a field guide for peptides" },
+      {
+        property: "og:description",
+        content:
+          "Plain-language peptide profiles, categories, and a glossary. Educational reference only — not medical advice.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
+  const [query, setQuery] = useState("");
+  const q = query.trim().toLowerCase();
+  const searching = q.length > 0;
+
+  const results = useMemo(() => {
+    if (!searching) return null;
+    const peptides = PEPTIDES.filter(
+      (p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.fullName.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.code.toLowerCase().includes(q),
+    );
+    const categories = CATEGORIES.filter((c) => c.toLowerCase().includes(q));
+    const terms = GLOSSARY.filter(
+      (t) =>
+        t.term.toLowerCase().includes(q) ||
+        t.definition.toLowerCase().includes(q),
+    );
+    return { peptides, categories, terms };
+  }, [q, searching]);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <TabShell>
+      <div className="space-y-5">
+        <SafetyBanner />
+
+        <label className="flex items-center gap-2.5 rounded-xl border border-line bg-paper-raised px-3.5 py-3 shadow-sm focus-within:border-teal-400">
+          <Search className="size-4 flex-none text-ink-faint" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search peptides, terms, categories…"
+            aria-label="Search peptides, terms, categories"
+            className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
+          />
+        </label>
+
+        {results ? (
+          <SearchResults results={results} />
+        ) : (
+          <>
+            <div
+              className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4"
+              role="list"
+              aria-label="Categories"
+            >
+              {CATEGORIES.map((c) => (
+                <Link
+                  key={c}
+                  to="/library/$category"
+                  params={{ category: categorySlug(c) }}
+                  role="listitem"
+                  className="flex-none rounded-full border border-teal-300/60 bg-teal-tint px-3.5 py-2 font-mono text-xs font-medium text-teal-700 transition-colors hover:border-teal-400"
+                >
+                  {c}
+                </Link>
+              ))}
+            </div>
+
+            <section aria-labelledby="featured-heading" className="space-y-3">
+              <Eyebrow>
+                <span id="featured-heading">Frequently looked up</span>
+              </Eyebrow>
+              <div className="space-y-2.5">
+                {getFeatured().map((p) => (
+                  <PeptideRow key={p.code} peptide={p} />
+                ))}
+              </div>
+            </section>
+          </>
+        )}
+      </div>
+    </TabShell>
+  );
+}
+
+function SearchResults({
+  results,
+}: {
+  results: {
+    peptides: typeof PEPTIDES;
+    categories: readonly string[];
+    terms: typeof GLOSSARY;
+  };
+}) {
+  const empty =
+    results.peptides.length === 0 &&
+    results.categories.length === 0 &&
+    results.terms.length === 0;
+
+  if (empty) {
+    return (
+      <p className="py-8 text-center text-sm text-ink-faint">
+        No matches — try a peptide name, category, or glossary term.
+      </p>
+    );
+  }
+
+  return (
+    <div className="space-y-5">
+      {results.peptides.length > 0 && (
+        <section className="space-y-3">
+          <Eyebrow>Peptides</Eyebrow>
+          <div className="space-y-2.5">
+            {results.peptides.map((p) => (
+              <PeptideRow key={p.code} peptide={p} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {results.categories.length > 0 && (
+        <section className="space-y-3">
+          <Eyebrow>Categories</Eyebrow>
+          <div className="flex flex-wrap gap-2">
+            {results.categories.map((c) => (
+              <Link
+                key={c}
+                to="/library/$category"
+                params={{ category: categorySlug(c) }}
+                className="rounded-full border border-teal-300/60 bg-teal-tint px-3.5 py-2 font-mono text-xs font-medium text-teal-700"
+              >
+                {c}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {results.terms.length > 0 && (
+        <section className="space-y-3">
+          <Eyebrow>Glossary</Eyebrow>
+          <div className="divide-y divide-line rounded-2xl border border-line bg-paper-raised px-3.5 shadow-sm">
+            {results.terms.map((t) => (
+              <Link
+                key={t.term}
+                to="/glossary"
+                search={{ term: t.term }}
+                className="block py-3"
+              >
+                <span className="font-mono text-xs font-semibold text-teal-700">
+                  {t.term}
+                </span>
+                <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
+                  {t.definition}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
