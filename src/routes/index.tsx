@@ -161,8 +161,8 @@ function SearchResults({
         <section className="space-y-3">
           <Eyebrow>Peptides</Eyebrow>
           <div className="space-y-2.5">
-            {results.peptides.map((p) => (
-              <PeptideRow key={p.code} peptide={p} />
+            {results.peptides.map((p, i) => (
+              <PeptideRow key={p.code} peptide={p} index={i} />
             ))}
           </div>
         </section>
