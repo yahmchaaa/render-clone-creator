@@ -27,6 +27,13 @@ interface SubscriptionRow {
 
 const ENTITLED = new Set(["trialing", "active"]);
 
+/**
+ * Billing goes live after TestFlight, just before public launch. While this
+ * is false the entire guide is free and everyone is treated as a member —
+ * flip to true once Stripe checkout + webhook are wired up.
+ */
+export const BILLING_LIVE = false;
+
 /** Current user's membership entitlement, from the subscriptions table. */
 export function useMembership(): Membership {
   const { user, loading: authLoading } = useAuth();
@@ -45,6 +52,15 @@ export function useMembership(): Membership {
       return data;
     },
   });
+
+  if (!BILLING_LIVE) {
+    return {
+      status: "active",
+      isMember: true,
+      trialEndsAt: null,
+      currentPeriodEnd: null,
+    };
+  }
 
   if (authLoading || (user && query.isPending)) {
     return {
