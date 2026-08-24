@@ -40,6 +40,7 @@ export const CATEGORIES = [
   "Skin & Pigment",
   "Longevity & Cellular",
   "Immune & Vitality",
+  "Cognitive & Mood",
   "Libido & Sexual Health",
 ] as const;
 
@@ -70,10 +71,19 @@ const FDA_BASE = [
   "Talk to a licensed physician before acting on anything in this app.",
 ];
 
+const UNREVIEWED_BASE = [
+  "Not approved by the FDA for human use in the United States.",
+  "Regulatory status varies by country; check local rules.",
+  "Talk to a licensed physician before acting on anything in this app.",
+];
+
+const WADA_NOTE = "Prohibited in competitive sport under WADA rules.";
+
 const HEDGE =
   "Treat anecdotal or forum claims with caution, and don't treat this page as a recommendation to use anything.";
 
 export const PEPTIDES: Peptide[] = [
+  // ── Healing & Recovery ──────────────────────────────────────────────
   {
     code: "BPC",
     name: "BPC-157",
@@ -88,10 +98,7 @@ export const PEPTIDES: Peptide[] = [
       "General tissue repair",
     ],
     researchSummary: `Most evidence comes from animal and in-vitro studies; large-scale human clinical trials are limited. ${HEDGE}`,
-    safetyNotes: [
-      ...RUO_BASE,
-      "BPC-157 is prohibited in competitive sport under WADA rules.",
-    ],
+    safetyNotes: [...RUO_BASE, `BPC-157 is ${WADA_NOTE.toLowerCase()}`],
     relatedTerms: ["RUO", "Secretagogue", "Half-life"],
   },
   {
@@ -115,6 +122,42 @@ export const PEPTIDES: Peptide[] = [
     relatedTerms: ["RUO", "Half-life"],
   },
   {
+    code: "KPV",
+    name: "KPV",
+    fullName: "Lysine–Proline–Valine",
+    category: "Healing & Recovery",
+    legalStatus: "RUO",
+    whatItIs:
+      "A tripeptide fragment of alpha-MSH studied for anti-inflammatory signaling, particularly in gut and skin research models.",
+    commonlyResearchedFor: [
+      "Inflammation response",
+      "Gut lining research",
+      "Skin irritation models",
+    ],
+    researchSummary: `Evidence is almost entirely preclinical and in-vitro; human trial data is very limited. ${HEDGE}`,
+    safetyNotes: RUO_BASE,
+    relatedTerms: ["RUO", "In Vitro"],
+  },
+  {
+    code: "ARA",
+    name: "ARA-290",
+    fullName: "Cibinetide (ARA-290)",
+    category: "Healing & Recovery",
+    legalStatus: "RUO",
+    whatItIs:
+      "A small peptide derived from erythropoietin's structure, studied for tissue-protective and nerve-repair signaling without EPO's blood-related effects.",
+    commonlyResearchedFor: [
+      "Nerve repair research",
+      "Tissue protection",
+      "Neuropathic discomfort models",
+    ],
+    researchSummary: `Early-phase human trials exist for specific neuropathy indications, but it remains investigational and unapproved. ${HEDGE}`,
+    safetyNotes: RUO_BASE,
+    relatedTerms: ["RUO", "Clinical Trial"],
+  },
+
+  // ── Growth Hormone ──────────────────────────────────────────────────
+  {
     code: "CJC",
     name: "CJC-1295",
     fullName: "CJC-1295 (GHRH Analog)",
@@ -131,7 +174,7 @@ export const PEPTIDES: Peptide[] = [
       ...RUO_BASE,
       "GH-affecting peptides are prohibited in competitive sport under WADA rules.",
     ],
-    relatedTerms: ["GHRH", "RUO", "Secretagogue"],
+    relatedTerms: ["GHRH", "RUO", "Secretagogue", "Analog"],
   },
   {
     code: "IPA",
@@ -160,11 +203,105 @@ export const PEPTIDES: Peptide[] = [
     commonlyResearchedFor: ["GH stimulation in aging-related research"],
     researchSummary: `Some clinical history exists from its formerly-approved formulation; current compounded versions are not FDA-approved. ${HEDGE}`,
     safetyNotes: [
-      ...RUO_BASE,
+      ...UNREVIEWED_BASE,
       "The earlier branded formulation was discontinued; current compounded versions are not FDA-approved.",
     ],
-    relatedTerms: ["GHRH", "503A/503B"],
+    relatedTerms: ["GHRH", "503A/503B", "Analog"],
   },
+  {
+    code: "TESA",
+    name: "Tesamorelin",
+    fullName: "Tesamorelin Acetate",
+    category: "Growth Hormone",
+    legalStatus: "FDA-Approved",
+    whatItIs:
+      "A GHRH analog FDA-approved under a specific brand for reducing excess abdominal fat in a defined patient population (HIV-associated lipodystrophy).",
+    commonlyResearchedFor: [
+      "Visceral fat research (under its approved brand)",
+      "GH axis signaling",
+    ],
+    researchSummary: `Its branded form has an established clinical trial base for one narrow indication; all other uses are off-label or unapproved. ${HEDGE}`,
+    safetyNotes: [
+      ...FDA_BASE,
+      "Approval covers a single, narrow indication — not general weight loss or anti-aging use.",
+    ],
+    relatedTerms: ["GHRH", "Not FDA-Approved"],
+  },
+  {
+    code: "GRP2",
+    name: "GHRP-2",
+    fullName: "Growth Hormone Releasing Peptide-2",
+    category: "Growth Hormone",
+    legalStatus: "RUO",
+    whatItIs:
+      "One of the earliest synthetic GH secretagogues, acting on the ghrelin receptor to trigger growth hormone release.",
+    commonlyResearchedFor: ["GH release", "Appetite signaling (ghrelin pathway)"],
+    researchSummary: `Older secretagogue with mostly early-phase human data; largely superseded in research by more selective compounds. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      "Growth hormone secretagogues are prohibited in competitive sport under WADA rules.",
+      "Known to increase hunger via the ghrelin pathway in research settings.",
+    ],
+    relatedTerms: ["Secretagogue", "Receptor", "RUO"],
+  },
+  {
+    code: "GRP6",
+    name: "GHRP-6",
+    fullName: "Growth Hormone Releasing Peptide-6",
+    category: "Growth Hormone",
+    legalStatus: "RUO",
+    whatItIs:
+      "A first-generation GH secretagogue similar to GHRP-2, noted in research for strong ghrelin-mediated appetite effects.",
+    commonlyResearchedFor: ["GH release", "Appetite stimulation research"],
+    researchSummary: `Evidence base is early-phase and dated; selectivity is lower than newer secretagogues like ipamorelin. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      "Growth hormone secretagogues are prohibited in competitive sport under WADA rules.",
+    ],
+    relatedTerms: ["Secretagogue", "RUO"],
+  },
+  {
+    code: "MK-677",
+    name: "MK-677",
+    fullName: "Ibutamoren",
+    category: "Growth Hormone",
+    legalStatus: "RUO",
+    whatItIs:
+      "An orally active ghrelin-receptor agonist that raises GH and IGF-1. Technically a small molecule rather than a peptide, but it's grouped with GH secretagogues in most research contexts.",
+    commonlyResearchedFor: [
+      "GH & IGF-1 elevation",
+      "Appetite and sleep architecture research",
+    ],
+    researchSummary: `Has more human trial data than most research compounds (including multi-month studies), but it was never approved and development was discontinued. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      "Not actually a peptide — it's an orally active small molecule.",
+      "Prohibited in competitive sport under WADA rules.",
+    ],
+    relatedTerms: ["Agonist", "Secretagogue", "Receptor"],
+  },
+  {
+    code: "IGF",
+    name: "IGF-1 LR3",
+    fullName: "Insulin-like Growth Factor-1 Long R3",
+    category: "Growth Hormone",
+    legalStatus: "RUO",
+    whatItIs:
+      "A modified analog of IGF-1 with an extended half-life, studied for its role in muscle-cell signaling downstream of growth hormone.",
+    commonlyResearchedFor: [
+      "Muscle cell signaling",
+      "Downstream GH pathway research",
+    ],
+    researchSummary: `Research is preclinical; the modified structure makes it far more potent and longer-lasting than natural IGF-1, with correspondingly less predictable effects. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      "IGF-1 and its analogs are prohibited in competitive sport under WADA rules.",
+      "Potent growth-factor activity means theoretical risks differ from milder peptides.",
+    ],
+    relatedTerms: ["Analog", "Half-life", "RUO"],
+  },
+
+  // ── Metabolic & GLP-1 ───────────────────────────────────────────────
   {
     code: "SEMA",
     name: "Semaglutide",
@@ -182,7 +319,7 @@ export const PEPTIDES: Peptide[] = [
       ...FDA_BASE,
       "The FDA has warned about dosing errors and unapproved compounded versions.",
     ],
-    relatedTerms: ["GLP-1", "503A/503B"],
+    relatedTerms: ["GLP-1", "503A/503B", "Agonist"],
   },
   {
     code: "TIRZ",
@@ -201,8 +338,79 @@ export const PEPTIDES: Peptide[] = [
       ...FDA_BASE,
       "Compounding is heavily restricted while the branded products remain available.",
     ],
-    relatedTerms: ["GLP-1", "503A/503B"],
+    relatedTerms: ["GLP-1", "503A/503B", "Agonist"],
   },
+  {
+    code: "RETA",
+    name: "Retatrutide",
+    fullName: "Retatrutide",
+    category: "Metabolic & GLP-1",
+    legalStatus: "Not Reviewed",
+    whatItIs:
+      "A triple agonist targeting GIP, GLP-1, and glucagon receptors, currently in late-stage clinical trials for weight management.",
+    commonlyResearchedFor: [
+      "Weight management (investigational)",
+      "Metabolic signaling research",
+    ],
+    researchSummary: `Phase 2 trial results drew wide attention for large average weight reductions; it remains investigational and is not approved anywhere. ${HEDGE}`,
+    safetyNotes: [
+      ...UNREVIEWED_BASE,
+      "Any product sold as retatrutide today is unapproved and outside the clinical trial supply chain.",
+    ],
+    relatedTerms: ["GLP-1", "Agonist", "Clinical Trial"],
+  },
+  {
+    code: "LIRA",
+    name: "Liraglutide",
+    fullName: "Liraglutide",
+    category: "Metabolic & GLP-1",
+    legalStatus: "FDA-Approved",
+    whatItIs:
+      "An earlier-generation GLP-1 receptor agonist FDA-approved under specific brands for type 2 diabetes and weight management.",
+    commonlyResearchedFor: [
+      "Blood sugar regulation",
+      "Weight management (under its approved brand)",
+    ],
+    researchSummary: `Long clinical history as the first GLP-1 approved for weight management; largely succeeded by newer agents in practice. ${HEDGE}`,
+    safetyNotes: FDA_BASE,
+    relatedTerms: ["GLP-1", "Agonist"],
+  },
+  {
+    code: "AOD",
+    name: "AOD-9604",
+    fullName: "Advanced Obesity Drug 9604",
+    category: "Metabolic & GLP-1",
+    legalStatus: "Not Reviewed",
+    whatItIs:
+      "A modified fragment of human growth hormone (amino acids 176–191) originally developed and studied for fat metabolism without GH's growth effects.",
+    commonlyResearchedFor: ["Fat metabolism research", "Cartilage repair models"],
+    researchSummary: `Development for obesity was abandoned after trials failed to show meaningful efficacy; it remains unapproved. ${HEDGE}`,
+    safetyNotes: [
+      ...UNREVIEWED_BASE,
+      "Failed its original clinical development program for weight loss.",
+      WADA_NOTE,
+    ],
+    relatedTerms: ["Analog", "Clinical Trial"],
+  },
+  {
+    code: "5A",
+    name: "5-Amino-1MQ",
+    fullName: "5-Amino-1-Methylquinolinium",
+    category: "Metabolic & GLP-1",
+    legalStatus: "RUO",
+    whatItIs:
+      "A small molecule (not a peptide) that inhibits the NNMT enzyme, studied in preclinical models for effects on cellular energy metabolism.",
+    commonlyResearchedFor: ["Cellular metabolism research", "NNMT inhibition"],
+    researchSummary: `Evidence is limited to animal and cell studies; there are no published human trials. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      "Not actually a peptide — it's a small-molecule enzyme inhibitor.",
+      "No human safety data exists.",
+    ],
+    relatedTerms: ["RUO", "In Vitro"],
+  },
+
+  // ── Skin & Pigment ──────────────────────────────────────────────────
   {
     code: "GHK",
     name: "GHK-Cu",
@@ -217,10 +425,10 @@ export const PEPTIDES: Peptide[] = [
     ],
     researchSummary: `Reasonably well-studied topically; injectable use is far less researched and not approved. ${HEDGE}`,
     safetyNotes: [
-      ...RUO_BASE,
+      ...UNREVIEWED_BASE,
       "Topical cosmetic use is different from injectable use, which is not approved.",
     ],
-    relatedTerms: ["RUO"],
+    relatedTerms: ["Bioavailability", "Endogenous"],
   },
   {
     code: "MT-II",
@@ -236,8 +444,45 @@ export const PEPTIDES: Peptide[] = [
       ...RUO_BASE,
       "The FDA has issued public warnings about unapproved injectable versions.",
     ],
-    relatedTerms: ["RUO"],
+    relatedTerms: ["RUO", "Analog"],
   },
+  {
+    code: "MT-I",
+    name: "Melanotan I",
+    fullName: "Afamelanotide",
+    category: "Skin & Pigment",
+    legalStatus: "FDA-Approved",
+    whatItIs:
+      "An alpha-MSH analog; its branded implant form is FDA-approved for a rare light-sensitivity condition (erythropoietic protoporphyria).",
+    commonlyResearchedFor: [
+      "Pigmentation research",
+      "Light sensitivity (under its approved brand)",
+    ],
+    researchSummary: `The approved implant has a defined clinical trial base for one rare condition; non-branded injectable versions sold online are unapproved. ${HEDGE}`,
+    safetyNotes: [
+      ...FDA_BASE,
+      "Approval covers a rare condition via a physician-administered implant — not cosmetic tanning.",
+    ],
+    relatedTerms: ["Analog", "Agonist"],
+  },
+  {
+    code: "ARG",
+    name: "Argireline",
+    fullName: "Acetyl Hexapeptide-8",
+    category: "Skin & Pigment",
+    legalStatus: "Not Reviewed",
+    whatItIs:
+      "A cosmetic peptide used in topical serums, studied for reducing the appearance of expression lines by modulating muscle-contraction signaling at the skin surface.",
+    commonlyResearchedFor: ["Topical appearance-of-wrinkles research"],
+    researchSummary: `Studied almost exclusively as a topical cosmetic ingredient; evidence supports modest cosmetic effects, not structural change. ${HEDGE}`,
+    safetyNotes: [
+      ...UNREVIEWED_BASE,
+      "Studied for topical use only — injectable use is not a researched or approved route.",
+    ],
+    relatedTerms: ["Bioavailability"],
+  },
+
+  // ── Longevity & Cellular ────────────────────────────────────────────
   {
     code: "EPI",
     name: "Epithalon",
@@ -252,8 +497,97 @@ export const PEPTIDES: Peptide[] = [
       ...RUO_BASE,
       "No established human safety profile; long-term effects are unknown.",
     ],
-    relatedTerms: ["RUO"],
+    relatedTerms: ["RUO", "Telomerase"],
   },
+  {
+    code: "MOTS",
+    name: "MOTS-c",
+    fullName: "Mitochondrial Open-Reading-Frame of the 12S rRNA-c",
+    category: "Longevity & Cellular",
+    legalStatus: "RUO",
+    whatItIs:
+      "A peptide encoded by mitochondrial DNA, studied for its role in cellular energy regulation and exercise-mimetic effects in animal models.",
+    commonlyResearchedFor: [
+      "Mitochondrial function research",
+      "Metabolic flexibility models",
+      "Exercise-response research",
+    ],
+    researchSummary: `Early human trials have begun for related compounds, but MOTS-c itself remains preclinical-to-early-phase. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      WADA_NOTE,
+    ],
+    relatedTerms: ["Mitochondria", "RUO", "Endogenous"],
+  },
+  {
+    code: "SS-31",
+    name: "SS-31",
+    fullName: "Elamipretide (SS-31)",
+    category: "Longevity & Cellular",
+    legalStatus: "Not Reviewed",
+    whatItIs:
+      "A mitochondria-targeted peptide that has gone through formal clinical trials for several mitochondrial-disease indications, without approval to date.",
+    commonlyResearchedFor: [
+      "Mitochondrial disease (clinical trials)",
+      "Cellular energy research",
+    ],
+    researchSummary: `One of the more clinically studied compounds in this library, but trial results have been mixed and it remains unapproved. ${HEDGE}`,
+    safetyNotes: [
+      ...UNREVIEWED_BASE,
+      "Investigational drug; products sold online are outside the trial supply chain.",
+    ],
+    relatedTerms: ["Mitochondria", "Clinical Trial"],
+  },
+  {
+    code: "HUM",
+    name: "Humanin",
+    fullName: "Humanin",
+    category: "Longevity & Cellular",
+    legalStatus: "RUO",
+    whatItIs:
+      "A mitochondria-derived peptide studied for cytoprotective signaling — the idea that it helps cells resist stress and programmed death in lab models.",
+    commonlyResearchedFor: [
+      "Cellular stress resistance",
+      "Neuroprotection models",
+    ],
+    researchSummary: `Entirely preclinical; most data comes from cell and animal models of age-related disease. ${HEDGE}`,
+    safetyNotes: RUO_BASE,
+    relatedTerms: ["Mitochondria", "Endogenous", "RUO"],
+  },
+  {
+    code: "FOXO",
+    name: "FOXO4-DRI",
+    fullName: "FOXO4-D-Retro-Inverso Peptide",
+    category: "Longevity & Cellular",
+    legalStatus: "RUO",
+    whatItIs:
+      "A research peptide designed in the lab to disrupt the FOXO4–p53 interaction, studied in mice for clearing senescent ('zombie') cells.",
+    commonlyResearchedFor: ["Cellular senescence research"],
+    researchSummary: `Famous from a single line of mouse studies; there is no human data, and senolytic science is still young. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      "Zero human safety or efficacy data — all findings are from animal models.",
+    ],
+    relatedTerms: ["In Vitro", "RUO"],
+  },
+  {
+    code: "THYM",
+    name: "Thymalin",
+    fullName: "Thymalin (Thymic Extract Complex)",
+    category: "Longevity & Cellular",
+    legalStatus: "Not Reviewed",
+    whatItIs:
+      "A thymic-peptide preparation used in some countries outside the US, studied in older Russian literature for immune and aging-related endpoints.",
+    commonlyResearchedFor: ["Immune aging research (non-US literature)"],
+    researchSummary: `Most cited studies are decades old, non-English, and below modern evidence standards; treat claims cautiously. ${HEDGE}`,
+    safetyNotes: [
+      ...UNREVIEWED_BASE,
+      "Evidence base does not meet modern clinical trial standards.",
+    ],
+    relatedTerms: ["Not FDA-Approved", "Clinical Trial"],
+  },
+
+  // ── Immune & Vitality ───────────────────────────────────────────────
   {
     code: "TA-1",
     name: "Thymosin Alpha-1",
@@ -265,11 +599,152 @@ export const PEPTIDES: Peptide[] = [
     commonlyResearchedFor: ["Immune response research"],
     researchSummary: `More established outside the US; not FDA-approved domestically. ${HEDGE}`,
     safetyNotes: [
-      ...RUO_BASE,
+      ...UNREVIEWED_BASE,
       "Approved in some countries outside the US; not FDA-approved domestically.",
     ],
-    relatedTerms: ["Not FDA-Approved"],
+    relatedTerms: ["Not FDA-Approved", "Endogenous"],
   },
+  {
+    code: "LL-37",
+    name: "LL-37",
+    fullName: "Cathelicidin LL-37",
+    category: "Immune & Vitality",
+    legalStatus: "RUO",
+    whatItIs:
+      "A naturally occurring antimicrobial peptide made by the human immune system, studied for broad antimicrobial and immune-signaling activity.",
+    commonlyResearchedFor: [
+      "Antimicrobial research",
+      "Immune signaling models",
+    ],
+    researchSummary: `Well-characterized in lab settings as part of innate immunity; therapeutic use in humans is unstudied and unapproved. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      "Bioactive in many immune pathways; lab familiarity is not the same as a human safety profile.",
+    ],
+    relatedTerms: ["Endogenous", "In Vitro", "RUO"],
+  },
+  {
+    code: "VIP",
+    name: "VIP",
+    fullName: "Vasoactive Intestinal Peptide",
+    category: "Immune & Vitality",
+    legalStatus: "Not Reviewed",
+    whatItIs:
+      "A naturally occurring neuropeptide involved in blood-vessel dilation and immune regulation, studied in clinical research for inflammatory and pulmonary conditions.",
+    commonlyResearchedFor: [
+      "Inflammatory condition research",
+      "Pulmonary studies (inhaled, clinical settings)",
+    ],
+    researchSummary: `Real clinical research exists for inhaled and IV forms in specific diseases, but nothing is FDA-approved. ${HEDGE}`,
+    safetyNotes: [
+      ...UNREVIEWED_BASE,
+      "Affects blood pressure and heart rate; research use has required medical monitoring.",
+    ],
+    relatedTerms: ["Endogenous", "Clinical Trial"],
+  },
+
+  // ── Cognitive & Mood ────────────────────────────────────────────────
+  {
+    code: "SMX",
+    name: "Semax",
+    fullName: "Semax (ACTH 4-7 Analog)",
+    category: "Cognitive & Mood",
+    legalStatus: "Not Reviewed",
+    whatItIs:
+      "A synthetic peptide analog of an ACTH fragment, used clinically in Russia and studied for attention and neuroprotection — without the hormonal effects of ACTH.",
+    commonlyResearchedFor: [
+      "Attention & focus research",
+      "Neuroprotection models",
+    ],
+    researchSummary: `Approved in Russia for certain neurological uses; Western clinical trial data is limited, so evidence quality varies. ${HEDGE}`,
+    safetyNotes: [
+      ...UNREVIEWED_BASE,
+      "Approved in Russia and some neighboring countries; not FDA-reviewed.",
+    ],
+    relatedTerms: ["Analog", "Nootropic", "Not FDA-Approved"],
+  },
+  {
+    code: "SLK",
+    name: "Selank",
+    fullName: "Selank (Tuftsin Analog)",
+    category: "Cognitive & Mood",
+    legalStatus: "Not Reviewed",
+    whatItIs:
+      "A synthetic analog of the immune peptide tuftsin, used in Russia as an anxiolytic and studied for calm-focus effects.",
+    commonlyResearchedFor: ["Anxiety-response research", "Stress resilience models"],
+    researchSummary: `Russian clinical use exists, but rigorous Western-style trials are lacking; mechanisms remain under study. ${HEDGE}`,
+    safetyNotes: [
+      ...UNREVIEWED_BASE,
+      "Approved in Russia; not FDA-reviewed.",
+    ],
+    relatedTerms: ["Analog", "Nootropic"],
+  },
+  {
+    code: "DHX",
+    name: "Dihexa",
+    fullName: "Dihexa (N-hexanoic-Tyr-Ile-(6) aminohexanoic amide)",
+    category: "Cognitive & Mood",
+    legalStatus: "RUO",
+    whatItIs:
+      "A lab-developed peptide derived from angiotensin IV research, studied in cell and animal models for potent effects on synapse formation.",
+    commonlyResearchedFor: ["Synapse formation research (preclinical)"],
+    researchSummary: `Extremely early-stage: animal data only, unusually potent in models, and long-term effects are completely uncharacterized. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      "No human studies exist at all; potency in animal models cuts both ways.",
+    ],
+    relatedTerms: ["In Vitro", "RUO"],
+  },
+  {
+    code: "P21",
+    name: "P21",
+    fullName: "P21 (CNTF-Derived Peptide)",
+    category: "Cognitive & Mood",
+    legalStatus: "RUO",
+    whatItIs:
+      "A peptide derived from ciliary neurotrophic factor research, studied in animal models of neurodegeneration for its effect on neurogenesis.",
+    commonlyResearchedFor: ["Neurogenesis research (animal models)"],
+    researchSummary: `Preclinical only; a small number of rodent studies drive all the interest. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      "No human safety data exists.",
+    ],
+    relatedTerms: ["In Vitro", "RUO"],
+  },
+  {
+    code: "DSIP",
+    name: "DSIP",
+    fullName: "Delta Sleep-Inducing Peptide",
+    category: "Cognitive & Mood",
+    legalStatus: "RUO",
+    whatItIs:
+      "A neuropeptide first isolated in the 1970s from rabbits in deep sleep, studied on and off for decades for sleep architecture and stress response.",
+    commonlyResearchedFor: ["Sleep architecture research", "Stress response models"],
+    researchSummary: `Decades of small, mixed studies; results have never been consistent enough to drive approval anywhere. ${HEDGE}`,
+    safetyNotes: RUO_BASE,
+    relatedTerms: ["Endogenous", "Half-life", "RUO"],
+  },
+  {
+    code: "CBL",
+    name: "Cerebrolysin",
+    fullName: "Cerebrolysin (Porcine Brain-Derived Peptide Mixture)",
+    category: "Cognitive & Mood",
+    legalStatus: "Not Reviewed",
+    whatItIs:
+      "A mixture of brain-derived peptides used in some countries for stroke and dementia, with a genuinely large — but contested — clinical literature.",
+    commonlyResearchedFor: [
+      "Stroke recovery (non-US clinical use)",
+      "Dementia research",
+    ],
+    researchSummary: `Many trials exist, but independent replications are mixed and major Western regulators have not approved it. ${HEDGE}`,
+    safetyNotes: [
+      ...UNREVIEWED_BASE,
+      "It's a biological mixture, not a single peptide — composition can vary between manufacturers.",
+    ],
+    relatedTerms: ["Clinical Trial", "Not FDA-Approved"],
+  },
+
+  // ── Libido & Sexual Health ──────────────────────────────────────────
   {
     code: "PT-141",
     name: "PT-141 (Bremelanotide)",
@@ -286,15 +761,158 @@ export const PEPTIDES: Peptide[] = [
       ...FDA_BASE,
       "Can raise blood pressure; compounded versions carry less oversight.",
     ],
-    relatedTerms: ["RUO"],
+    relatedTerms: ["RUO", "Agonist", "Receptor"],
+  },
+  {
+    code: "KISS",
+    name: "Kisspeptin-10",
+    fullName: "Kisspeptin-10",
+    category: "Libido & Sexual Health",
+    legalStatus: "RUO",
+    whatItIs:
+      "A fragment of the naturally occurring kisspeptin hormone, studied for its role as a master switch of the reproductive hormone axis.",
+    commonlyResearchedFor: [
+      "Reproductive hormone signaling",
+      "Fertility research (clinical settings)",
+    ],
+    researchSummary: `Legitimate early-phase human studies exist for fertility applications, but it is investigational everywhere. ${HEDGE}`,
+    safetyNotes: [
+      ...RUO_BASE,
+      "Directly influences reproductive hormones; human use belongs in clinical research.",
+    ],
+    relatedTerms: ["Endogenous", "Clinical Trial", "RUO"],
+  },
+  {
+    code: "OXY",
+    name: "Oxytocin",
+    fullName: "Oxytocin",
+    category: "Libido & Sexual Health",
+    legalStatus: "FDA-Approved",
+    whatItIs:
+      "A naturally occurring peptide hormone; the FDA-approved form is used in hospital obstetric care, while other formulations studied for social-bonding research remain unapproved.",
+    commonlyResearchedFor: [
+      "Social bonding & trust research",
+      "Labor induction (approved hospital use)",
+    ],
+    researchSummary: `Approved and essential in obstetrics; behavioral-science findings for intranasal use have proven hard to replicate. ${HEDGE}`,
+    safetyNotes: [
+      ...FDA_BASE,
+      "The approved form is an IV hospital drug — unapproved sprays and troches are a different, unstudied product class.",
+    ],
+    relatedTerms: ["Endogenous", "Bioavailability"],
   },
 ];
 
 export const GLOSSARY: GlossaryTerm[] = [
   {
+    term: "503A/503B",
+    definition:
+      "FDA designations for pharmacy compounding that determine what a licensed pharmacy may legally prepare.",
+  },
+  {
+    term: "Agonist",
+    definition:
+      "A substance that binds to a receptor and switches it on, mimicking the body's own signal.",
+  },
+  {
+    term: "Amino Acid",
+    definition:
+      "The building blocks of peptides and proteins; a peptide is a short chain of amino acids.",
+  },
+  {
+    term: "Analog",
+    definition:
+      "A lab-modified version of a natural molecule, changed to last longer, bind better, or behave differently.",
+  },
+  {
+    term: "Antagonist",
+    definition:
+      "A substance that binds to a receptor and blocks it, preventing the usual signal from getting through.",
+  },
+  {
+    term: "Bioavailability",
+    definition:
+      "How much of a substance actually reaches circulation in an active form — the reason most peptides can't simply be swallowed.",
+  },
+  {
+    term: "Clinical Trial",
+    definition:
+      "A formal, regulated study in humans. Phase 1 checks safety, Phase 2 looks for effect, Phase 3 confirms it at scale before approval.",
+  },
+  {
+    term: "Compounding",
+    definition:
+      "When a licensed pharmacy prepares a customized version of a drug for an individual patient — legal in narrow circumstances, heavily restricted for many peptides.",
+  },
+  {
+    term: "Endogenous",
+    definition:
+      "Made naturally by your own body — the opposite of something introduced from outside.",
+  },
+  {
     term: "GHRH",
     definition:
       "Growth Hormone-Releasing Hormone — a signal that tells the pituitary gland to release growth hormone.",
+  },
+  {
+    term: "GLP-1",
+    definition:
+      "Glucagon-Like Peptide-1 — a hormone/receptor target involved in blood sugar and appetite regulation.",
+  },
+  {
+    term: "Half-life",
+    definition:
+      "The time it takes for half of a substance to clear from the body.",
+  },
+  {
+    term: "In Vitro",
+    definition:
+      'Studied "in glass" — in a dish or test tube, not in a living organism. The earliest and weakest form of evidence.',
+  },
+  {
+    term: "In Vivo",
+    definition:
+      "Studied in a living organism — stronger evidence than in-vitro work, but animal results often don't translate to humans.",
+  },
+  {
+    term: "Lyophilized",
+    definition:
+      "Freeze-dried into a stable powder — the form most research peptides are shipped in before reconstitution.",
+  },
+  {
+    term: "Mitochondria",
+    definition:
+      "The structures inside cells that produce energy; a growing focus of peptide research.",
+  },
+  {
+    term: "Nootropic",
+    definition:
+      "A broad, informal label for substances claimed to affect cognition, memory, or focus.",
+  },
+  {
+    term: "Not FDA-Approved",
+    definition:
+      "The substance has not gone through FDA review and approval for the use being discussed.",
+  },
+  {
+    term: "Peptide",
+    definition:
+      "A short chain of amino acids — smaller than a protein. Insulin is a famous example.",
+  },
+  {
+    term: "Placebo",
+    definition:
+      "An inactive substance given for comparison in trials; the reason anecdote alone can't prove a peptide does anything.",
+  },
+  {
+    term: "Receptor",
+    definition:
+      "A protein on a cell's surface that receives chemical signals — the 'lock' that peptides act as 'keys' for.",
+  },
+  {
+    term: "Reconstitution",
+    definition:
+      "Mixing a freeze-dried peptide powder with liquid to prepare it for research use.",
   },
   {
     term: "RUO",
@@ -307,29 +925,33 @@ export const GLOSSARY: GlossaryTerm[] = [
       "A substance that triggers another substance, like a hormone, to be released.",
   },
   {
-    term: "503A/503B",
+    term: "Subcutaneous",
     definition:
-      "FDA designations for pharmacy compounding that determine what a licensed pharmacy may legally prepare.",
+      "Into the fat layer just under the skin — the route most injectable peptides are studied with.",
   },
   {
-    term: "Half-life",
+    term: "Telomerase",
     definition:
-      "The time it takes for half of a substance to clear from the body.",
+      "An enzyme that maintains the protective caps on chromosomes; a major focus — and source of hype — in aging research.",
   },
   {
-    term: "GLP-1",
+    term: "WADA",
     definition:
-      "Glucagon-Like Peptide-1 — a hormone/receptor target involved in blood sugar and appetite regulation.",
-  },
-  {
-    term: "Not FDA-Approved",
-    definition:
-      "The substance has not gone through FDA review and approval for the use being discussed.",
+      "The World Anti-Doping Agency — its prohibited list bans many peptides in competitive sport, even ones sold legally as research chemicals.",
   },
 ];
 
 /** "Frequently looked up" ordering on Home */
-export const FEATURED_CODES = ["BPC", "SEMA", "TIRZ", "TB", "IPA", "GHK"];
+export const FEATURED_CODES = [
+  "BPC",
+  "SEMA",
+  "TIRZ",
+  "TB",
+  "IPA",
+  "GHK",
+  "RETA",
+  "SMX",
+];
 
 export function getPeptide(code: string): Peptide | undefined {
   return PEPTIDES.find((p) => p.code.toLowerCase() === code.toLowerCase());
