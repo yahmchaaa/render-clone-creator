@@ -213,6 +213,8 @@ function Infusions() {
           )}
         </section>
 
+        <InfusionOffer />
+
         <div className="space-y-3 rounded-2xl border border-teal-300/60 bg-teal-tint p-4">
           <div className="flex items-center gap-1.5 font-display text-lg font-bold tracking-tight text-ink">
             <DropIcon className="h-4 w-3" />
