@@ -91,7 +91,7 @@ function Home() {
                   to="/library/$category"
                   params={{ category: categorySlug(c) }}
                   role="listitem"
-                  className="flex-none rounded-full border border-teal-300/60 bg-teal-tint px-3.5 py-2 font-mono text-xs font-medium text-teal-700 transition-colors hover:border-teal-400"
+                  className="pressable flex-none rounded-full border border-teal-300/60 bg-teal-tint px-3.5 py-2 font-mono text-xs font-medium text-teal-700 hover:border-teal-400"
                 >
                   {c}
                 </Link>
@@ -103,8 +103,8 @@ function Home() {
                 <span id="featured-heading">Frequently looked up</span>
               </Eyebrow>
               <div className="space-y-2.5">
-                {getFeatured().map((p) => (
-                  <PeptideRow key={p.code} peptide={p} />
+                {getFeatured().map((p, i) => (
+                  <PeptideRow key={p.code} peptide={p} index={i} />
                 ))}
               </div>
             </section>

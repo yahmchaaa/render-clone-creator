@@ -67,13 +67,15 @@ function PeptideDetail() {
           onClick={() => toggle(peptide.code)}
           aria-label={isSaved ? "Remove from saved" : "Save this profile"}
           aria-pressed={isSaved}
-          className="flex size-9 items-center justify-center rounded-lg text-teal-700 transition-colors hover:bg-teal-tint"
+          className="flex size-9 items-center justify-center rounded-lg text-teal-700 transition-colors hover:bg-teal-tint active:scale-90"
         >
-          {isSaved ? (
-            <BookmarkCheck className="size-5" />
-          ) : (
-            <Bookmark className="size-5" />
-          )}
+          <span key={String(isSaved)} className="animate-pop flex">
+            {isSaved ? (
+              <BookmarkCheck className="size-5" />
+            ) : (
+              <Bookmark className="size-5" />
+            )}
+          </span>
         </button>
       }
     >

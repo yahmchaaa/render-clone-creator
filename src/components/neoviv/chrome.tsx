@@ -39,7 +39,7 @@ export function TabBar() {
             key={to}
             to={to}
             activeOptions={{ exact }}
-            className="flex flex-col items-center gap-0.5 rounded-lg py-1.5 text-ink-faint transition-colors"
+            className="flex flex-col items-center gap-0.5 rounded-lg py-1.5 text-ink-faint transition-all active:scale-90"
             activeProps={{ className: "text-teal-700" }}
           >
             <Icon className="size-5" strokeWidth={2} />
