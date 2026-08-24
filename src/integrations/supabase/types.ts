@@ -14,6 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
+      infusion_leads: {
+        Row: {
+          channel: string
+          contact: string
+          created_at: string
+          id: string
+          promo_code: string
+        }
+        Insert: {
+          channel: string
+          contact: string
+          created_at?: string
+          id?: string
+          promo_code?: string
+        }
+        Update: {
+          channel?: string
+          contact?: string
+          created_at?: string
+          id?: string
+          promo_code?: string
+        }
+        Relationships: []
+      }
       subscriptions: {
         Row: {
           created_at: string
