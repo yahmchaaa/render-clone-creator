@@ -1,14 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
+  ArrowLeftRight,
   ArrowUpRight,
   CalendarCheck,
+  Check,
   ChevronDown,
   Clock3,
   Dumbbell,
   Lock,
   MapPin,
+  Plus,
   RotateCcw,
+  Search,
   Sparkles,
+  X,
   Zap,
 } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -25,6 +30,7 @@ import {
   INFUSION_TYPE_CATEGORIES,
   INFUSION_TYPES,
   NEOVIV_URL,
+  type InfusionType,
 } from "@/lib/data";
 import { useMembership } from "@/lib/membership";
 import { cn } from "@/lib/utils";
@@ -40,13 +46,13 @@ export const Route = createFileRoute("/infusions")({
       {
         name: "description",
         content:
-          "Every IV drip on the US market — Myers' Cocktail, NAD+, glutathione, recovery, glow, and more — what each one does, in plain language.",
+          "Every IV drip on the US market — Myers' Cocktail, NAD+, glutathione, recovery, glow, and more — search them, compare them side by side, and learn what each one does.",
       },
       { property: "og:title", content: "IV infusions, explained — neoviv" },
       {
         property: "og:description",
         content:
-          "Every IV drip on the US market, explained in plain language — what's inside, what it does, and who it's for.",
+          "Every IV drip on the US market, explained in plain language — search by ingredient, compare drips side by side, and see what each one does.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -56,25 +62,60 @@ export const Route = createFileRoute("/infusions")({
 });
 
 const DRIP_MENU_FILTERS = ["All", ...INFUSION_TYPE_CATEGORIES] as const;
+const MAX_COMPARE = 3;
+
+function matchesDripQuery(d: InfusionType, q: string): boolean {
+  const haystack = [d.name, d.aka, d.category, d.tagline, ...d.inside]
+    .join(" ")
+    .toLowerCase();
+  return q
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .every((word) => haystack.includes(word));
+}
 
 function Infusions() {
   const membership = useMembership();
   const [openGuide, setOpenGuide] = useState<string | null>(null);
   const [dripFilter, setDripFilter] = useState<string>("All");
+  const [dripQuery, setDripQuery] = useState("");
   const [openDrip, setOpenDrip] = useState<string | null>(null);
+  const [compareSlugs, setCompareSlugs] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
 
-  const filteredDrips = useMemo(
-    () =>
+  const filteredDrips = useMemo(() => {
+    const byCategory =
       dripFilter === "All"
         ? INFUSION_TYPES
-        : INFUSION_TYPES.filter((d) => d.category === dripFilter),
-    [dripFilter],
-  );
+        : INFUSION_TYPES.filter((d) => d.category === dripFilter);
+    const q = dripQuery.trim();
+    return q ? byCategory.filter((d) => matchesDripQuery(d, q)) : byCategory;
+  }, [dripFilter, dripQuery]);
+
   const {
     visible: visibleDrips,
     remaining: dripsRemaining,
     loadMore: loadMoreDrips,
-  } = usePaged(filteredDrips, 6, dripFilter);
+  } = usePaged(filteredDrips, 6, `${dripFilter}|${dripQuery.trim()}`);
+
+  const compareDrips = useMemo(
+    () =>
+      compareSlugs
+        .map((slug) => INFUSION_TYPES.find((d) => d.slug === slug))
+        .filter((d): d is InfusionType => Boolean(d)),
+    [compareSlugs],
+  );
+
+  const toggleCompare = (slug: string) => {
+    setCompareSlugs((prev) =>
+      prev.includes(slug)
+        ? prev.filter((s) => s !== slug)
+        : prev.length >= MAX_COMPARE
+          ? prev
+          : [...prev, slug],
+    );
+  };
 
   return (
     <DetailShell label="Infusions">
@@ -119,12 +160,33 @@ function Infusions() {
 
         <section aria-labelledby="drip-menu" className="space-y-2.5">
           <Eyebrow>
-            <span id="drip-menu">The drip menu · {INFUSION_TYPES.length} types</span>
+            <span id="drip-menu">
+              The drip menu · {INFUSION_TYPES.length} types
+            </span>
           </Eyebrow>
           <p className="text-xs leading-snug text-ink-soft">
-            Every major infusion on the US market — tap one to see what's
-            inside, what it does, and who reaches for it.
+            Every major infusion on the US market — search by name or
+            ingredient, tap a drip for the full story, or pick up to{" "}
+            {MAX_COMPARE} to compare side by side.
           </p>
+
+          <div className="relative">
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-ink-faint"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={dripQuery}
+              onChange={(e) => {
+                setDripQuery(e.target.value);
+                setOpenDrip(null);
+              }}
+              placeholder="Search drips or ingredients — try “glutathione”"
+              aria-label="Search drips by name or ingredient"
+              className="w-full rounded-xl border border-line bg-paper-raised py-3 pr-3.5 pl-10 text-sm text-ink shadow-sm placeholder:text-ink-faint focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 focus:outline-none"
+            />
+          </div>
 
           <div
             className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
@@ -152,98 +214,151 @@ function Infusions() {
             ))}
           </div>
 
-          <div className="space-y-2.5">
-            {visibleDrips.map((d, i) => {
-              const open = openDrip === d.slug;
-              return (
-                <article
-                  key={d.slug}
-                  style={{ animationDelay: `${Math.min(i, 5) * 60}ms` }}
-                  className="animate-rise rounded-2xl border border-line bg-paper-raised shadow-sm"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenDrip(open ? null : d.slug)}
-                    aria-expanded={open}
-                    className="flex w-full items-start gap-3 p-3.5 text-left"
+          {filteredDrips.length === 0 ? (
+            <p className="rounded-2xl border border-line bg-paper-raised p-4 text-center text-sm text-ink-soft">
+              No drips match “{dripQuery.trim()}” — try an ingredient like
+              “magnesium” or “B12”.
+            </p>
+          ) : (
+            <div className="space-y-2.5">
+              {visibleDrips.map((d, i) => {
+                const open = openDrip === d.slug;
+                const selected = compareSlugs.includes(d.slug);
+                const compareFull =
+                  !selected && compareSlugs.length >= MAX_COMPARE;
+                return (
+                  <article
+                    key={d.slug}
+                    style={{ animationDelay: `${Math.min(i, 5) * 60}ms` }}
+                    className={cn(
+                      "animate-rise rounded-2xl border bg-paper-raised shadow-sm transition-colors",
+                      selected ? "border-teal-500" : "border-line",
+                    )}
                   >
-                    <span className="min-w-0 flex-1">
-                      <span className="flex flex-wrap items-baseline gap-x-2">
-                        <span className="text-sm font-bold text-ink">
-                          {d.name}
+                    <div className="flex items-start gap-2 p-3.5">
+                      <button
+                        type="button"
+                        onClick={() => setOpenDrip(open ? null : d.slug)}
+                        aria-expanded={open}
+                        className="min-w-0 flex-1 text-left"
+                      >
+                        <span className="flex flex-wrap items-baseline gap-x-2">
+                          <span className="text-sm font-bold text-ink">
+                            {d.name}
+                          </span>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-teal-700">
+                            {d.aka}
+                          </span>
                         </span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-teal-700">
-                          {d.aka}
+                        <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
+                          {d.tagline}
                         </span>
-                      </span>
-                      <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
-                        {d.tagline}
-                      </span>
-                      <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
-                        <span>{d.category}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{d.session}</span>
-                      </span>
-                    </span>
-                    <ChevronDown
-                      className={cn(
-                        "mt-0.5 size-4 flex-none text-teal-700 transition-transform",
-                        open && "rotate-180",
-                      )}
-                    />
-                  </button>
-                  {open && (
-                    <div className="space-y-3 border-t border-line px-3.5 py-3.5">
-                      <div>
-                        <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
-                          What's inside
-                        </h2>
-                        <div className="mt-1.5 flex flex-wrap gap-1.5">
-                          {d.inside.map((ing) => (
-                            <span
-                              key={ing}
-                              className="rounded-full border border-teal-300/60 bg-teal-tint px-2.5 py-1 font-mono text-[10px] font-medium text-teal-700"
-                            >
-                              {ing}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                      <div>
-                        <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
-                          What it does
-                        </h2>
-                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-                          {d.whatItDoes}
-                        </p>
-                      </div>
-                      <div>
-                        <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
-                          Good for
-                        </h2>
-                        <div className="mt-1.5 flex flex-wrap gap-1.5">
-                          {d.goodFor.map((g) => (
-                            <span
-                              key={g}
-                              className="rounded-full border border-line bg-paper px-2.5 py-1 text-[11px] text-ink-soft"
-                            >
-                              {g}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
+                        <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+                          <span>{d.category}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{d.session}</span>
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleCompare(d.slug)}
+                        disabled={compareFull}
+                        aria-pressed={selected}
+                        aria-label={
+                          selected
+                            ? `Remove ${d.name} from compare`
+                            : `Add ${d.name} to compare`
+                        }
+                        title={
+                          compareFull
+                            ? `Compare holds up to ${MAX_COMPARE} drips`
+                            : undefined
+                        }
+                        className={cn(
+                          "pressable mt-0.5 flex size-7 flex-none items-center justify-center rounded-full border transition-colors",
+                          selected
+                            ? "border-teal-700 bg-teal-700 text-paper-raised"
+                            : "border-teal-300/60 bg-teal-tint text-teal-700 hover:border-teal-400",
+                          compareFull && "opacity-40",
+                        )}
+                      >
+                        {selected ? (
+                          <Check className="size-3.5" />
+                        ) : (
+                          <Plus className="size-3.5" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setOpenDrip(open ? null : d.slug)}
+                        aria-expanded={open}
+                        aria-label={open ? `Collapse ${d.name}` : `Expand ${d.name}`}
+                        className="mt-1 flex-none"
+                      >
+                        <ChevronDown
+                          className={cn(
+                            "size-4 text-teal-700 transition-transform",
+                            open && "rotate-180",
+                          )}
+                        />
+                      </button>
                     </div>
-                  )}
-                </article>
-              );
-            })}
-          </div>
+                    {open && (
+                      <div className="space-y-3 border-t border-line px-3.5 py-3.5">
+                        <div>
+                          <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                            What's inside
+                          </h2>
+                          <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            {d.inside.map((ing) => (
+                              <span
+                                key={ing}
+                                className="rounded-full border border-teal-300/60 bg-teal-tint px-2.5 py-1 font-mono text-[10px] font-medium text-teal-700"
+                              >
+                                {ing}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        <div>
+                          <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                            What it does
+                          </h2>
+                          <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                            {d.whatItDoes}
+                          </p>
+                        </div>
+                        <div>
+                          <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                            Good for
+                          </h2>
+                          <div className="mt-1.5 flex flex-wrap gap-1.5">
+                            {d.goodFor.map((g) => (
+                              <span
+                                key={g}
+                                className="rounded-full border border-line bg-paper px-2.5 py-1 text-[11px] text-ink-soft"
+                              >
+                                {g}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
 
           <LoadMore
             remaining={dripsRemaining}
             onLoadMore={loadMoreDrips}
             label="drips"
           />
+
+          {/* Spacer so the floating compare bar never covers the last card. */}
+          {compareSlugs.length > 0 && <div className="h-16" aria-hidden="true" />}
         </section>
 
         <section aria-labelledby="how-it-works" className="space-y-2.5">
@@ -389,6 +504,186 @@ function Infusions() {
           {INFUSION_SAFETY_NOTE}
         </p>
       </div>
+
+      {compareSlugs.length > 0 && !compareOpen && (
+        <div className="fixed inset-x-4 bottom-4 z-40 mx-auto max-w-md">
+          <div className="animate-rise flex items-center gap-2.5 rounded-2xl border border-teal-300/60 bg-paper-raised p-2.5 shadow-lg">
+            <span className="flex size-9 flex-none items-center justify-center rounded-xl bg-teal-tint">
+              <ArrowLeftRight className="size-4 text-teal-700" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs leading-tight font-bold text-ink">
+                {compareSlugs.length} of {MAX_COMPARE} selected
+              </span>
+              <span className="block truncate font-mono text-[10px] text-ink-faint">
+                {compareDrips.map((d) => d.name).join(" · ")}
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setCompareSlugs([])}
+              className="pressable rounded-lg px-2 py-2 font-mono text-[10px] font-medium uppercase tracking-wide text-ink-faint hover:text-ink"
+            >
+              Clear
+            </button>
+            <button
+              type="button"
+              onClick={() => setCompareOpen(true)}
+              disabled={compareSlugs.length < 2}
+              className="pressable rounded-xl bg-teal-700 px-3.5 py-2.5 text-xs font-semibold text-paper-raised transition-colors hover:bg-teal-500 disabled:opacity-40"
+            >
+              Compare
+            </button>
+          </div>
+        </div>
+      )}
+
+      {compareOpen && (
+        <CompareSheet
+          drips={compareDrips}
+          onRemove={(slug) =>
+            setCompareSlugs((prev) => {
+              const next = prev.filter((s) => s !== slug);
+              if (next.length < 2) setCompareOpen(false);
+              return next;
+            })
+          }
+          onClose={() => setCompareOpen(false)}
+        />
+      )}
     </DetailShell>
+  );
+}
+
+function CompareSheet({
+  drips,
+  onRemove,
+  onClose,
+}: {
+  drips: InfusionType[];
+  onRemove: (slug: string) => void;
+  onClose: () => void;
+}) {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Compare drips side by side"
+      className="fixed inset-0 z-50 flex flex-col justify-end bg-ink/40 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="animate-rise mx-auto flex max-h-[88dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border-t border-line bg-paper shadow-xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between border-b border-line px-4 py-3">
+          <span className="flex items-center gap-2">
+            <ArrowLeftRight className="size-4 text-teal-700" />
+            <span className="font-display text-base font-bold tracking-tight text-ink">
+              Side by side
+            </span>
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close compare view"
+            className="pressable flex size-8 items-center justify-center rounded-full border border-line text-ink-soft hover:text-ink"
+          >
+            <X className="size-4" />
+          </button>
+        </div>
+
+        <div className="flex-1 overflow-x-auto overflow-y-auto">
+          <div
+            className="grid gap-2.5 p-4"
+            style={{
+              gridTemplateColumns: `repeat(${drips.length}, minmax(11rem, 1fr))`,
+            }}
+          >
+            {drips.map((d) => (
+              <article
+                key={d.slug}
+                className="flex flex-col gap-3 rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-sm leading-tight font-bold text-ink">
+                      {d.name}
+                    </p>
+                    <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-teal-700">
+                      {d.aka}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onRemove(d.slug)}
+                    aria-label={`Remove ${d.name} from compare`}
+                    className="pressable flex size-6 flex-none items-center justify-center rounded-full border border-line text-ink-faint hover:text-ink"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </div>
+
+                <div>
+                  <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                    Session length
+                  </h3>
+                  <p className="mt-1 text-sm font-bold text-ink">{d.session}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+                    {d.category}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                    What's inside
+                  </h3>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {d.inside.map((ing) => (
+                      <span
+                        key={ing}
+                        className="rounded-full border border-teal-300/60 bg-teal-tint px-2 py-0.5 font-mono text-[10px] font-medium text-teal-700"
+                      >
+                        {ing}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                    What it does
+                  </h3>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">
+                    {d.whatItDoes}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                    Good for
+                  </h3>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {d.goodFor.map((g) => (
+                      <span
+                        key={g}
+                        className="rounded-full border border-line bg-paper px-2 py-0.5 text-[10px] text-ink-soft"
+                      >
+                        {g}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <p className="border-t border-line px-4 py-3 text-center font-mono text-[10px] leading-relaxed tracking-wide text-ink-faint">
+          Educational, not medical advice — a NeoViv nurse helps you pick at
+          booking.
+        </p>
+      </div>
+    </div>
   );
 }
