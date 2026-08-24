@@ -53,6 +53,15 @@ export function useMembership(): Membership {
     },
   });
 
+  if (!BILLING_LIVE) {
+    return {
+      status: "active",
+      isMember: true,
+      trialEndsAt: null,
+      currentPeriodEnd: null,
+    };
+  }
+
   if (authLoading || (user && query.isPending)) {
     return {
       status: "loading",

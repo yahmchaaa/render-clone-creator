@@ -10,7 +10,7 @@ import {
   MEMBERSHIP_PRICE,
   MEMBERSHIP_TRIAL_DAYS,
 } from "@/lib/data";
-import { useMembership } from "@/lib/membership";
+import { BILLING_LIVE, useMembership } from "@/lib/membership";
 
 /** Icon order matches MEMBERSHIP_PERKS in @/lib/data. */
 const PERK_ICONS = [LibraryBig, DropIcon, Sparkles, BadgeCheck];
