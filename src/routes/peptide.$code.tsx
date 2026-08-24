@@ -2,10 +2,12 @@ import { createFileRoute, Link, useParams } from "@tanstack/react-router";
 import { Bookmark, BookmarkCheck } from "lucide-react";
 import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
+import { MemberGate } from "@/components/neoviv/MemberGate";
 import { SafetyBanner } from "@/components/neoviv/SafetyBanner";
 import { SafetyCallout } from "@/components/neoviv/SafetyCallout";
 import { StatusPill } from "@/components/neoviv/StatusPill";
 import { getPeptide } from "@/lib/data";
+import { useMembership } from "@/lib/membership";
 import { useSaved } from "@/lib/saved";
 
 export const Route = createFileRoute("/peptide/$code")({
@@ -37,6 +39,7 @@ function PeptideDetail() {
   const { code } = useParams({ from: "/peptide/$code" });
   const peptide = getPeptide(code);
   const { saved, toggle } = useSaved();
+  const membership = useMembership();
   const isSaved = peptide ? saved.includes(peptide.code) : false;
 
   if (!peptide) {
@@ -99,28 +102,44 @@ function PeptideDetail() {
           <p className="text-sm leading-relaxed text-ink-soft">{peptide.whatItIs}</p>
         </section>
 
-        <section aria-labelledby="researched-for" className="space-y-2">
-          <Eyebrow>
-            <span id="researched-for">Commonly researched for</span>
-          </Eyebrow>
-          <ul className="space-y-2">
-            {peptide.commonlyResearchedFor.map((item) => (
-              <li key={item} className="flex items-start gap-2.5">
-                <DropIcon className="mt-1 h-3 w-2.5 flex-none" />
-                <span className="text-sm leading-snug text-ink-soft">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {membership.isMember ? (
+          <>
+            <section aria-labelledby="researched-for" className="space-y-2">
+              <Eyebrow>
+                <span id="researched-for">Commonly researched for</span>
+              </Eyebrow>
+              <ul className="space-y-2">
+                {peptide.commonlyResearchedFor.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <DropIcon className="mt-1 h-3 w-2.5 flex-none" />
+                    <span className="text-sm leading-snug text-ink-soft">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
 
-        <section aria-labelledby="research-says" className="space-y-2">
-          <Eyebrow>
-            <span id="research-says">What the research says</span>
-          </Eyebrow>
-          <p className="text-sm leading-relaxed text-ink-soft">
-            {peptide.researchSummary}
-          </p>
-        </section>
+            <section aria-labelledby="research-says" className="space-y-2">
+              <Eyebrow>
+                <span id="research-says">What the research says</span>
+              </Eyebrow>
+              <p className="text-sm leading-relaxed text-ink-soft">
+                {peptide.researchSummary}
+              </p>
+            </section>
+          </>
+        ) : membership.status === "loading" ? (
+          <div
+            className="h-44 animate-pulse rounded-2xl bg-muted"
+            aria-hidden="true"
+          />
+        ) : (
+          <MemberGate
+            title={`Unlock the full ${peptide.name} profile`}
+            blurb="Studied uses and the full research summary — plus every other profile in the library, free for 3 days."
+          />
+        )}
 
         <SafetyCallout notes={peptide.safetyNotes} />
 

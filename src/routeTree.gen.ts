@@ -10,10 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as InfusionsRouteImport } from './routes/infusions'
 import { Route as LibraryRouteImport } from './routes/library'
+import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as SavedRouteImport } from './routes/saved'
+import { Route as ApiDroppyRouteImport } from './routes/api/droppy'
 import { Route as LibraryIndexRouteImport } from './routes/library.index'
 import { Route as LibraryCategoryRouteImport } from './routes/library.$category'
 import { Route as PeptideCodeRouteImport } from './routes/peptide.$code'
@@ -21,6 +24,11 @@ import { Route as PeptideCodeRouteImport } from './routes/peptide.$code'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GlossaryRoute = GlossaryRouteImport.update({
@@ -38,9 +46,19 @@ const LibraryRoute = LibraryRouteImport.update({
   path: '/library',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MembershipRoute = MembershipRouteImport.update({
+  id: '/membership',
+  path: '/membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDroppyRoute = ApiDroppyRouteImport.update({
+  id: '/api/droppy',
+  path: '/api/droppy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibraryIndexRoute = LibraryIndexRouteImport.update({
@@ -61,19 +79,25 @@ const PeptideCodeRoute = PeptideCodeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/glossary': typeof GlossaryRoute
   '/infusions': typeof InfusionsRoute
   '/library': typeof LibraryRouteWithChildren
+  '/membership': typeof MembershipRoute
   '/saved': typeof SavedRoute
+  '/api/droppy': typeof ApiDroppyRoute
   '/library/$category': typeof LibraryCategoryRoute
   '/peptide/$code': typeof PeptideCodeRoute
   '/library/': typeof LibraryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/glossary': typeof GlossaryRoute
   '/infusions': typeof InfusionsRoute
+  '/membership': typeof MembershipRoute
   '/saved': typeof SavedRoute
+  '/api/droppy': typeof ApiDroppyRoute
   '/library/$category': typeof LibraryCategoryRoute
   '/peptide/$code': typeof PeptideCodeRoute
   '/library': typeof LibraryIndexRoute
@@ -81,10 +105,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/glossary': typeof GlossaryRoute
   '/infusions': typeof InfusionsRoute
   '/library': typeof LibraryRouteWithChildren
+  '/membership': typeof MembershipRoute
   '/saved': typeof SavedRoute
+  '/api/droppy': typeof ApiDroppyRoute
   '/library/$category': typeof LibraryCategoryRoute
   '/peptide/$code': typeof PeptideCodeRoute
   '/library/': typeof LibraryIndexRoute
@@ -93,29 +120,38 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/glossary'
     | '/infusions'
     | '/library'
+    | '/membership'
     | '/saved'
+    | '/api/droppy'
     | '/library/$category'
     | '/peptide/$code'
     | '/library/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/glossary'
     | '/infusions'
+    | '/membership'
     | '/saved'
+    | '/api/droppy'
     | '/library/$category'
     | '/peptide/$code'
     | '/library'
   id:
     | '__root__'
     | '/'
+    | '/auth'
     | '/glossary'
     | '/infusions'
     | '/library'
+    | '/membership'
     | '/saved'
+    | '/api/droppy'
     | '/library/$category'
     | '/peptide/$code'
     | '/library/'
@@ -123,10 +159,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
   GlossaryRoute: typeof GlossaryRoute
   InfusionsRoute: typeof InfusionsRoute
   LibraryRoute: typeof LibraryRouteWithChildren
+  MembershipRoute: typeof MembershipRoute
   SavedRoute: typeof SavedRoute
+  ApiDroppyRoute: typeof ApiDroppyRoute
   PeptideCodeRoute: typeof PeptideCodeRoute
 }
 
@@ -137,6 +176,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/glossary': {
@@ -160,11 +206,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LibraryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/membership': {
+      id: '/membership'
+      path: '/membership'
+      fullPath: '/membership'
+      preLoaderRoute: typeof MembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/saved': {
       id: '/saved'
       path: '/saved'
       fullPath: '/saved'
       preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/droppy': {
+      id: '/api/droppy'
+      path: '/api/droppy'
+      fullPath: '/api/droppy'
+      preLoaderRoute: typeof ApiDroppyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library/': {
@@ -206,10 +266,13 @@ const LibraryRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
   GlossaryRoute: GlossaryRoute,
   InfusionsRoute: InfusionsRoute,
   LibraryRoute: LibraryRouteWithChildren,
+  MembershipRoute: MembershipRoute,
   SavedRoute: SavedRoute,
+  ApiDroppyRoute: ApiDroppyRoute,
   PeptideCodeRoute: PeptideCodeRoute,
 }
 export const routeTree = rootRouteImport

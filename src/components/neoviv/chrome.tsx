@@ -66,8 +66,16 @@ export function TabShell({
       <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/90 backdrop-blur">
         <div className="flex items-center justify-between px-5 py-3">
           <Wordmark />
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
-            {eyebrow ?? "Field guide"}
+          <span className="flex items-center gap-2">
+            <Link
+              to="/membership"
+              className="rounded-full border border-teal-300/60 bg-teal-tint px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-teal-700 transition-colors hover:border-teal-400"
+            >
+              plus
+            </Link>
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+              {eyebrow ?? "Field guide"}
+            </span>
           </span>
         </div>
       </header>
