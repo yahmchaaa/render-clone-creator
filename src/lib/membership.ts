@@ -1,0 +1,74 @@
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "./auth";
+
+export type MembershipStatus =
+  | "loading"
+  | "anonymous"
+  | "free"
+  | "trialing"
+  | "active"
+  | "past_due"
+  | "canceled";
+
+export interface Membership {
+  status: MembershipStatus;
+  /** True while a trial or paid period is running. */
+  isMember: boolean;
+  trialEndsAt: string | null;
+  currentPeriodEnd: string | null;
+}
+
+interface SubscriptionRow {
+  status: string;
+  trial_ends_at: string | null;
+  current_period_end: string | null;
+}
+
+const ENTITLED = new Set(["trialing", "active"]);
+
+/** Current user's membership entitlement, from the subscriptions table. */
+export function useMembership(): Membership {
+  const { user, loading: authLoading } = useAuth();
+
+  const query = useQuery<SubscriptionRow | null>({
+    queryKey: ["subscription", user?.id],
+    enabled: Boolean(user),
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("subscriptions")
+        .select("status, trial_ends_at, current_period_end")
+        .eq("user_id", user!.id)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+  });
+
+  if (authLoading || (user && query.isPending)) {
+    return {
+      status: "loading",
+      isMember: false,
+      trialEndsAt: null,
+      currentPeriodEnd: null,
+    };
+  }
+  if (!user) {
+    return {
+      status: "anonymous",
+      isMember: false,
+      trialEndsAt: null,
+      currentPeriodEnd: null,
+    };
+  }
+
+  const row = query.data ?? null;
+  const status = (row?.status ?? "free") as MembershipStatus;
+  return {
+    status,
+    isMember: ENTITLED.has(status),
+    trialEndsAt: row?.trial_ends_at ?? null,
+    currentPeriodEnd: row?.current_period_end ?? null,
+  };
+}
