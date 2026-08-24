@@ -165,7 +165,9 @@ export function Droppy() {
         {open ? (
           <X className="size-5 text-paper-raised" />
         ) : (
-          <Droplet className="size-5 text-paper-raised" />
+          <span className="animate-bob flex">
+            <Droplet className="size-5 text-paper-raised" />
+          </span>
         )}
       </button>
     </>
