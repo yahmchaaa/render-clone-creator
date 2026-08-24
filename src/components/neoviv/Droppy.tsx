@@ -1,6 +1,6 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
-import { Loader2, SendHorizontal, X } from "lucide-react";
+import { Droplet, Loader2, SendHorizontal, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { DropIcon } from "./DropIcon";
@@ -165,7 +165,7 @@ export function Droppy() {
         {open ? (
           <X className="size-5 text-paper-raised" />
         ) : (
-          <DropIcon className="h-6 w-5" dropClassName="fill-paper-raised" />
+          <Droplet className="size-5 text-paper-raised" />
         )}
       </button>
     </>

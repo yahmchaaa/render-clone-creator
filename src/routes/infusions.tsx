@@ -1,28 +1,32 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
-  Activity,
   ArrowUpRight,
   CalendarCheck,
+  ChevronDown,
   Clock3,
-  Droplets,
+  Dumbbell,
+  Lock,
   MapPin,
-  Plane,
-  ShieldPlus,
+  RotateCcw,
   Sparkles,
   Zap,
 } from "lucide-react";
+import { useState } from "react";
 import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
+import { MemberGate } from "@/components/neoviv/MemberGate";
 import {
-  INFUSION_BENEFITS,
-  INFUSION_INTRO,
+  DRIP_GUIDES,
+  INFUSION_PILLARS,
   INFUSION_SAFETY_NOTE,
   INFUSION_STEPS,
   NEOVIV_URL,
 } from "@/lib/data";
+import { useMembership } from "@/lib/membership";
+import { cn } from "@/lib/utils";
 
-/** Icon order matches INFUSION_BENEFITS / INFUSION_STEPS in @/lib/data. */
-const BENEFIT_ICONS = [Droplets, Zap, Activity, ShieldPlus, Plane, Sparkles];
+/** Icon order matches INFUSION_PILLARS / INFUSION_STEPS in @/lib/data. */
+const PILLAR_ICONS = [Dumbbell, Zap, Sparkles, RotateCcw];
 const STEP_ICONS = [CalendarCheck, MapPin, Clock3];
 
 export const Route = createFileRoute("/infusions")({
@@ -32,13 +36,13 @@ export const Route = createFileRoute("/infusions")({
       {
         name: "description",
         content:
-          "What an IV infusion does, why IV delivery absorbs so well, and how a nurse-led NeoViv visit fits your day across South Florida.",
+          "Recovery, energy, glow, and the morning-after reset — what IV infusions actually do, in plain language, from NeoViv's nurses.",
       },
       { property: "og:title", content: "IV infusions, explained — neoviv" },
       {
         property: "og:description",
         content:
-          "What an IV infusion does, why IV delivery absorbs so well, and how NeoViv brings nurse-led IV therapy to your door.",
+          "Recovery, energy, glow, and the morning-after reset — what IV infusions actually do, in plain language.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -48,37 +52,43 @@ export const Route = createFileRoute("/infusions")({
 });
 
 function Infusions() {
+  const membership = useMembership();
+  const [openGuide, setOpenGuide] = useState<string | null>(null);
+
   return (
     <DetailShell label="Infusions">
       <div className="space-y-6">
         <header className="space-y-2">
-          <Eyebrow>From the team behind this guide</Eyebrow>
+          <Eyebrow>NeoViv IV therapy</Eyebrow>
           <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
-            IV infusions, explained
+            Drip smarter.
           </h1>
           <p className="text-sm leading-relaxed text-ink-soft">
-            {INFUSION_INTRO}
+            An IV infusion skips the line — your digestive system — and delivers
+            fluids, vitamins, and aminos straight to your bloodstream.
+            Translation: faster recovery, real energy, and glow you can't
+            filter.
           </p>
         </header>
 
-        <section aria-labelledby="infusion-benefits" className="space-y-2.5">
+        <section aria-labelledby="infusion-pillars" className="space-y-2.5">
           <Eyebrow>
-            <span id="infusion-benefits">What infusions do</span>
+            <span id="infusion-pillars">What a drip does for you</span>
           </Eyebrow>
           <div className="grid grid-cols-2 gap-2.5">
-            {INFUSION_BENEFITS.map((b, i) => {
-              const Icon = BENEFIT_ICONS[i] ?? Droplets;
+            {INFUSION_PILLARS.map((p, i) => {
+              const Icon = PILLAR_ICONS[i] ?? DropIcon;
               return (
                 <div
-                  key={b.title}
+                  key={p.title}
                   className="rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm"
                 >
                   <Icon className="size-4 text-teal-700" />
                   <p className="mt-2 text-sm leading-tight font-bold text-ink">
-                    {b.title}
+                    {p.title}
                   </p>
                   <p className="mt-1 text-xs leading-snug text-ink-soft">
-                    {b.detail}
+                    {p.detail}
                   </p>
                 </div>
               );
@@ -92,7 +102,7 @@ function Infusions() {
           </Eyebrow>
           <ol className="space-y-2.5">
             {INFUSION_STEPS.map((s, i) => {
-              const Icon = STEP_ICONS[i] ?? Droplets;
+              const Icon = STEP_ICONS[i] ?? DropIcon;
               return (
                 <li
                   key={s.title}
@@ -113,6 +123,93 @@ function Infusions() {
               );
             })}
           </ol>
+        </section>
+
+        <section aria-labelledby="drip-guides" className="space-y-2.5">
+          <Eyebrow>
+            <span id="drip-guides">Members · Drip deep-dives</span>
+          </Eyebrow>
+
+          {membership.isMember ? (
+            <div className="space-y-2.5">
+              {DRIP_GUIDES.map((g) => {
+                const open = openGuide === g.slug;
+                return (
+                  <article
+                    key={g.slug}
+                    className="rounded-2xl border border-line bg-paper-raised shadow-sm"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenGuide(open ? null : g.slug)}
+                      aria-expanded={open}
+                      className="flex w-full items-start gap-3 p-3.5 text-left"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-sm font-bold text-ink">
+                          {g.title}
+                        </span>
+                        <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
+                          {g.teaser}
+                        </span>
+                        <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+                          {g.minutes}
+                        </span>
+                      </span>
+                      <ChevronDown
+                        className={cn(
+                          "mt-0.5 size-4 flex-none text-teal-700 transition-transform",
+                          open && "rotate-180",
+                        )}
+                      />
+                    </button>
+                    {open && (
+                      <div className="space-y-3 border-t border-line px-3.5 py-3.5">
+                        {g.sections.map((s) => (
+                          <div key={s.heading}>
+                            <h2 className="text-sm font-bold text-ink">
+                              {s.heading}
+                            </h2>
+                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                              {s.body}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          ) : membership.status === "loading" ? (
+            <div
+              className="h-44 animate-pulse rounded-2xl bg-muted"
+              aria-hidden="true"
+            />
+          ) : (
+            <div className="space-y-2.5">
+              <div className="grid grid-cols-2 gap-2.5">
+                {DRIP_GUIDES.map((g) => (
+                  <div
+                    key={g.slug}
+                    className="rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm"
+                  >
+                    <Lock className="size-3.5 text-ink-faint" />
+                    <p className="mt-2 text-sm leading-tight font-bold text-ink">
+                      {g.title}
+                    </p>
+                    <p className="mt-1 line-clamp-2 text-xs leading-snug text-ink-soft">
+                      {g.teaser}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <MemberGate
+                title="Drip deep-dives are members-only"
+                blurb="Recovery, NAD+ energy, glow, and the morning-after reset — full guides, free for 3 days."
+              />
+            </div>
+          )}
         </section>
 
         <div className="space-y-3 rounded-2xl border border-teal-300/60 bg-teal-tint p-4">

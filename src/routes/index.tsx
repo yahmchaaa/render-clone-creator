@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Search } from "lucide-react";
+import { ChevronRight, Search, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
 import { InfusionPromo } from "@/components/neoviv/InfusionPromo";
@@ -108,6 +108,22 @@ function Home() {
                 ))}
               </div>
             </section>
+
+            <Link
+              to="/membership"
+              className="flex items-center gap-3 rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm transition-colors hover:border-teal-400"
+            >
+              <Sparkles className="size-5 flex-none text-teal-700" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold text-ink">
+                  Go limitless
+                </span>
+                <span className="block truncate text-xs text-ink-faint">
+                  Every profile &amp; drip guide · try 3 days free
+                </span>
+              </span>
+              <ChevronRight className="size-4 flex-none text-teal-700" />
+            </Link>
 
             <InfusionPromo />
           </>

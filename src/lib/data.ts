@@ -1038,3 +1038,152 @@ export const INFUSION_STEPS: InfusionPoint[] = [
 
 export const INFUSION_SAFETY_NOTE =
   "Every NeoViv infusion is administered by a licensed nurse after a health review. This page is educational, not medical advice — talk to a qualified clinician about what's right for you.";
+
+/* ---- Membership ---- */
+
+export const MEMBERSHIP_PRICE = "$4.99";
+export const MEMBERSHIP_TRIAL_DAYS = 3;
+
+/** Order pairs with the icon list on the Membership screen. */
+export const MEMBERSHIP_PERKS: InfusionPoint[] = [
+  {
+    title: "Every full profile",
+    detail:
+      "Research summaries and studied uses for all 40+ peptides in the library — no locks.",
+  },
+  {
+    title: "Drip deep-dives",
+    detail:
+      "Longer, plain-language guides on recovery, energy, glow, and reset infusions.",
+  },
+  {
+    title: "Droppy, your sidekick",
+    detail:
+      "The AI guide that knows the whole library and answers in plain language.",
+  },
+  {
+    title: "New drops monthly",
+    detail:
+      "Fresh profiles and guides as the research conversation moves.",
+  },
+];
+
+/* ---- Youth-focused infusion pillars ---- */
+
+/** Order pairs with the icon list on the Infusions screen. */
+export const INFUSION_PILLARS: InfusionPoint[] = [
+  {
+    title: "Recovery & performance",
+    detail:
+      "Fluids, electrolytes, and aminos to help you bounce back from training, long runs, and everything in between.",
+  },
+  {
+    title: "Energy & focus",
+    detail:
+      "B-vitamins and NAD+ support your cells' own energy production — locked in, without the caffeine crash.",
+  },
+  {
+    title: "Skin & glow",
+    detail:
+      "Deep hydration plus antioxidants like glutathione and vitamin C — the inside-out glow routine.",
+  },
+  {
+    title: "Reset & immunity",
+    detail:
+      "The morning-after, post-flight, pre-festival reset: fluids, zinc, and vitamin C when you need to feel human on a schedule.",
+  },
+];
+
+/* ---- Drip deep-dives (members-only guides) ---- */
+
+export interface DripGuideSection {
+  heading: string;
+  body: string;
+}
+
+export interface DripGuide {
+  slug: string;
+  title: string;
+  minutes: string;
+  teaser: string;
+  sections: DripGuideSection[];
+}
+
+export const DRIP_GUIDES: DripGuide[] = [
+  {
+    slug: "recovery-playbook",
+    title: "The Recovery Playbook",
+    minutes: "3 min read",
+    teaser:
+      "Hard training drains more than your legs — here's what a recovery drip puts back, and when to book it.",
+    sections: [
+      {
+        heading: "What training takes out",
+        body: "Intense sessions burn through fluids, electrolytes, and amino acids, and generate oxidative stress. You feel it as soreness, heavy legs, and flat energy the next day. Food and water replace all of this eventually — digestion just takes the scenic route.",
+      },
+      {
+        heading: "What goes in a recovery drip",
+        body: "Recovery-style infusions typically combine fluids and electrolytes with amino blends, B-vitamins, and antioxidants such as vitamin C or glutathione. IV delivery bypasses the gut, so those nutrients are fully available to your bloodstream within the session rather than over hours.",
+      },
+      {
+        heading: "Timing it",
+        body: "Most people book within a day of a big effort — after races, tournaments, or a heavy training block. Think of it as a head start on the recovery your body is already doing, not a replacement for sleep, protein, and rest days.",
+      },
+    ],
+  },
+  {
+    slug: "nad-energy-molecule",
+    title: "NAD+ & the Energy Molecule",
+    minutes: "3 min read",
+    teaser:
+      "The coenzyme behind cellular energy — why it trends, and what to realistically expect from a session.",
+    sections: [
+      {
+        heading: "What NAD+ actually is",
+        body: "NAD+ (nicotinamide adenine dinucleotide) is a coenzyme found in every cell, central to turning food into ATP — your cells' energy currency. Levels naturally decline with age, which is one reason it has become a longevity-world favorite.",
+      },
+      {
+        heading: "Why people infuse it",
+        body: "Oral NAD+ is largely broken down in digestion, which is why clinics deliver it by IV or injection. People commonly report clearer energy and focus in the days after a session; research into its broader effects is active but still early.",
+      },
+      {
+        heading: "Setting expectations",
+        body: "An NAD+ drip runs slower than a hydration drip — often one to two hours, because fast infusion can cause temporary flushing or nausea. It's a 'feel it build over days' drip, not an instant buzz.",
+      },
+    ],
+  },
+  {
+    slug: "glow-guide",
+    title: "The Glow Guide",
+    minutes: "2 min read",
+    teaser:
+      "Glutathione, vitamin C, and what 'skin from within' actually means — beyond the filter.",
+    sections: [
+      {
+        heading: "Skin starts with hydration",
+        body: "Dehydrated skin looks dull, full stop. IV fluids restore hydration quickly, which is part of why people notice a fresher look the same day. The rest of the glow story is antioxidants.",
+      },
+      {
+        heading: "The antioxidant duo",
+        body: "Glutathione is the body's master antioxidant, and vitamin C supports normal collagen formation. Together they're the backbone of most glow-style drips — studied for roles in skin brightness and oxidative stress, with research still developing.",
+      },
+    ],
+  },
+  {
+    slug: "morning-after-reset",
+    title: "The Morning-After Reset",
+    minutes: "2 min read",
+    teaser:
+      "Festivals, flights, and big nights — the plain science of bouncing back fast.",
+    sections: [
+      {
+        heading: "Why you feel wrecked",
+        body: "Alcohol and long travel days are both dehydration multipliers: fluid loss, electrolyte imbalance, poor sleep, and inflammation stack up into the classic 'never again' morning.",
+      },
+      {
+        heading: "What a reset drip does",
+        body: "A reset-style infusion rehydrates directly and typically adds B-vitamins, vitamin C, and sometimes anti-nausea support. It won't erase last night, but replacing what you lost is the fastest route back to functional.",
+      },
+    ],
+  },
+];
