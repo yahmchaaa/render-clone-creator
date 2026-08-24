@@ -117,6 +117,135 @@ function Infusions() {
           </div>
         </section>
 
+        <section aria-labelledby="drip-menu" className="space-y-2.5">
+          <Eyebrow>
+            <span id="drip-menu">The drip menu · {INFUSION_TYPES.length} types</span>
+          </Eyebrow>
+          <p className="text-xs leading-snug text-ink-soft">
+            Every major infusion on the US market — tap one to see what's
+            inside, what it does, and who reaches for it.
+          </p>
+
+          <div
+            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
+            role="group"
+            aria-label="Filter drips by goal"
+          >
+            {DRIP_MENU_FILTERS.map((f) => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => {
+                  setDripFilter(f);
+                  setOpenDrip(null);
+                }}
+                aria-pressed={dripFilter === f}
+                className={cn(
+                  "pressable flex-none rounded-full border px-3.5 py-2 font-mono text-xs font-medium transition-colors",
+                  dripFilter === f
+                    ? "border-teal-700 bg-teal-700 text-paper-raised"
+                    : "border-teal-300/60 bg-teal-tint text-teal-700 hover:border-teal-400",
+                )}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-2.5">
+            {visibleDrips.map((d, i) => {
+              const open = openDrip === d.slug;
+              return (
+                <article
+                  key={d.slug}
+                  style={{ animationDelay: `${Math.min(i, 5) * 60}ms` }}
+                  className="animate-rise rounded-2xl border border-line bg-paper-raised shadow-sm"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenDrip(open ? null : d.slug)}
+                    aria-expanded={open}
+                    className="flex w-full items-start gap-3 p-3.5 text-left"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="text-sm font-bold text-ink">
+                          {d.name}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-teal-700">
+                          {d.aka}
+                        </span>
+                      </span>
+                      <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
+                        {d.tagline}
+                      </span>
+                      <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+                        <span>{d.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{d.session}</span>
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "mt-0.5 size-4 flex-none text-teal-700 transition-transform",
+                        open && "rotate-180",
+                      )}
+                    />
+                  </button>
+                  {open && (
+                    <div className="space-y-3 border-t border-line px-3.5 py-3.5">
+                      <div>
+                        <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                          What's inside
+                        </h2>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {d.inside.map((ing) => (
+                            <span
+                              key={ing}
+                              className="rounded-full border border-teal-300/60 bg-teal-tint px-2.5 py-1 font-mono text-[10px] font-medium text-teal-700"
+                            >
+                              {ing}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                          What it does
+                        </h2>
+                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                          {d.whatItDoes}
+                        </p>
+                      </div>
+                      <div>
+                        <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                          Good for
+                        </h2>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {d.goodFor.map((g) => (
+                            <span
+                              key={g}
+                              className="rounded-full border border-line bg-paper px-2.5 py-1 text-[11px] text-ink-soft"
+                            >
+                              {g}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          <LoadMore
+            remaining={dripsRemaining}
+            onLoadMore={loadMoreDrips}
+            label="drips"
+          />
+        </section>
+
         <section aria-labelledby="how-it-works" className="space-y-2.5">
           <Eyebrow>
             <span id="how-it-works">How a NeoViv visit works</span>
