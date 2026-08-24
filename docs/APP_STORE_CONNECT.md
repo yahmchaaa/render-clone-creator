@@ -14,6 +14,11 @@ This in-repo copy keeps the essentials versioned with the code.
 - **Launch screens:** `public/splash/launch-{1290x2796,1179x2556,1170x2532}.png`,
   plus the SSR'd inline splash in `src/routes/__root.tsx`
 - **PWA:** `public/manifest.webmanifest`, theme `#0D9488`, background `#FCFAF7`
+- **Native shell:** Capacitor (`capacitor.config.ts`, appId `app.neoviv.guide`) loads the
+  published URL via `server.url`; `capacitor-shell/` is the offline fallback. On a Mac:
+  `bun run cap:sync` → `bun run ios:open` → set team/version → archive → TestFlight.
+  Note: Google blocks OAuth inside embedded webviews — verify Google sign-in on device;
+  magic-link email auth is the reliable fallback.
 - **Billing:** `BILLING_LIVE=false` in `src/lib/membership.ts`. When live, membership
   gates ONLY the deals tier (first-drip discount, member pricing, Drop newsletter).
   Library, profiles, drip menu, deep-dives, glossary, Droppy stay free — always.
