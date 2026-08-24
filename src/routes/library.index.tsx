@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
+import { Eyebrow, LoadMore, TabShell } from "@/components/neoviv/chrome";
+import { usePaged } from "@/hooks/use-paged";
 import {
   CATEGORIES,
   LAST_UPDATED,
@@ -29,6 +30,7 @@ export const Route = createFileRoute("/library/")({
 });
 
 function Library() {
+  const { visible, remaining, loadMore } = usePaged(CATEGORIES, 6);
   return (
     <TabShell eyebrow="Library">
       <div className="space-y-5">
@@ -40,7 +42,7 @@ function Library() {
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
-          {CATEGORIES.map((c) => (
+          {visible.map((c) => (
             <Link
               key={c}
               to="/library/$category"
@@ -63,6 +65,12 @@ function Library() {
             </Link>
           ))}
         </div>
+
+        <LoadMore
+          remaining={remaining}
+          onLoadMore={loadMore}
+          label="categories"
+        />
 
         <p className="pt-2 text-center font-mono text-[11px] tracking-wide text-ink-faint">
           {PEPTIDES.length} peptide profiles · Updated {LAST_UPDATED}

@@ -121,3 +121,25 @@ export function Eyebrow({ children }: { children: ReactNode }) {
     </p>
   );
 }
+
+/** "Load more" button for paged lists. Renders nothing when fully expanded. */
+export function LoadMore({
+  remaining,
+  onLoadMore,
+  label,
+}: {
+  remaining: number;
+  onLoadMore: () => void;
+  label: string;
+}) {
+  if (remaining <= 0) return null;
+  return (
+    <button
+      type="button"
+      onClick={onLoadMore}
+      className="w-full rounded-xl border border-teal-300/60 bg-teal-tint px-3.5 py-3 font-mono text-xs font-medium text-teal-700 transition-colors hover:border-teal-400"
+    >
+      Show more {label} · {remaining} remaining
+    </button>
+  );
+}

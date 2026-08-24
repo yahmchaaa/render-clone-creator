@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
+import { Eyebrow, LoadMore, TabShell } from "@/components/neoviv/chrome";
+import { usePaged } from "@/hooks/use-paged";
 import { GLOSSARY, termSlug } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -41,22 +42,36 @@ function Glossary() {
     [],
   );
 
-  const visible = q
-    ? sorted.filter(
-        (t) =>
-          t.term.toLowerCase().includes(q) ||
-          t.definition.toLowerCase().includes(q),
-      )
-    : sorted;
+  const filtered = useMemo(
+    () =>
+      q
+        ? sorted.filter(
+            (t) =>
+              t.term.toLowerCase().includes(q) ||
+              t.definition.toLowerCase().includes(q),
+          )
+        : sorted,
+    [q, sorted],
+  );
+
+  const { visible, remaining, loadMore, reveal } = usePaged(filtered, 12, q);
 
   const highlightSlug = term ? termSlug(term) : null;
+  const highlightIndex = highlightSlug
+    ? filtered.findIndex((t) => termSlug(t.term) === highlightSlug)
+    : -1;
 
-  // Deep-link from a peptide detail page: scroll to the referenced term.
+  // Deep-link from a peptide detail page: page far enough to render the term…
+  useEffect(() => {
+    if (highlightIndex >= 0) reveal(highlightIndex);
+  }, [highlightIndex, reveal]);
+
+  // …then scroll to it once it's mounted.
   useEffect(() => {
     if (!highlightSlug) return;
     const el = document.getElementById(`term-${highlightSlug}`);
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, [highlightSlug]);
+  }, [highlightSlug, visible]);
 
   return (
     <TabShell eyebrow="Glossary">
@@ -80,30 +95,37 @@ function Glossary() {
           />
         </label>
 
-        {visible.length === 0 ? (
+        {filtered.length === 0 ? (
           <p className="py-8 text-center text-sm text-ink-faint">
             No terms match that search.
           </p>
         ) : (
-          <div className="divide-y divide-line rounded-2xl border border-line bg-paper-raised px-4 shadow-sm">
-            {visible.map((t) => (
-              <div
-                key={t.term}
-                id={`term-${termSlug(t.term)}`}
-                className={cn(
-                  "scroll-mt-24 rounded-lg py-3.5 transition-colors",
-                  highlightSlug === termSlug(t.term) && "bg-teal-tint/70 px-2",
-                )}
-              >
-                <h2 className="font-mono text-sm font-semibold text-teal-700">
-                  {t.term}
-                </h2>
-                <p className="mt-1 text-sm leading-snug text-ink-soft">
-                  {t.definition}
-                </p>
-              </div>
-            ))}
-          </div>
+          <>
+            <div className="divide-y divide-line rounded-2xl border border-line bg-paper-raised px-4 shadow-sm">
+              {visible.map((t) => (
+                <div
+                  key={t.term}
+                  id={`term-${termSlug(t.term)}`}
+                  className={cn(
+                    "scroll-mt-24 rounded-lg py-3.5 transition-colors",
+                    highlightSlug === termSlug(t.term) && "bg-teal-tint/70 px-2",
+                  )}
+                >
+                  <h2 className="font-mono text-sm font-semibold text-teal-700">
+                    {t.term}
+                  </h2>
+                  <p className="mt-1 text-sm leading-snug text-ink-soft">
+                    {t.definition}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <LoadMore
+              remaining={remaining}
+              onLoadMore={loadMore}
+              label="terms"
+            />
+          </>
         )}
       </div>
     </TabShell>

@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as GlossaryRouteImport } from './routes/glossary'
+import { Route as InfusionsRouteImport } from './routes/infusions'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as LibraryIndexRouteImport } from './routes/library.index'
@@ -25,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const GlossaryRoute = GlossaryRouteImport.update({
   id: '/glossary',
   path: '/glossary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InfusionsRoute = InfusionsRouteImport.update({
+  id: '/infusions',
+  path: '/infusions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibraryRoute = LibraryRouteImport.update({
@@ -56,6 +62,7 @@ const PeptideCodeRoute = PeptideCodeRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/glossary': typeof GlossaryRoute
+  '/infusions': typeof InfusionsRoute
   '/library': typeof LibraryRouteWithChildren
   '/saved': typeof SavedRoute
   '/library/$category': typeof LibraryCategoryRoute
@@ -65,6 +72,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/glossary': typeof GlossaryRoute
+  '/infusions': typeof InfusionsRoute
   '/saved': typeof SavedRoute
   '/library/$category': typeof LibraryCategoryRoute
   '/peptide/$code': typeof PeptideCodeRoute
@@ -74,6 +82,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/glossary': typeof GlossaryRoute
+  '/infusions': typeof InfusionsRoute
   '/library': typeof LibraryRouteWithChildren
   '/saved': typeof SavedRoute
   '/library/$category': typeof LibraryCategoryRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/glossary'
+    | '/infusions'
     | '/library'
     | '/saved'
     | '/library/$category'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/glossary'
+    | '/infusions'
     | '/saved'
     | '/library/$category'
     | '/peptide/$code'
@@ -102,6 +113,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/glossary'
+    | '/infusions'
     | '/library'
     | '/saved'
     | '/library/$category'
@@ -112,6 +124,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   GlossaryRoute: typeof GlossaryRoute
+  InfusionsRoute: typeof InfusionsRoute
   LibraryRoute: typeof LibraryRouteWithChildren
   SavedRoute: typeof SavedRoute
   PeptideCodeRoute: typeof PeptideCodeRoute
@@ -131,6 +144,13 @@ declare module '@tanstack/react-router' {
       path: '/glossary'
       fullPath: '/glossary'
       preLoaderRoute: typeof GlossaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/infusions': {
+      id: '/infusions'
+      path: '/infusions'
+      fullPath: '/infusions'
+      preLoaderRoute: typeof InfusionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library': {
@@ -187,6 +207,7 @@ const LibraryRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   GlossaryRoute: GlossaryRoute,
+  InfusionsRoute: InfusionsRoute,
   LibraryRoute: LibraryRouteWithChildren,
   SavedRoute: SavedRoute,
   PeptideCodeRoute: PeptideCodeRoute,

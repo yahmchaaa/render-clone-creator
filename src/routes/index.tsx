@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
+import { InfusionPromo } from "@/components/neoviv/InfusionPromo";
 import { PeptideRow } from "@/components/neoviv/PeptideRow";
 import { SafetyBanner } from "@/components/neoviv/SafetyBanner";
 import { StatusPill } from "@/components/neoviv/StatusPill";
@@ -107,6 +108,8 @@ function Home() {
                 ))}
               </div>
             </section>
+
+            <InfusionPromo />
           </>
         )}
       </div>
