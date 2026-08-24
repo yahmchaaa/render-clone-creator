@@ -40,13 +40,13 @@ export const Route = createFileRoute("/infusions")({
       {
         name: "description",
         content:
-          "Recovery, energy, glow, and the morning-after reset — what IV infusions actually do, in plain language, from NeoViv's nurses.",
+          "Every IV drip on the US market — Myers' Cocktail, NAD+, glutathione, recovery, glow, and more — what each one does, in plain language.",
       },
       { property: "og:title", content: "IV infusions, explained — neoviv" },
       {
         property: "og:description",
         content:
-          "Recovery, energy, glow, and the morning-after reset — what IV infusions actually do, in plain language.",
+          "Every IV drip on the US market, explained in plain language — what's inside, what it does, and who it's for.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -55,9 +55,26 @@ export const Route = createFileRoute("/infusions")({
   component: Infusions,
 });
 
+const DRIP_MENU_FILTERS = ["All", ...INFUSION_TYPE_CATEGORIES] as const;
+
 function Infusions() {
   const membership = useMembership();
   const [openGuide, setOpenGuide] = useState<string | null>(null);
+  const [dripFilter, setDripFilter] = useState<string>("All");
+  const [openDrip, setOpenDrip] = useState<string | null>(null);
+
+  const filteredDrips = useMemo(
+    () =>
+      dripFilter === "All"
+        ? INFUSION_TYPES
+        : INFUSION_TYPES.filter((d) => d.category === dripFilter),
+    [dripFilter],
+  );
+  const {
+    visible: visibleDrips,
+    remaining: dripsRemaining,
+    loadMore: loadMoreDrips,
+  } = usePaged(filteredDrips, 6, dripFilter);
 
   return (
     <DetailShell label="Infusions">
