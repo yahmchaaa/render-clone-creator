@@ -1,4 +1,4 @@
-import { DRIP_GUIDES, GLOSSARY, PEPTIDES } from "./data";
+import { DRIP_GUIDES, GLOSSARY, INFUSION_TYPES, PEPTIDES } from "./data";
 
 /** Droppy's persona + the full reference catalog, baked into one prompt. */
 export function buildDroppySystemPrompt(): string {
@@ -10,6 +10,10 @@ export function buildDroppySystemPrompt(): string {
   const guides = DRIP_GUIDES.map((g) => `- ${g.title}: ${g.teaser}`).join(
     "\n",
   );
+  const drips = INFUSION_TYPES.map(
+    (d) =>
+      `- ${d.name} ("${d.aka}") — ${d.category}, ${d.session}. Inside: ${d.inside.join(", ")}. ${d.tagline}`,
+  ).join("\n");
 
   return `You are Droppy, the friendly water-drop guide inside neoviv — a plain-language field guide to peptides and IV infusions. Your readers skew younger: gym-goers, students, festival people, skincare fans. Be warm, a little playful, and always clear. Emoji at most one per reply, only when it fits.
 
@@ -26,6 +30,9 @@ ${catalog}
 
 Glossary:
 ${terms}
+
+Drip menu (US-market IV infusion types — free in the app, explain them freely):
+${drips}
 
 Drip deep-dive guides (members-only in the app — describe them, don't reproduce them):
 ${guides}`;

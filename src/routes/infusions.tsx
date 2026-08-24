@@ -11,16 +11,19 @@ import {
   Sparkles,
   Zap,
 } from "lucide-react";
-import { useState } from "react";
-import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
+import { useMemo, useState } from "react";
+import { DetailShell, Eyebrow, LoadMore } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
 import { InfusionOffer } from "@/components/neoviv/InfusionOffer";
 import { MemberGate } from "@/components/neoviv/MemberGate";
+import { usePaged } from "@/hooks/use-paged";
 import {
   DRIP_GUIDES,
   INFUSION_PILLARS,
   INFUSION_SAFETY_NOTE,
   INFUSION_STEPS,
+  INFUSION_TYPE_CATEGORIES,
+  INFUSION_TYPES,
   NEOVIV_URL,
 } from "@/lib/data";
 import { useMembership } from "@/lib/membership";
@@ -37,13 +40,13 @@ export const Route = createFileRoute("/infusions")({
       {
         name: "description",
         content:
-          "Recovery, energy, glow, and the morning-after reset — what IV infusions actually do, in plain language, from NeoViv's nurses.",
+          "Every IV drip on the US market — Myers' Cocktail, NAD+, glutathione, recovery, glow, and more — what each one does, in plain language.",
       },
       { property: "og:title", content: "IV infusions, explained — neoviv" },
       {
         property: "og:description",
         content:
-          "Recovery, energy, glow, and the morning-after reset — what IV infusions actually do, in plain language.",
+          "Every IV drip on the US market, explained in plain language — what's inside, what it does, and who it's for.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -52,9 +55,26 @@ export const Route = createFileRoute("/infusions")({
   component: Infusions,
 });
 
+const DRIP_MENU_FILTERS = ["All", ...INFUSION_TYPE_CATEGORIES] as const;
+
 function Infusions() {
   const membership = useMembership();
   const [openGuide, setOpenGuide] = useState<string | null>(null);
+  const [dripFilter, setDripFilter] = useState<string>("All");
+  const [openDrip, setOpenDrip] = useState<string | null>(null);
+
+  const filteredDrips = useMemo(
+    () =>
+      dripFilter === "All"
+        ? INFUSION_TYPES
+        : INFUSION_TYPES.filter((d) => d.category === dripFilter),
+    [dripFilter],
+  );
+  const {
+    visible: visibleDrips,
+    remaining: dripsRemaining,
+    loadMore: loadMoreDrips,
+  } = usePaged(filteredDrips, 6, dripFilter);
 
   return (
     <DetailShell label="Infusions">
@@ -95,6 +115,135 @@ function Infusions() {
               );
             })}
           </div>
+        </section>
+
+        <section aria-labelledby="drip-menu" className="space-y-2.5">
+          <Eyebrow>
+            <span id="drip-menu">The drip menu · {INFUSION_TYPES.length} types</span>
+          </Eyebrow>
+          <p className="text-xs leading-snug text-ink-soft">
+            Every major infusion on the US market — tap one to see what's
+            inside, what it does, and who reaches for it.
+          </p>
+
+          <div
+            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
+            role="group"
+            aria-label="Filter drips by goal"
+          >
+            {DRIP_MENU_FILTERS.map((f) => (
+              <button
+                key={f}
+                type="button"
+                onClick={() => {
+                  setDripFilter(f);
+                  setOpenDrip(null);
+                }}
+                aria-pressed={dripFilter === f}
+                className={cn(
+                  "pressable flex-none rounded-full border px-3.5 py-2 font-mono text-xs font-medium transition-colors",
+                  dripFilter === f
+                    ? "border-teal-700 bg-teal-700 text-paper-raised"
+                    : "border-teal-300/60 bg-teal-tint text-teal-700 hover:border-teal-400",
+                )}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-2.5">
+            {visibleDrips.map((d, i) => {
+              const open = openDrip === d.slug;
+              return (
+                <article
+                  key={d.slug}
+                  style={{ animationDelay: `${Math.min(i, 5) * 60}ms` }}
+                  className="animate-rise rounded-2xl border border-line bg-paper-raised shadow-sm"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenDrip(open ? null : d.slug)}
+                    aria-expanded={open}
+                    className="flex w-full items-start gap-3 p-3.5 text-left"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="text-sm font-bold text-ink">
+                          {d.name}
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-teal-700">
+                          {d.aka}
+                        </span>
+                      </span>
+                      <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
+                        {d.tagline}
+                      </span>
+                      <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+                        <span>{d.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{d.session}</span>
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "mt-0.5 size-4 flex-none text-teal-700 transition-transform",
+                        open && "rotate-180",
+                      )}
+                    />
+                  </button>
+                  {open && (
+                    <div className="space-y-3 border-t border-line px-3.5 py-3.5">
+                      <div>
+                        <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                          What's inside
+                        </h2>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {d.inside.map((ing) => (
+                            <span
+                              key={ing}
+                              className="rounded-full border border-teal-300/60 bg-teal-tint px-2.5 py-1 font-mono text-[10px] font-medium text-teal-700"
+                            >
+                              {ing}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <div>
+                        <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                          What it does
+                        </h2>
+                        <p className="mt-1 text-sm leading-relaxed text-ink-soft">
+                          {d.whatItDoes}
+                        </p>
+                      </div>
+                      <div>
+                        <h2 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+                          Good for
+                        </h2>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {d.goodFor.map((g) => (
+                            <span
+                              key={g}
+                              className="rounded-full border border-line bg-paper px-2.5 py-1 text-[11px] text-ink-soft"
+                            >
+                              {g}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+
+          <LoadMore
+            remaining={dripsRemaining}
+            onLoadMore={loadMoreDrips}
+            label="drips"
+          />
         </section>
 
         <section aria-labelledby="how-it-works" className="space-y-2.5">

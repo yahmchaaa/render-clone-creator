@@ -1187,3 +1187,237 @@ export const DRIP_GUIDES: DripGuide[] = [
     ],
   },
 ];
+
+/* ---- Drip menu: infusion types on the US market ---- */
+
+export interface InfusionType {
+  slug: string;
+  name: string;
+  aka: string;
+  /** One of INFUSION_TYPE_CATEGORIES. */
+  category: string;
+  session: string;
+  inside: string[];
+  tagline: string;
+  whatItDoes: string;
+  goodFor: string[];
+}
+
+export const INFUSION_TYPE_CATEGORIES = [
+  "Recovery",
+  "Energy",
+  "Glow",
+  "Immunity",
+  "Clinical",
+] as const;
+
+export const INFUSION_TYPES: InfusionType[] = [
+  {
+    slug: "myers-cocktail",
+    name: "Myers' Cocktail",
+    aka: "The OG",
+    category: "Energy",
+    session: "45–60 min",
+    inside: ["Magnesium", "Calcium", "B-complex", "B12", "Vitamin C"],
+    tagline:
+      "The original IV vitamin drip — a 1960s formula that started the entire industry.",
+    whatItDoes:
+      "Named for Baltimore physician John Myers, this is the blueprint most modern drips are built on: magnesium, calcium, B-vitamins, and vitamin C delivered straight to the bloodstream. It's the all-rounder — people reach for it for general energy, immune support, and those weeks when everything feels like a lot. Research on the formula itself is limited, but each ingredient has well-documented roles in normal energy metabolism and immune function.",
+    goodFor: ["First-timers", "All-around reset", "Low-energy weeks"],
+  },
+  {
+    slug: "pure-hydration",
+    name: "Pure Hydration",
+    aka: "The classic",
+    category: "Recovery",
+    session: "30–45 min",
+    inside: ["Saline or Lactated Ringer's", "Electrolytes"],
+    tagline:
+      "Just fluids and electrolytes — the same foundation hospitals use, minus the waiting room.",
+    whatItDoes:
+      "The simplest drip on the menu and the backbone of every other one. When you're already depleted — heat, flights, training, a stomach bug — drinking water has to queue behind digestion. IV fluids skip the line, restoring hydration directly. No vitamins, no extras, no mystery: this is the drip for 'I just need to feel human again.'",
+    goodFor: ["Heat days", "Post-flight", "Sweat-heavy workouts"],
+  },
+  {
+    slug: "nad-plus",
+    name: "NAD+",
+    aka: "The longevity drip",
+    category: "Energy",
+    session: "1–2 hrs",
+    inside: ["NAD+ (nicotinamide adenine dinucleotide)"],
+    tagline:
+      "The coenzyme your cells use to make energy — slow-dripped, because fast isn't the point.",
+    whatItDoes:
+      "NAD+ sits at the center of how cells turn food into ATP, your energy currency — and levels naturally decline with age. Oral NAD+ is largely broken down in digestion, which is why clinics infuse it. Sessions run slow (one to two hours) because a fast drip can cause temporary flushing or nausea. People commonly describe clearer energy and focus building over the days after; broader longevity research is active but still early.",
+    goodFor: ["Deep energy", "Focus blocks", "Longevity-curious"],
+  },
+  {
+    slug: "b12-energy",
+    name: "B12 Energy",
+    aka: "The spark",
+    category: "Energy",
+    session: "30–45 min",
+    inside: ["Vitamin B12", "B-complex", "Fluids"],
+    tagline:
+      "B-vitamins that support your body's own energy production — no caffeine, no crash.",
+    whatItDoes:
+      "B12 supports normal red blood cell formation and cellular energy production, and it's famously hard to get enough of on plant-based diets — it's found almost entirely in animal foods. A B12 drip restocks it directly. This is the 'locked in without the jitters' option: steady support for your cells' energy machinery rather than a stimulant spike.",
+    goodFor: ["Plant-based diets", "Study sessions", "Busy weeks"],
+  },
+  {
+    slug: "athletic-recovery",
+    name: "Athletic Recovery",
+    aka: "The comeback",
+    category: "Recovery",
+    session: "45–60 min",
+    inside: ["Fluids", "Electrolytes", "Amino blend", "Magnesium", "B vitamins", "Vitamin C"],
+    tagline:
+      "Fluids, aminos, and electrolytes to replace what hard training actually takes.",
+    whatItDoes:
+      "Intense sessions drain fluids, electrolytes, and amino acids while generating oxidative stress — that's the soreness and heavy legs the next day. Recovery drips combine rehydration with amino blends (the building blocks of muscle repair), magnesium, and antioxidants like vitamin C. Think of it as a head start on the recovery your body is already doing — not a replacement for sleep and protein.",
+    goodFor: ["Post-race", "Tournament weekends", "Heavy training blocks"],
+  },
+  {
+    slug: "morning-after",
+    name: "Morning-After Reset",
+    aka: "The hangover helper",
+    category: "Recovery",
+    session: "45–60 min",
+    inside: ["Fluids", "Electrolytes", "B vitamins", "Vitamin C", "Anti-nausea support"],
+    tagline:
+      "Festivals, weddings, big nights — the fastest route back to functional.",
+    whatItDoes:
+      "Alcohol is a dehydration multiplier: fluid loss, electrolyte imbalance, poor sleep, and inflammation stack into the classic 'never again' morning. A reset drip rehydrates directly, restocks B-vitamins, and can include anti-nausea support after a nurse's health review. It won't erase last night — but replacing what you lost beats waiting it out on the couch.",
+    goodFor: ["Festivals", "Weddings", "Big nights out"],
+  },
+  {
+    slug: "travel-reset",
+    name: "Jet Lag & Travel Reset",
+    aka: "The red-eye remedy",
+    category: "Recovery",
+    session: "45 min",
+    inside: ["Fluids", "Electrolytes", "B-complex", "Vitamin C", "Zinc"],
+    tagline:
+      "Cabin air is desert-dry — this is the 'land and feel like yourself' drip.",
+    whatItDoes:
+      "A few hours at altitude dehydrates you more than you'd guess, and broken sleep compounds it. Travel drips pair direct rehydration with B-vitamins for energy metabolism and vitamin C plus zinc for normal immune function — the two things frequent flyers deplete fastest. Popular on both sides of a trip: pre-flight to start topped up, post-flight to arrive human.",
+    goodFor: ["Long flights", "Work trips", "Away-game weekends"],
+  },
+  {
+    slug: "glow",
+    name: "Glow",
+    aka: "The beauty drip",
+    category: "Glow",
+    session: "45–60 min",
+    inside: ["Biotin", "Vitamin C", "Glutathione", "Fluids"],
+    tagline:
+      "Deep hydration plus the antioxidant duo — the inside-out glow routine.",
+    whatItDoes:
+      "Dehydrated skin looks dull, full stop — so glow drips start with direct rehydration, then add the antioxidants. Biotin supports normal hair and skin, vitamin C supports normal collagen formation, and glutathione is the body's own master antioxidant. It's the favorite before events, shoots, and weddings: a same-week freshness that works from the bloodstream out, not the filter down.",
+    goodFor: ["Events", "Photoshoots", "Skincare maximalists"],
+  },
+  {
+    slug: "glutathione-push",
+    name: "Glutathione",
+    aka: "The master antioxidant",
+    category: "Glow",
+    session: "15–30 min",
+    inside: ["Glutathione"],
+    tagline:
+      "Your body's own master antioxidant, topped up — solo or stacked onto another drip.",
+    whatItDoes:
+      "Glutathione is made by your body and defends cells against oxidative stress — but production dips with age, stress, and hard training. IV delivery raises blood levels far more reliably than oral supplements, which digestion largely breaks down. It's often given as a quick 'push' after a hydration or glow drip, and is studied for roles in detoxification pathways and skin brightness.",
+    goodFor: ["Glow stacks", "Recovery add-on", "Antioxidant support"],
+  },
+  {
+    slug: "immunity",
+    name: "Immunity",
+    aka: "The shield",
+    category: "Immunity",
+    session: "45–60 min",
+    inside: ["Vitamin C", "Zinc", "Vitamin D", "Fluids"],
+    tagline:
+      "The immune-function trio — for cold season, travel season, and everyone's-coughing season.",
+    whatItDoes:
+      "Vitamin C, zinc, and vitamin D each have well-documented roles in normal immune function — this drip simply delivers them without the gut as a middleman. It won't make you invincible (nothing will), but keeping these nutrients topped up is one of the more evidence-backed things you can do when the office starts dropping like flies.",
+    goodFor: ["Cold season", "Pre-travel", "Everyone's coughing"],
+  },
+  {
+    slug: "high-dose-vitamin-c",
+    name: "High-Dose Vitamin C",
+    aka: "The big C",
+    category: "Immunity",
+    session: "60–90 min",
+    inside: ["High-dose vitamin C"],
+    tagline:
+      "Antioxidant support at blood levels you simply can't reach with a gummy.",
+    whatItDoes:
+      "Oral vitamin C absorption plateaus — your gut caps how much gets through. IV delivery pushes blood levels many times higher, where vitamin C acts as a potent antioxidant. It's a staple of integrative clinics, and research continues into its wider roles. Higher doses require a nurse's health review first, which NeoViv handles as part of booking.",
+    goodFor: ["Intensive immune support", "Recovery support", "Antioxidant reset"],
+  },
+  {
+    slug: "magnesium-calm",
+    name: "Magnesium Calm",
+    aka: "The chill drip",
+    category: "Recovery",
+    session: "30–45 min",
+    inside: ["Magnesium", "Fluids"],
+    tagline:
+      "The relaxation mineral — for tense shoulders, restless nights, and wired weeks.",
+    whatItDoes:
+      "Magnesium supports normal muscle relaxation and nervous-system function, and modern diets run chronically low on it. IV magnesium bypasses the digestive upset that high-dose oral magnesium can cause. People reach for it during high-stress stretches, for muscle tightness, and as an evening wind-down — it's the closest a drip gets to a deep exhale.",
+    goodFor: ["Tense weeks", "Muscle tightness", "Wind-down support"],
+  },
+  {
+    slug: "migraine-relief",
+    name: "Migraine & Head Relief",
+    aka: "The head-clearer",
+    category: "Clinical",
+    session: "45–60 min",
+    inside: ["Magnesium", "Fluids", "Anti-nausea support", "Pain support"],
+    tagline:
+      "The ER-style 'headache cocktail,' adapted for a calm room and a nurse at your side.",
+    whatItDoes:
+      "Emergency departments have long used IV combinations — fluids, magnesium, and symptom-targeted support — for severe headaches and migraines. The concierge version brings the same idea to your couch, minus the fluorescent lights. Because this drip involves medication-level support, it always follows a health review, and recurring migraines deserve a real workup with your clinician.",
+    goodFor: ["Migraine-prone", "Tension-heavy weeks", "After a health review"],
+  },
+  {
+    slug: "iron-infusion",
+    name: "Iron Infusion",
+    aka: "The rebuild",
+    category: "Clinical",
+    session: "60+ min",
+    inside: ["Iron (clinical formulation)", "Fluids"],
+    tagline:
+      "For diagnosed low iron — the clinical fix when oral supplements aren't cutting it.",
+    whatItDoes:
+      "Iron deficiency is one of the most common nutrient gaps in the US, especially among women and endurance athletes — and oral iron is famously rough on the stomach and slow to work. IV iron rebuilds stores directly, with energy typically improving over the following weeks. This one is strictly clinical: it requires lab work showing deficiency and medical oversight, not just feeling tired.",
+    goodFor: ["Diagnosed low iron", "Always tired, confirmed by labs", "When oral iron fails"],
+  },
+  {
+    slug: "alpha-lipoic-acid",
+    name: "Alpha-Lipoic Acid",
+    aka: "The amplifier",
+    category: "Clinical",
+    session: "30–45 min",
+    inside: ["Alpha-lipoic acid", "Fluids"],
+    tagline:
+      "The antioxidant that recharges other antioxidants — including glutathione itself.",
+    whatItDoes:
+      "Alpha-lipoic acid (ALA) is unusual among antioxidants: it works in both water and fat environments, and it helps regenerate other antioxidants like glutathione and vitamin C back into active form. It's studied for roles in nerve health and oxidative stress, and clinics often pair it with glutathione in antioxidant-focused protocols. Research is promising but still developing.",
+    goodFor: ["Antioxidant protocols", "Pairs with glutathione", "Oxidative-stress support"],
+  },
+  {
+    slug: "lipo-mic",
+    name: "Lipo (MIC) Metabolism",
+    aka: "The metabolism blend",
+    category: "Energy",
+    session: "30–45 min",
+    inside: ["Methionine", "Inositol", "Choline", "B12", "Fluids"],
+    tagline:
+      "Nutrients that support normal fat metabolism — a training partner, not a shortcut.",
+    whatItDoes:
+      "MIC stands for methionine, inositol, and choline — nutrients involved in how the body processes fats, usually paired with B12. Honest framing: these support normal metabolism, and they work best alongside training and nutrition, not instead of them. People typically book it as part of a broader program rather than a one-off.",
+    goodFor: ["Training programs", "Metabolism support", "Structured plans"],
+  },
+];
