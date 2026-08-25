@@ -111,9 +111,9 @@ function Home() {
 
             <Link
               to="/membership"
-              className="flex items-center gap-3 rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm transition-colors hover:border-teal-400"
+              className="flex items-center gap-3 rounded-2xl border border-coral-line bg-coral-tint p-3.5 shadow-sm transition-colors hover:border-coral-500"
             >
-              <Sparkles className="size-5 flex-none text-teal-700" />
+              <Sparkles className="size-5 flex-none text-coral-700" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-bold text-ink">
                   Go limitless
@@ -122,7 +122,7 @@ function Home() {
                   Every profile &amp; drip guide · try 3 days free
                 </span>
               </span>
-              <ChevronRight className="size-4 flex-none text-teal-700" />
+              <ChevronRight className="size-4 flex-none text-coral-700" />
             </Link>
 
             <InfusionPromo />

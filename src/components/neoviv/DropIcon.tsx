@@ -27,9 +27,9 @@ export function DropIcon({ className }: { className?: string }) {
           y2="27"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stopColor="#8FE0D4" />
-          <stop offset="0.55" stopColor="#16B0A2" />
-          <stop offset="1" stopColor="#0A6A63" />
+          <stop stopColor="#93E3D3" />
+          <stop offset="0.55" stopColor="#14B8A6" />
+          <stop offset="1" stopColor="#0D9488" />
         </linearGradient>
       </defs>
     </svg>
