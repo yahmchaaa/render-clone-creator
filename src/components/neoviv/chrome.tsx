@@ -69,7 +69,7 @@ export function TabShell({
           <span className="flex items-center gap-2">
             <Link
               to="/membership"
-              className="rounded-full border border-teal-300/60 bg-teal-tint px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-teal-700 transition-colors hover:border-teal-400"
+              className="rounded-full border border-coral-line bg-coral-tint px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-coral-700 transition-colors hover:border-coral-500"
             >
               plus
             </Link>

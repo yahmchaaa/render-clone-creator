@@ -26,7 +26,7 @@ const config: CapacitorConfig = {
   ios: {
     scheme: "neoviv",
     // Paper background so overscroll never flashes white behind the app.
-    backgroundColor: "#FCFAF7",
+    backgroundColor: "#F7F1E5",
     contentInset: "always",
     allowsLinkPreview: false,
     // Let users leave the webview for external destinations (neoviv.app,

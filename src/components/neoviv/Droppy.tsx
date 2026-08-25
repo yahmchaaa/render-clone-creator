@@ -160,7 +160,7 @@ export function Droppy() {
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close Droppy assistant" : "Ask Droppy"}
         aria-expanded={open}
-        className="fixed bottom-24 right-4 z-50 flex size-13 items-center justify-center rounded-full bg-teal-700 p-3 shadow-lg transition-transform hover:scale-105 active:scale-95"
+        className="fixed bottom-24 right-4 z-50 flex size-13 items-center justify-center rounded-full bg-coral-500 p-3 shadow-lg transition-all hover:scale-105 hover:bg-coral-700 active:scale-95"
       >
         {open ? (
           <X className="size-5 text-paper-raised" />

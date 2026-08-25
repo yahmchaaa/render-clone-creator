@@ -13,7 +13,8 @@ This in-repo copy keeps the essentials versioned with the code.
   master at `src/assets/neoviv-icon-master.png`
 - **Launch screens:** `public/splash/launch-{1290x2796,1179x2556,1170x2532}.png`,
   plus the SSR'd inline splash in `src/routes/__root.tsx`
-- **PWA:** `public/manifest.webmanifest`, theme `#0D9488`, background `#FCFAF7`
+- **PWA:** `public/manifest.webmanifest`, theme `#0D9488`, background `#F7F1E5`
+  (Warm Sand + Coral palette: bg `#F7F1E5`, teal `#0D9488`, coral `#E4572E`, ink `#23201B`)
 - **Native shell:** Capacitor (`capacitor.config.ts`, appId `app.neoviv.guide`) loads the
   published URL via `server.url`; `capacitor-shell/` is the offline fallback. On a Mac:
   `bun run cap:sync` → `bun run ios:open` → set team/version → archive → TestFlight.
