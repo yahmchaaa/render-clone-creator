@@ -65,38 +65,48 @@
   --color-amber-tint: var(--amber-tint);
   --color-amber-ink: var(--amber-ink);
   --color-amber-line: var(--amber-line);
+  --color-coral-700: var(--coral-700);
+  --color-coral-500: var(--coral-500);
+  --color-coral-tint: var(--coral-tint);
+  --color-coral-line: var(--coral-line);
 }
 
 :root {
   --radius: 0.75rem;
 
-  /* Surfaces & ink */
-  --paper: #f6faf9;
-  --paper-raised: #ffffff;
-  --ink: #0b1210;
-  --ink-soft: #4c5c57;
-  --ink-faint: #86958f;
-  --line: #dce6e2;
-  --muted: #eef4f2;
+  /* Surfaces & ink — warm sand base, warm near-black ink */
+  --paper: #f7f1e5;
+  --paper-raised: #fffdf7;
+  --ink: #23201b;
+  --ink-soft: #5c5648;
+  --ink-faint: #9a917d;
+  --line: #e6dbc6;
+  --muted: #f1e9d8;
 
   /* Teal — primary brand */
-  --teal-700: #0a6a63;
-  --teal-500: #16b0a2;
-  --teal-400: #3fcbbd;
-  --teal-300: #8fe0d4;
-  --teal-tint: #e4f4f1;
+  --teal-700: #0d9488;
+  --teal-500: #14b8a6;
+  --teal-400: #3fcfba;
+  --teal-300: #93e3d3;
+  --teal-tint: #ddf0e9;
 
-  /* Mint — secondary accent, success/approved only */
-  --mint-500: #33e794;
-  --mint-tint: #e3faf0;
+  /* Coral — secondary accent, warmth & energy */
+  --coral-700: #c2451f;
+  --coral-500: #e4572e;
+  --coral-tint: #fbe4d8;
+  --coral-line: #f2c5ac;
+
+  /* Mint — success/approved only */
+  --mint-500: #2ecf8a;
+  --mint-tint: #e2f7ec;
   --mint-ink: #1e5b3f;
-  --mint-line: #b9e8cf;
+  --mint-line: #b3e4c8;
 
   /* Amber — RUO / caution */
   --amber-500: #e0a64b;
-  --amber-tint: #fbf0de;
+  --amber-tint: #f9ecd6;
   --amber-ink: #8a5d17;
-  --amber-line: #ecd3a0;
+  --amber-line: #eccf9a;
 
   --destructive: oklch(0.577 0.245 27.325);
 }
