@@ -3,8 +3,8 @@
 Canonical copy lives in the downloadable kit (`/mnt/documents/app-store-connect-kit.md`).
 This in-repo copy keeps the essentials versioned with the code.
 
-- **Privacy policy:** in-app route `/privacy` — public URL after publish:
-  `https://project--b4d56084-db25-4a8d-8235-008590117720.lovable.app/privacy`
+- **Privacy policy:** in-app route `/privacy` — live at
+  `https://render-clone-creator.lovable.app/privacy` (verified 200)
 - **Support email:** `support@neoviv.app` (must be monitored before submission)
 - **Categories:** Health & Fitness (primary), Reference (secondary) · Age rating 12+
 - **Account deletion (guideline 5.1.1(v)):** Membership screen → Account → Delete account,
