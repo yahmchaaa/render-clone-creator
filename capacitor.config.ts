@@ -20,7 +20,7 @@ const config: CapacitorConfig = {
   webDir: "capacitor-shell",
   server: {
     // Published production URL — the shell renders this site.
-    url: "https://project--b4d56084-db25-4a8d-8235-008590117720.lovable.app",
+    url: "https://render-clone-creator.lovable.app",
     cleartext: false,
   },
   ios: {
