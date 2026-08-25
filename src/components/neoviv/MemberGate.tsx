@@ -27,7 +27,7 @@ export function MemberGate({
       </p>
       <Link
         to="/membership"
-        className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-paper-raised transition-colors hover:bg-teal-500"
+        className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500"
       >
         <DropIcon className="h-3.5 w-3" />
         Try 3 days free

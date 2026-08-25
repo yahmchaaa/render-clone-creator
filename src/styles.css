@@ -5,8 +5,8 @@
 /*
  * neoviv design system — "drops of life"
  *
- * Light-only UI (paper background, no dark mode for v1).
- * Brand colors are exact hex values sampled from the neoviv brand assets.
+ * Dark-only UI (warm black base, no light mode for v1).
+ * Teal stays the brand primary; coral is the energy accent.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
@@ -31,7 +31,7 @@
   --color-popover: var(--paper-raised);
   --color-popover-foreground: var(--ink);
   --color-primary: var(--teal-500);
-  --color-primary-foreground: var(--paper-raised);
+  --color-primary-foreground: var(--onfill);
   --color-secondary: var(--teal-tint);
   --color-secondary-foreground: var(--teal-700);
   --color-muted: var(--muted);
@@ -39,11 +39,12 @@
   --color-accent: var(--teal-tint);
   --color-accent-foreground: var(--teal-700);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--paper-raised);
+  --color-destructive-foreground: var(--onfill);
   --color-border: var(--line);
   --color-input: var(--line);
   --color-ring: var(--teal-500);
   --color-ring-offset-background: var(--paper);
+  --color-onfill: var(--onfill);
 
   /* neoviv brand tokens */
   --color-paper: var(--paper);
@@ -74,39 +75,42 @@
 :root {
   --radius: 0.75rem;
 
-  /* Surfaces & ink — warm sand base, warm near-black ink */
-  --paper: #f7f1e5;
-  --paper-raised: #fffdf7;
-  --ink: #23201b;
-  --ink-soft: #5c5648;
-  --ink-faint: #9a917d;
-  --line: #e6dbc6;
-  --muted: #f1e9d8;
+  /* Surfaces & ink — warm black base, warm off-white ink */
+  --paper: #0d0b08;
+  --paper-raised: #1b1611;
+  --ink: #f6f1e4;
+  --ink-soft: #cfc4ae;
+  --ink-faint: #8f8571;
+  --line: #2c251c;
+  --muted: #221c14;
 
-  /* Teal — primary brand */
+  /* Text/icons that sit on saturated fills (teal buttons, coral FAB) */
+  --onfill: #fdf8ec;
+
+  /* Teal — primary brand (same fills as light; tint goes dark) */
   --teal-700: #0d9488;
   --teal-500: #14b8a6;
   --teal-400: #3fcfba;
   --teal-300: #93e3d3;
-  --teal-tint: #ddf0e9;
+  --teal-tint: #0f2b25;
 
   /* Coral — secondary accent, warmth & energy */
-  --coral-700: #c2451f;
+  --coral-700: #ff7a4d;
   --coral-500: #e4572e;
-  --coral-tint: #fbe4d8;
-  --coral-line: #f2c5ac;
+  --coral-tint: #2c1810;
+  --coral-line: #55301f;
 
   /* Mint — success/approved only */
-  --mint-500: #2ecf8a;
-  --mint-tint: #e2f7ec;
-  --mint-ink: #1e5b3f;
-  --mint-line: #b3e4c8;
+  --mint-500: #34d399;
+  --mint-tint: #0f271c;
+  --mint-ink: #7fe3b5;
+  --mint-line: #1d4732;
 
   /* Amber — RUO / caution */
-  --amber-500: #e0a64b;
-  --amber-tint: #f9ecd6;
-  --amber-ink: #8a5d17;
-  --amber-line: #eccf9a;
+  --amber-500: #e5b45c;
+  --amber-tint: #291f0e;
+  --amber-ink: #eec984;
+  --amber-line: #55411b;
 
   --destructive: oklch(0.577 0.245 27.325);
 }
@@ -130,7 +134,7 @@
 
   ::selection {
     background-color: var(--color-teal-500);
-    color: var(--color-paper-raised);
+    color: var(--color-onfill);
   }
 }
 
