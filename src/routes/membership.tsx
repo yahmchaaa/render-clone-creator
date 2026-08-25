@@ -161,7 +161,7 @@ function Membership() {
             <Link
               to="/auth"
               search={{ next: "/membership" }}
-              className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-paper-raised transition-colors hover:bg-teal-500"
+              className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500"
             >
               <DropIcon className="h-3.5 w-3" />
               Sign in to start free trial
@@ -178,7 +178,7 @@ function Membership() {
               type="button"
               onClick={() => void startTrial()}
               disabled={busy}
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-paper-raised transition-colors hover:bg-teal-500 disabled:opacity-50"
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500 disabled:opacity-50"
             >
               {busy ? (
                 <Loader2 className="size-4 animate-spin" />

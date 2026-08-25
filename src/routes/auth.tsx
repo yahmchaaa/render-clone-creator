@@ -182,7 +182,7 @@ function AuthPage() {
               <button
                 type="submit"
                 disabled={busy}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-paper-raised transition-colors hover:bg-teal-500 disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500 disabled:opacity-50"
               >
                 {busy && <Loader2 className="size-4 animate-spin" />}
                 {mode === "signin" ? "Sign in" : "Create account"}

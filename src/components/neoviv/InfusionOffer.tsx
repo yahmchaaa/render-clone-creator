@@ -26,7 +26,7 @@ export function InfusionOffer() {
       <div className="grid grid-cols-2 gap-2.5">
         <a
           href="sms:+13054843007?&body=NEODROP30"
-          className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-3 py-3 text-sm font-semibold text-paper-raised transition-colors hover:bg-teal-500"
+          className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-3 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500"
         >
           <MessageCircle className="size-4" />
           Text us

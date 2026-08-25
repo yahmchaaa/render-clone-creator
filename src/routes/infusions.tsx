@@ -204,7 +204,7 @@ function Infusions() {
                 className={cn(
                   "pressable flex-none rounded-full border px-3.5 py-2 font-mono text-xs font-medium transition-colors",
                   dripFilter === f
-                    ? "border-teal-700 bg-teal-700 text-paper-raised"
+                    ? "border-teal-700 bg-teal-700 text-onfill"
                     : "border-teal-300/60 bg-teal-tint text-teal-700 hover:border-teal-400",
                 )}
               >
@@ -276,7 +276,7 @@ function Infusions() {
                         className={cn(
                           "pressable mt-0.5 flex size-7 flex-none items-center justify-center rounded-full border transition-colors",
                           selected
-                            ? "border-teal-700 bg-teal-700 text-paper-raised"
+                            ? "border-teal-700 bg-teal-700 text-onfill"
                             : "border-teal-300/60 bg-teal-tint text-teal-700 hover:border-teal-400",
                           compareFull && "opacity-40",
                         )}
@@ -476,7 +476,7 @@ function Infusions() {
             href={NEOVIV_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-paper-raised transition-colors hover:bg-teal-500"
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500"
           >
             Visit neoviv.app
             <ArrowUpRight className="size-4" />
@@ -513,7 +513,7 @@ function Infusions() {
               type="button"
               onClick={() => setCompareOpen(true)}
               disabled={compareSlugs.length < 2}
-              className="pressable rounded-xl bg-teal-700 px-3.5 py-2.5 text-xs font-semibold text-paper-raised transition-colors hover:bg-teal-500 disabled:opacity-40"
+              className="pressable rounded-xl bg-teal-700 px-3.5 py-2.5 text-xs font-semibold text-onfill transition-colors hover:bg-teal-500 disabled:opacity-40"
             >
               Compare
             </button>
@@ -552,7 +552,7 @@ function CompareSheet({
       role="dialog"
       aria-modal="true"
       aria-label="Compare drips side by side"
-      className="fixed inset-0 z-50 flex flex-col justify-end bg-ink/40 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex flex-col justify-end bg-black/60 backdrop-blur-sm"
       onClick={onClose}
     >
       <div

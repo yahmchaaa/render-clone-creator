@@ -100,7 +100,7 @@ export function Droppy() {
                   className={cn(
                     "max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-snug",
                     m.role === "user"
-                      ? "ml-auto bg-teal-700 text-paper-raised"
+                      ? "ml-auto bg-teal-700 text-onfill"
                       : "mr-auto border border-line bg-muted text-ink",
                   )}
                 >
@@ -147,7 +147,7 @@ export function Droppy() {
               type="submit"
               disabled={busy || !input.trim()}
               aria-label="Send message"
-              className="flex size-10 flex-none items-center justify-center rounded-xl bg-teal-700 text-paper-raised transition-colors hover:bg-teal-500 disabled:opacity-40"
+              className="flex size-10 flex-none items-center justify-center rounded-xl bg-teal-700 text-onfill transition-colors hover:bg-teal-500 disabled:opacity-40"
             >
               <SendHorizontal className="size-4" />
             </button>
@@ -163,10 +163,10 @@ export function Droppy() {
         className="fixed bottom-24 right-4 z-50 flex size-13 items-center justify-center rounded-full bg-coral-500 p-3 shadow-lg transition-all hover:scale-105 hover:bg-coral-700 active:scale-95"
       >
         {open ? (
-          <X className="size-5 text-paper-raised" />
+          <X className="size-5 text-onfill" />
         ) : (
           <span className="animate-bob flex">
-            <Droplet className="size-5 text-paper-raised" />
+            <Droplet className="size-5 text-onfill" />
           </span>
         )}
       </button>
