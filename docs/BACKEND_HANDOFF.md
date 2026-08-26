@@ -5,6 +5,50 @@ exists today (Aug 26, 2026), not aspirations.
 
 ---
 
+## 0. App purpose, audience, identity
+
+**neoviv** ("drops of life") is a mobile-first, dark-themed, plain-language **field guide to
+research peptides and IV infusions**, and the educational front door to NeoViv's concierge IV
+therapy service. Compliance-first: everything is educational/research framing, never medical
+advice; safety banners are always visible and never gated.
+
+- **Audience**: younger wellness/performance-curious users (recovery, energy/focus, skin/glow,
+  reset/immunity) plus researchers scanning peptide basics.
+- **Identity**: app name `neoviv`, iOS bundle ID `app.neoviv.guide`, marketing site
+  https://neoviv.app, app published at https://render-clone-creator.lovable.app,
+  support `support@neoviv.app`, privacy policy at `/privacy`, SMS lead line
+  `+1 305 484 3007` (keyword `NEODROP30`).
+
+**Core user flows**
+1. Home → featured peptides / infusion pillars / "what's actually in the bag" photo card.
+2. Library → 8 categories → peptide detail (`/peptide/$code`) → related glossary terms.
+3. Glossary A–Z with paging; Saved (localStorage bookmarks).
+4. `/infusions`: 16-drip menu with search, 2–3 drip compare sheet, 4 deep-dive guides,
+   pillars, safety note, and the gated 30%-off first-drip offer.
+5. `/whats-inside`: Olympia pharmacy reference — 8 IV kits + 16 ingredients with real vial
+   photos, concentrations, plain-language "what it does".
+6. Droppy (free AI assistant) reachable from every screen via a floating mascot FAB.
+7. Auth (`/auth`) → `/membership` (early access = free today) → account deletion.
+
+---
+
+## 0b. Frontend stack
+
+- **Framework**: TanStack Start v1 (React 19, Vite 7, Cloudflare Worker SSR).
+- **Routing**: file-based TanStack Router (`src/routes`), per-route `head()` SEO metadata.
+- **Styling**: Tailwind v4 via `src/styles.css` `@theme` tokens — dark-only warm-black
+  (bg `#0D0B08`, surface `#1B1611`, ink `#F6F1E4`, teal `#0D9488`, coral `#E4572E`).
+  Custom utilities: `pressable`, `animate-rise/bob/pop`. shadcn/ui + Radix primitives,
+  lucide-react icons, sonner toasts.
+- **State**: TanStack Query (subscription + async reads), React local state, localStorage for
+  bookmarks; no Redux/Zustand.
+- **Key libs**: `@ai-sdk/react` (Droppy streaming chat), `ai`/`@ai-sdk/openai` server-side,
+  `react-hook-form` + `zod`, `react-markdown`, `@capacitor/core` + `@capacitor/ios`.
+- **Hooks**: `src/hooks/use-paged.ts` (client-side paging), `use-mobile.tsx`.
+
+---
+
+
 ## 1. Stack and runtime facts
 
 | Thing | Reality |
