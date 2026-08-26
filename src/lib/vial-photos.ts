@@ -3,6 +3,15 @@
  * sheets, cut out onto transparency so the vials sit on the dark theme.
  * Keys match IV_INGREDIENTS / IV_KITS slugs.
  */
+import alleviate from "@/assets/vials/alleviate.png.asset.json";
+import ascorbicAcid from "@/assets/vials/ascorbic-acid.png.asset.json";
+import brainstorm from "@/assets/vials/brainstorm.png.asset.json";
+import circulatePremix from "@/assets/vials/circulate-premix.png.asset.json";
+import debloat from "@/assets/vials/debloat.png.asset.json";
+import getUpAndGo from "@/assets/vials/get-up-and-go.png.asset.json";
+import healing from "@/assets/vials/healing.png.asset.json";
+import reboot from "@/assets/vials/reboot.png.asset.json";
+import taurine from "@/assets/vials/taurine.png.asset.json";
 import alphaLipoicAcid from "@/assets/vials/alpha-lipoic-acid.png.asset.json";
 import calciumChloride from "@/assets/vials/calcium-chloride.png.asset.json";
 import dhea from "@/assets/vials/dhea.png.asset.json";
@@ -20,6 +29,15 @@ import vitaComplex from "@/assets/vials/vita-complex.png.asset.json";
 import zincSulfate from "@/assets/vials/zinc-sulfate.png.asset.json";
 
 export const VIAL_PHOTOS: Record<string, string> = {
+  "alleviate": alleviate.url,
+  "ascorbic-acid": ascorbicAcid.url,
+  "brainstorm": brainstorm.url,
+  "circulate-premix": circulatePremix.url,
+  "debloat": debloat.url,
+  "get-up-and-go": getUpAndGo.url,
+  "healing": healing.url,
+  "reboot": reboot.url,
+  "taurine": taurine.url,
   "alpha-lipoic-acid": alphaLipoicAcid.url,
   "calcium-chloride": calciumChloride.url,
   dhea: dhea.url,
