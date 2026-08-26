@@ -327,8 +327,18 @@ function IngredientCard({
         aria-expanded={open}
         className="flex w-full items-start gap-3 px-3.5 py-3 text-left"
       >
+        {photo && (
+          <img
+            src={photo}
+            alt={`${ing.name} vial`}
+            width={56}
+            height={56}
+            loading="lazy"
+            className="mt-0.5 size-14 shrink-0 rounded-lg bg-muted object-contain p-1"
+          />
+        )}
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2">
+          <span className="flex flex-wrap items-center gap-2">
             <span className="font-display text-base font-semibold text-ink">
               {ing.name}
             </span>
