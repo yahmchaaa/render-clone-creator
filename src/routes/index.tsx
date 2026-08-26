@@ -13,6 +13,18 @@ import {
   categorySlug,
   getFeatured,
 } from "@/lib/data";
+import insideHero from "@/assets/whats-inside-hero.jpg.asset.json";
+import { vialPhoto } from "@/lib/vial-photos";
+
+const HOME_VIALS = [
+  "vita-complex",
+  "glutathione",
+  "mineral-blend",
+  "methylcobalamin",
+  "alpha-lipoic-acid",
+  "myers-premix",
+] as const;
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
