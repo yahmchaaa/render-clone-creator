@@ -29,15 +29,15 @@ import vitaComplex from "@/assets/vials/vita-complex.png.asset.json";
 import zincSulfate from "@/assets/vials/zinc-sulfate.png.asset.json";
 
 export const VIAL_PHOTOS: Record<string, string> = {
-  "alleviate": alleviate.url,
+  alleviate: alleviate.url,
   "ascorbic-acid": ascorbicAcid.url,
-  "brainstorm": brainstorm.url,
+  brainstorm: brainstorm.url,
   "circulate-premix": circulatePremix.url,
-  "debloat": debloat.url,
+  debloat: debloat.url,
   "get-up-and-go": getUpAndGo.url,
-  "healing": healing.url,
-  "reboot": reboot.url,
-  "taurine": taurine.url,
+  healing: healing.url,
+  reboot: reboot.url,
+  taurine: taurine.url,
   "alpha-lipoic-acid": alphaLipoicAcid.url,
   "calcium-chloride": calciumChloride.url,
   dhea: dhea.url,
