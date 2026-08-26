@@ -23,13 +23,13 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
-      { title: "Sign in : neoviv" },
+      { title: "Sign in: neoviv" },
       {
         name: "description",
         content:
           "Sign in to neoviv to start your 3-day free trial and unlock the full peptide field guide.",
       },
-      { property: "og:title", content: "Sign in : neoviv" },
+      { property: "og:title", content: "Sign in: neoviv" },
       {
         property: "og:description",
         content:
@@ -79,7 +79,7 @@ function AuthPage() {
       }
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Something went wrong.",
+        error instanceof Error ? error.message: "Something went wrong.",
       );
     } finally {
       setBusy(false);

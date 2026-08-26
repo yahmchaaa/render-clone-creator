@@ -15,9 +15,9 @@ const SECTIONS: { heading: string; body: string[] }[] = [
     heading: "What we collect",
     body: [
       "Account email and password (if you create an account), used only to sign you in. You can also sign in with Google; we receive your name and email from Google and nothing else.",
-      "Membership status : once paid membership launches, we store your subscription state (trial, active, canceled) so the app knows which deals to show you. Payment details are handled by our payments provider and never touch our servers.",
-      "Saved profiles : your bookmarked peptides live in your device's local storage only. They are never uploaded to us.",
-      "Droppy conversations : messages you send to Droppy are processed by our AI provider to generate an answer. Don't share personal or health details with Droppy; conversations aren't used to build a profile about you.",
+      "Membership status: once paid membership launches, we store your subscription state (trial, active, canceled) so the app knows which deals to show you. Payment details are handled by our payments provider and never touch our servers.",
+      "Saved profiles: your bookmarked peptides live in your device's local storage only. They are never uploaded to us.",
+      "Droppy conversations: messages you send to Droppy are processed by our AI provider to generate an answer. Don't share personal or health details with Droppy; conversations aren't used to build a profile about you.",
     ],
   },
   {
@@ -58,13 +58,13 @@ const SECTIONS: { heading: string; body: string[] }[] = [
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy policy : neoviv" },
+      { title: "Privacy policy: neoviv" },
       {
         name: "description",
         content:
           "How neoviv handles your data: what we collect, what we never do, and how to delete your account.",
       },
-      { property: "og:title", content: "Privacy policy : neoviv" },
+      { property: "og:title", content: "Privacy policy: neoviv" },
       {
         property: "og:description",
         content:

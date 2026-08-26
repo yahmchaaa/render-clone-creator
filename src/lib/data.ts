@@ -275,7 +275,7 @@ export const PEPTIDES: Peptide[] = [
     researchSummary: `Has more human trial data than most research compounds (including multi-month studies), but it was never approved and development was discontinued. ${HEDGE}`,
     safetyNotes: [
       ...RUO_BASE,
-      "Not actually a peptide : it's an orally active small molecule.",
+      "Not actually a peptide: it's an orally active small molecule.",
       "Prohibited in competitive sport under WADA rules.",
     ],
     relatedTerms: ["Agonist", "Secretagogue", "Receptor"],
@@ -404,7 +404,7 @@ export const PEPTIDES: Peptide[] = [
     researchSummary: `Evidence is limited to animal and cell studies; there are no published human trials. ${HEDGE}`,
     safetyNotes: [
       ...RUO_BASE,
-      "Not actually a peptide : it's a small-molecule enzyme inhibitor.",
+      "Not actually a peptide: it's a small-molecule enzyme inhibitor.",
       "No human safety data exists.",
     ],
     relatedTerms: ["RUO", "In Vitro"],
@@ -857,7 +857,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     term: "GLP-1",
     definition:
-      "Glucagon-Like Peptide-1 : a hormone/receptor target involved in blood sugar and appetite regulation.",
+      "Glucagon-Like Peptide-1: a hormone/receptor target involved in blood sugar and appetite regulation.",
   },
   {
     term: "Half-life",
@@ -917,7 +917,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     term: "RUO",
     definition:
-      "Research Use Only : a label meaning a substance is sold for lab research, not approved or labeled for human use.",
+      "Research Use Only: a label meaning a substance is sold for lab research, not approved or labeled for human use.",
   },
   {
     term: "Secretagogue",
@@ -999,7 +999,7 @@ export const INFUSION_BENEFITS: InfusionPoint[] = [
   {
     title: "Natural energy",
     detail:
-      "B-vitamins and amino blends support the body's own energy production : no caffeine spike, no crash.",
+      "B-vitamins and amino blends support the body's own energy production: no caffeine spike, no crash.",
   },
   {
     title: "Faster recovery",
@@ -1085,7 +1085,7 @@ export const INFUSION_PILLARS: InfusionPoint[] = [
   {
     title: "Energy & focus",
     detail:
-      "B-vitamins and NAD+ support your cells' own energy production : locked in, without the caffeine crash.",
+      "B-vitamins and NAD+ support your cells' own energy production: locked in, without the caffeine crash.",
   },
   {
     title: "Skin & glow",
@@ -1162,7 +1162,7 @@ export const DRIP_GUIDES: DripGuide[] = [
     title: "The Glow Guide",
     minutes: "2 min read",
     teaser:
-      "Glutathione, vitamin C, and what 'skin from within' actually means : beyond the filter.",
+      "Glutathione, vitamin C, and what 'skin from within' actually means: beyond the filter.",
     sections: [
       {
         heading: "Skin starts with hydration",
@@ -1227,7 +1227,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     tagline:
       "The original IV vitamin drip: a 1960s formula that started the entire industry.",
     whatItDoes:
-      "Named for Baltimore physician John Myers, this is the blueprint most modern drips are built on: magnesium, calcium, B-vitamins, and vitamin C delivered straight to the bloodstream. It's the all-rounder : people reach for it for general energy, immune support, and those weeks when everything feels like a lot. Research on the formula itself is limited, but each ingredient has well-documented roles in normal energy metabolism and immune function.",
+      "Named for Baltimore physician John Myers, this is the blueprint most modern drips are built on: magnesium, calcium, B-vitamins, and vitamin C delivered straight to the bloodstream. It's the all-rounder: people reach for it for general energy, immune support, and those weeks when everything feels like a lot. Research on the formula itself is limited, but each ingredient has well-documented roles in normal energy metabolism and immune function.",
     goodFor: ["First-timers", "All-around reset", "Low-energy weeks"],
   },
   {
@@ -1240,7 +1240,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     tagline:
       "Just fluids and electrolytes: the same foundation hospitals use, minus the waiting room.",
     whatItDoes:
-      "The simplest drip on the menu and the backbone of every other one. When you're already depleted : heat, flights, training, a stomach bug, drinking water has to queue behind digestion. IV fluids skip the line, restoring hydration directly. No vitamins, no extras, no mystery: this is the drip for 'I just need to feel human again.'",
+      "The simplest drip on the menu and the backbone of every other one. When you're already depleted: heat, flights, training, a stomach bug, drinking water has to queue behind digestion. IV fluids skip the line, restoring hydration directly. No vitamins, no extras, no mystery: this is the drip for 'I just need to feel human again.'",
     goodFor: ["Heat days", "Post-flight", "Sweat-heavy workouts"],
   },
   {
@@ -1264,7 +1264,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "30–45 min",
     inside: ["Vitamin B12", "B-complex", "Fluids"],
     tagline:
-      "B-vitamins that support your body's own energy production : no caffeine, no crash.",
+      "B-vitamins that support your body's own energy production: no caffeine, no crash.",
     whatItDoes:
       "B12 supports normal red blood cell formation and cellular energy production, and it's famously hard to get enough of on plant-based diets, it's found almost entirely in animal foods. A B12 drip restocks it directly. This is the 'locked in without the jitters' option: steady support for your cells' energy machinery rather than a stimulant spike.",
     goodFor: ["Plant-based diets", "Study sessions", "Busy weeks"],
@@ -1292,7 +1292,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     tagline:
       "Festivals, weddings, big nights, the fastest route back to functional.",
     whatItDoes:
-      "Alcohol is a dehydration multiplier: fluid loss, electrolyte imbalance, poor sleep, and inflammation stack into the classic 'never again' morning. A reset drip rehydrates directly, restocks B-vitamins, and can include anti-nausea support after a nurse's health review. It won't erase last night : but replacing what you lost beats waiting it out on the couch.",
+      "Alcohol is a dehydration multiplier: fluid loss, electrolyte imbalance, poor sleep, and inflammation stack into the classic 'never again' morning. A reset drip rehydrates directly, restocks B-vitamins, and can include anti-nausea support after a nurse's health review. It won't erase last night: but replacing what you lost beats waiting it out on the couch.",
     goodFor: ["Festivals", "Weddings", "Big nights out"],
   },
   {
@@ -1303,7 +1303,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "45 min",
     inside: ["Fluids", "Electrolytes", "B-complex", "Vitamin C", "Zinc"],
     tagline:
-      "Cabin air is desert-dry : this is the 'land and feel like yourself' drip.",
+      "Cabin air is desert-dry: this is the 'land and feel like yourself' drip.",
     whatItDoes:
       "A few hours at altitude dehydrates you more than you'd guess, and broken sleep compounds it. Travel drips pair direct rehydration with B-vitamins for energy metabolism and vitamin C plus zinc for normal immune function, the two things frequent flyers deplete fastest. Popular on both sides of a trip: pre-flight to start topped up, post-flight to arrive human.",
     goodFor: ["Long flights", "Work trips", "Away-game weekends"],
@@ -1342,7 +1342,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "45–60 min",
     inside: ["Vitamin C", "Zinc", "Vitamin D", "Fluids"],
     tagline:
-      "The immune-function trio : for cold season, travel season, and everyone's-coughing season.",
+      "The immune-function trio: for cold season, travel season, and everyone's-coughing season.",
     whatItDoes:
       "Vitamin C, zinc, and vitamin D each have well-documented roles in normal immune function, this drip simply delivers them without the gut as a middleman. It won't make you invincible (nothing will), but keeping these nutrients topped up is one of the more evidence-backed things you can do when the office starts dropping like flies.",
     goodFor: ["Cold season", "Pre-travel", "Everyone's coughing"],
@@ -1368,7 +1368,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "30–45 min",
     inside: ["Magnesium", "Fluids"],
     tagline:
-      "The relaxation mineral : for tense shoulders, restless nights, and wired weeks.",
+      "The relaxation mineral: for tense shoulders, restless nights, and wired weeks.",
     whatItDoes:
       "Magnesium supports normal muscle relaxation and nervous-system function, and modern diets run chronically low on it. IV magnesium bypasses the digestive upset that high-dose oral magnesium can cause. People reach for it during high-stress stretches, for muscle tightness, and as an evening wind-down, it's the closest a drip gets to a deep exhale.",
     goodFor: ["Tense weeks", "Muscle tightness", "Wind-down support"],
@@ -1394,7 +1394,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "60+ min",
     inside: ["Iron (clinical formulation)", "Fluids"],
     tagline:
-      "For diagnosed low iron : the clinical fix when oral supplements aren't cutting it.",
+      "For diagnosed low iron: the clinical fix when oral supplements aren't cutting it.",
     whatItDoes:
       "Iron deficiency is one of the most common nutrient gaps in the US, especially among women and endurance athletes, and oral iron is famously rough on the stomach and slow to work. IV iron rebuilds stores directly, with energy typically improving over the following weeks. This one is strictly clinical: it requires lab work showing deficiency and medical oversight, not just feeling tired.",
     goodFor: ["Diagnosed low iron", "Always tired, confirmed by labs", "When oral iron fails"],

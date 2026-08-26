@@ -6,6 +6,6 @@ import { createServerFn } from "@tanstack/react-start";
  */
 export const createCheckoutSession = createServerFn({ method: "POST" }).handler(
   async () => {
-    throw new Error("Checkout isn't switched on yet : check back shortly.");
+    throw new Error("Checkout isn't switched on yet: check back shortly.");
   },
 );

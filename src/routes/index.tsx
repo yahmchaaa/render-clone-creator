@@ -29,13 +29,13 @@ const HOME_VIALS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "neoviv : a field guide for peptides" },
+      { title: "neoviv: a field guide for peptides" },
       {
         name: "description",
         content:
           "Plain-language peptide profiles, categories, and a glossary. Educational reference only, not medical advice.",
       },
-      { property: "og:title", content: "neoviv : a field guide for peptides" },
+      { property: "og:title", content: "neoviv: a field guide for peptides" },
       {
         property: "og:description",
         content:

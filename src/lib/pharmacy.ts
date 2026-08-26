@@ -91,7 +91,7 @@ export const IV_KITS: IvKit[] = [
     name: "Alleviate Kit",
     tags: ["PMS", "IV Kits"],
     overview:
-      "Built for PMS weeks : cramping, bloating, irritability, lower-back pain, and migraine-type headaches.",
+      "Built for PMS weeks: cramping, bloating, irritability, lower-back pain, and migraine-type headaches.",
     contents: [
       "Calcium Chloride 10% (100 mg/mL) 30mL",
       "Olympia Vita-Complex 30mL",

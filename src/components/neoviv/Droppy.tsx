@@ -124,7 +124,7 @@ export function Droppy() {
 
             {error && (
               <p className="rounded-xl border border-red-300/60 bg-red-50 px-3.5 py-2.5 text-xs leading-snug text-red-700">
-                {error.message || "Droppy hit a snag : try again."}
+                {error.message || "Droppy hit a snag: try again."}
               </p>
             )}
           </div>

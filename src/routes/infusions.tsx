@@ -54,13 +54,13 @@ const STEP_ICONS = [CalendarCheck, MapPin, Clock3];
 export const Route = createFileRoute("/infusions")({
   head: () => ({
     meta: [
-      { title: "IV infusions, explained : neoviv" },
+      { title: "IV infusions, explained: neoviv" },
       {
         name: "description",
         content:
           "Every IV drip on the US market, Myers' Cocktail, NAD+, glutathione, recovery, glow, and more, search them, compare them side by side, and learn what each one does.",
       },
-      { property: "og:title", content: "IV infusions, explained : neoviv" },
+      { property: "og:title", content: "IV infusions, explained: neoviv" },
       {
         property: "og:description",
         content:
@@ -231,7 +231,7 @@ function Infusions() {
                 setDripQuery(e.target.value);
                 setOpenDrip(null);
               }}
-              placeholder="Search drips or ingredients : try “glutathione”"
+              placeholder="Search drips or ingredients: try “glutathione”"
               aria-label="Search drips by name or ingredient"
               className="w-full rounded-xl border border-line bg-paper-raised py-3 pr-3.5 pl-10 text-sm text-ink shadow-sm placeholder:text-ink-faint focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 focus:outline-none"
             />
@@ -287,7 +287,7 @@ function Infusions() {
                     <div className="flex items-start gap-2 p-3.5">
                       <button
                         type="button"
-                        onClick={() => setOpenDrip(open ? null : d.slug)}
+                        onClick={() => setOpenDrip(open ? null: d.slug)}
                         aria-expanded={open}
                         className="min-w-0 flex-1 text-left"
                       >
@@ -339,7 +339,7 @@ function Infusions() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => setOpenDrip(open ? null : d.slug)}
+                        onClick={() => setOpenDrip(open ? null: d.slug)}
                         aria-expanded={open}
                         aria-label={open ? `Collapse ${d.name}` : `Expand ${d.name}`}
                         className="mt-1 flex-none"
@@ -454,7 +454,7 @@ function Infusions() {
                 >
                   <button
                     type="button"
-                    onClick={() => setOpenGuide(open ? null : g.slug)}
+                    onClick={() => setOpenGuide(open ? null: g.slug)}
                     aria-expanded={open}
                     className="flex w-full items-start gap-3 p-3.5 text-left"
                   >

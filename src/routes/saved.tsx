@@ -8,12 +8,12 @@ import { useSaved } from "@/lib/saved";
 export const Route = createFileRoute("/saved")({
   head: () => ({
     meta: [
-      { title: "Saved : neoviv" },
+      { title: "Saved: neoviv" },
       {
         name: "description",
         content: "Your bookmarked peptide profiles.",
       },
-      { property: "og:title", content: "Saved : neoviv" },
+      { property: "og:title", content: "Saved: neoviv" },
       { property: "og:description", content: "Your bookmarked peptide profiles." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

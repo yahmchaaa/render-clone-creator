@@ -18,13 +18,13 @@ import { vialPhoto } from "@/lib/vial-photos";
 export const Route = createFileRoute("/whats-inside")({
   head: () => ({
     meta: [
-      { title: "What's actually in the bag : neoviv" },
+      { title: "What's actually in the bag: neoviv" },
       {
         name: "description",
         content:
           "The real compounded IV kits, premixes, and single ingredients clinics draw from, contents, concentrations, and what each one is in there for.",
       },
-      { property: "og:title", content: "What's actually in the bag : neoviv" },
+      { property: "og:title", content: "What's actually in the bag: neoviv" },
       {
         property: "og:description",
         content:
@@ -179,7 +179,7 @@ function WhatsInside() {
                 kit={kit}
                 open={openKit === kit.slug}
                 onToggle={() =>
-                  setOpenKit((s) => (s === kit.slug ? null : kit.slug))
+                  setOpenKit((s) => (s === kit.slug ? null: kit.slug))
                 }
               />
             ))}
@@ -193,7 +193,7 @@ function WhatsInside() {
                 ing={ing}
                 open={openIng === ing.slug}
                 onToggle={() =>
-                  setOpenIng((s) => (s === ing.slug ? null : ing.slug))
+                  setOpenIng((s) => (s === ing.slug ? null: ing.slug))
                 }
               />
             ))}

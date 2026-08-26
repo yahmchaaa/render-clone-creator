@@ -79,14 +79,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "neoviv : drops of life" },
+      { title: "neoviv: drops of life" },
       {
         name: "description",
         content:
           "A plain-language field guide to peptides: profiles, categories, and a glossary. Educational reference only, not medical advice.",
       },
       { name: "author", content: "neoviv" },
-      { property: "og:title", content: "neoviv : drops of life" },
+      { property: "og:title", content: "neoviv: drops of life" },
       {
         property: "og:description",
         content:
