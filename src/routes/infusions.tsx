@@ -8,7 +8,6 @@ import {
   Clock3,
   Dumbbell,
   FlaskConical,
-
   MapPin,
   Plus,
   RotateCcw,
@@ -35,6 +34,7 @@ import {
 } from "@/lib/data";
 import { BILLING_LIVE, useMembership } from "@/lib/membership";
 import { cn } from "@/lib/utils";
+import { dripPhoto } from "@/lib/drip-photos";
 import { vialPhoto } from "@/lib/vial-photos";
 
 /** A few real pharmacy vials as a teaser for the "what's inside" screen. */
@@ -54,17 +54,17 @@ const STEP_ICONS = [CalendarCheck, MapPin, Clock3];
 export const Route = createFileRoute("/infusions")({
   head: () => ({
     meta: [
-      { title: "IV infusions, explained — neoviv" },
+      { title: "IV infusions, explained: neoviv" },
       {
         name: "description",
         content:
-          "Every IV drip on the US market — Myers' Cocktail, NAD+, glutathione, recovery, glow, and more — search them, compare them side by side, and learn what each one does.",
+          "Every IV drip on the US market, Myers' Cocktail, NAD+, glutathione, recovery, glow, and more, search them, compare them side by side, and learn what each one does.",
       },
-      { property: "og:title", content: "IV infusions, explained — neoviv" },
+      { property: "og:title", content: "IV infusions, explained: neoviv" },
       {
         property: "og:description",
         content:
-          "Every IV drip on the US market, explained in plain language — search by ingredient, compare drips side by side, and see what each one does.",
+          "Every IV drip on the US market, explained in plain language, search by ingredient, compare drips side by side, and see what each one does.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -77,9 +77,7 @@ const DRIP_MENU_FILTERS = ["All", ...INFUSION_TYPE_CATEGORIES] as const;
 const MAX_COMPARE = 3;
 
 function matchesDripQuery(d: InfusionType, q: string): boolean {
-  const haystack = [d.name, d.aka, d.category, d.tagline, ...d.inside]
-    .join(" ")
-    .toLowerCase();
+  const haystack = [d.name, d.aka, d.category, d.tagline, ...d.inside].join(" ").toLowerCase();
   return q
     .toLowerCase()
     .split(/\s+/)
@@ -134,14 +132,11 @@ function Infusions() {
       <div className="space-y-6">
         <header className="space-y-2">
           <Eyebrow>NeoViv IV therapy</Eyebrow>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
-            Drip smarter.
-          </h1>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-ink">Drip smarter.</h1>
           <p className="text-sm leading-relaxed text-ink-soft">
-            An IV infusion skips the line — your digestive system — and delivers
-            fluids, vitamins, and aminos straight to your bloodstream.
-            Translation: faster recovery, real energy, and glow you can't
-            filter.
+            An IV infusion skips the line, your digestive system, and delivers fluids, vitamins, and
+            aminos straight to your bloodstream. Translation: faster recovery, real energy, and glow
+            you can't filter.
           </p>
         </header>
 
@@ -158,12 +153,8 @@ function Infusions() {
                   className="rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm"
                 >
                   <Icon className="size-4 text-teal-700" />
-                  <p className="mt-2 text-sm leading-tight font-bold text-ink">
-                    {p.title}
-                  </p>
-                  <p className="mt-1 text-xs leading-snug text-ink-soft">
-                    {p.detail}
-                  </p>
+                  <p className="mt-2 text-sm leading-tight font-bold text-ink">{p.title}</p>
+                  <p className="mt-1 text-xs leading-snug text-ink-soft">{p.detail}</p>
                 </div>
               );
             })}
@@ -177,12 +168,10 @@ function Infusions() {
           <span className="flex items-center gap-3">
             <FlaskConical className="size-5 shrink-0 text-teal-700" />
             <span className="min-w-0 flex-1">
-              <span className="block text-sm font-bold text-ink">
-                What's actually in the bag
-              </span>
+              <span className="block text-sm font-bold text-ink">What's actually in the bag</span>
               <span className="block text-xs leading-snug text-ink-soft">
-                Real compounded kits, premixes, and vials — contents,
-                concentrations, and why each one is in there.
+                Real compounded kits, premixes, and vials, contents, concentrations, and why each
+                one is in there.
               </span>
             </span>
             <ArrowUpRight className="size-4 shrink-0 text-teal-700" />
@@ -205,18 +194,13 @@ function Infusions() {
           </span>
         </Link>
 
-
-
         <section aria-labelledby="drip-menu" className="space-y-2.5">
           <Eyebrow>
-            <span id="drip-menu">
-              The drip menu · {INFUSION_TYPES.length} types
-            </span>
+            <span id="drip-menu">The drip menu · {INFUSION_TYPES.length} types</span>
           </Eyebrow>
           <p className="text-xs leading-snug text-ink-soft">
-            Every major infusion on the US market — search by name or
-            ingredient, tap a drip for the full story, or pick up to{" "}
-            {MAX_COMPARE} to compare side by side.
+            Every major infusion on the US market, search by name or ingredient, tap a drip for the
+            full story, or pick up to {MAX_COMPARE} to compare side by side.
           </p>
 
           <div className="relative">
@@ -231,7 +215,7 @@ function Infusions() {
                 setDripQuery(e.target.value);
                 setOpenDrip(null);
               }}
-              placeholder="Search drips or ingredients — try “glutathione”"
+              placeholder="Search drips or ingredients: try “glutathione”"
               aria-label="Search drips by name or ingredient"
               className="w-full rounded-xl border border-line bg-paper-raised py-3 pr-3.5 pl-10 text-sm text-ink shadow-sm placeholder:text-ink-faint focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 focus:outline-none"
             />
@@ -265,16 +249,14 @@ function Infusions() {
 
           {filteredDrips.length === 0 ? (
             <p className="rounded-2xl border border-line bg-paper-raised p-4 text-center text-sm text-ink-soft">
-              No drips match “{dripQuery.trim()}” — try an ingredient like
-              “magnesium” or “B12”.
+              No drips match “{dripQuery.trim()}”, try an ingredient like “magnesium” or “B12”.
             </p>
           ) : (
             <div className="space-y-2.5">
               {visibleDrips.map((d, i) => {
                 const open = openDrip === d.slug;
                 const selected = compareSlugs.includes(d.slug);
-                const compareFull =
-                  !selected && compareSlugs.length >= MAX_COMPARE;
+                const compareFull = !selected && compareSlugs.length >= MAX_COMPARE;
                 return (
                   <article
                     key={d.slug}
@@ -289,40 +271,45 @@ function Infusions() {
                         type="button"
                         onClick={() => setOpenDrip(open ? null : d.slug)}
                         aria-expanded={open}
-                        className="min-w-0 flex-1 text-left"
+                        className="flex min-w-0 flex-1 items-start gap-3 text-left"
                       >
-                        <span className="flex flex-wrap items-baseline gap-x-2">
-                          <span className="text-sm font-bold text-ink">
-                            {d.name}
+                        {dripPhoto(d.slug) && (
+                          <img
+                            src={dripPhoto(d.slug)}
+                            alt={`${d.name} infusion`}
+                            width={768}
+                            height={512}
+                            loading="lazy"
+                            className="size-14 flex-none rounded-lg border border-line object-cover"
+                          />
+                        )}
+                        <span className="min-w-0 flex-1">
+                          <span className="flex flex-wrap items-baseline gap-x-2">
+                            <span className="text-sm font-bold text-ink">{d.name}</span>
+                            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-teal-700">
+                              {d.aka}
+                            </span>
                           </span>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-teal-700">
-                            {d.aka}
+                          <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
+                            {d.tagline}
                           </span>
-                        </span>
-                        <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
-                          {d.tagline}
-                        </span>
-                        <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
-                          <span>{d.category}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{d.session}</span>
+                          <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+                            <span>{d.category}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{d.session}</span>
+                          </span>
                         </span>
                       </button>
+
                       <button
                         type="button"
                         onClick={() => toggleCompare(d.slug)}
                         disabled={compareFull}
                         aria-pressed={selected}
                         aria-label={
-                          selected
-                            ? `Remove ${d.name} from compare`
-                            : `Add ${d.name} to compare`
+                          selected ? `Remove ${d.name} from compare` : `Add ${d.name} to compare`
                         }
-                        title={
-                          compareFull
-                            ? `Compare holds up to ${MAX_COMPARE} drips`
-                            : undefined
-                        }
+                        title={compareFull ? `Compare holds up to ${MAX_COMPARE} drips` : undefined}
                         className={cn(
                           "pressable mt-0.5 flex size-7 flex-none items-center justify-center rounded-full border transition-colors",
                           selected
@@ -331,11 +318,7 @@ function Infusions() {
                           compareFull && "opacity-40",
                         )}
                       >
-                        {selected ? (
-                          <Check className="size-3.5" />
-                        ) : (
-                          <Plus className="size-3.5" />
-                        )}
+                        {selected ? <Check className="size-3.5" /> : <Plus className="size-3.5" />}
                       </button>
                       <button
                         type="button"
@@ -400,11 +383,7 @@ function Infusions() {
             </div>
           )}
 
-          <LoadMore
-            remaining={dripsRemaining}
-            onLoadMore={loadMoreDrips}
-            label="drips"
-          />
+          <LoadMore remaining={dripsRemaining} onLoadMore={loadMoreDrips} label="drips" />
 
           {/* Spacer so the floating compare bar never covers the last card. */}
           {compareSlugs.length > 0 && <div className="h-16" aria-hidden="true" />}
@@ -459,9 +438,7 @@ function Infusions() {
                     className="flex w-full items-start gap-3 p-3.5 text-left"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-bold text-ink">
-                        {g.title}
-                      </span>
+                      <span className="block text-sm font-bold text-ink">{g.title}</span>
                       <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
                         {g.teaser}
                       </span>
@@ -480,12 +457,8 @@ function Infusions() {
                     <div className="space-y-3 border-t border-line px-3.5 py-3.5">
                       {g.sections.map((s) => (
                         <div key={s.heading}>
-                          <h2 className="text-sm font-bold text-ink">
-                            {s.heading}
-                          </h2>
-                          <p className="mt-1 text-sm leading-relaxed text-ink-soft">
-                            {s.body}
-                          </p>
+                          <h2 className="text-sm font-bold text-ink">{s.heading}</h2>
+                          <p className="mt-1 text-sm leading-relaxed text-ink-soft">{s.body}</p>
                         </div>
                       ))}
                     </div>
@@ -496,15 +469,12 @@ function Infusions() {
           </div>
         </section>
 
-        {/* Deals tier — the only thing membership ever gates. The guide
+        {/* Deals tier, the only thing membership ever gates. The guide
             itself (library, profiles, drip menu, deep-dives) stays free. */}
         {!BILLING_LIVE || membership.isMember ? (
           <InfusionOffer />
         ) : membership.status === "loading" ? (
-          <div
-            className="h-44 animate-pulse rounded-2xl bg-muted"
-            aria-hidden="true"
-          />
+          <div className="h-44 animate-pulse rounded-2xl bg-muted" aria-hidden="true" />
         ) : (
           <MemberGate
             title="Drip deals are a member perk"
@@ -518,9 +488,9 @@ function Infusions() {
             IV therapy, brought to your door.
           </div>
           <p className="text-sm leading-snug text-ink-soft">
-            NeoViv nurses deliver private IV hydration to homes, hotels, gyms,
-            and events across South Florida — from Miami to Palm Beach. Explore
-            treatments and book your first visit on the NeoViv site.
+            NeoViv nurses deliver private IV hydration to homes, hotels, gyms, and events across
+            South Florida, from Miami to Palm Beach. Explore treatments and book your first visit on
+            the NeoViv site.
           </p>
           <a
             href={NEOVIV_URL}
@@ -640,9 +610,7 @@ function CompareSheet({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-sm leading-tight font-bold text-ink">
-                      {d.name}
-                    </p>
+                    <p className="text-sm leading-tight font-bold text-ink">{d.name}</p>
                     <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-teal-700">
                       {d.aka}
                     </p>
@@ -687,9 +655,7 @@ function CompareSheet({
                   <h3 className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink-faint">
                     What it does
                   </h3>
-                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">
-                    {d.whatItDoes}
-                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-soft">{d.whatItDoes}</p>
                 </div>
 
                 <div>
@@ -713,8 +679,7 @@ function CompareSheet({
         </div>
 
         <p className="border-t border-line px-4 py-3 text-center font-mono text-[10px] leading-relaxed tracking-wide text-ink-faint">
-          Educational, not medical advice — a NeoViv nurse helps you pick at
-          booking.
+          Educational, not medical advice, a NeoViv nurse helps you pick at booking.
         </p>
       </div>
     </div>

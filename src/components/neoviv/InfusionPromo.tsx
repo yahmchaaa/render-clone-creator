@@ -14,7 +14,7 @@ export function InfusionPromo() {
           IV infusions, explained
         </span>
         <span className="block truncate text-xs text-ink-faint">
-          What a drip does and why it works — from NeoViv
+          What a drip does and why it works, from NeoViv
         </span>
       </span>
       <ChevronRight className="size-4 flex-none text-teal-700" />

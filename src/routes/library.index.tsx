@@ -12,12 +12,12 @@ import {
 export const Route = createFileRoute("/library/")({
   head: () => ({
     meta: [
-      { title: "Library — neoviv" },
+      { title: "Library: neoviv" },
       {
         name: "description",
         content: "Browse all peptide profiles by category.",
       },
-      { property: "og:title", content: "Library — neoviv" },
+      { property: "og:title", content: "Library: neoviv" },
       {
         property: "og:description",
         content: "Browse all peptide profiles by category.",

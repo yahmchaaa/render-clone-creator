@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
  *
  * `resetKey` should change whenever the list's semantics change (e.g. a
  * search query) so the visible count resets to the first page. Pass a
- * stable/memoized `items` array — list identity is intentionally not a
+ * stable/memoized `items` array: list identity is intentionally not a
  * reset trigger, so filtering must be memoized by the caller.
  */
 export function usePaged<T>(

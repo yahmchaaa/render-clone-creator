@@ -8,7 +8,7 @@ export function Wordmark({ className }: { className?: string }) {
   return (
     <Link
       to="/"
-      aria-label="neoviv — home"
+      aria-label="neoviv: home"
       className={cn(
         "flex items-center gap-1.5 font-display text-lg font-bold tracking-tight text-ink",
         className,

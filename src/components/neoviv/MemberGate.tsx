@@ -4,7 +4,7 @@ import { DropIcon } from "./DropIcon";
 
 /**
  * Paywall card shown in place of member-only content. The single
- * conversion surface for locked sections — keep it calm, not pushy.
+ * conversion surface for locked sections, keep it calm, not pushy.
  */
 export function MemberGate({
   title,

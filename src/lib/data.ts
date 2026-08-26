@@ -1,7 +1,7 @@
 /*
  * neoviv mock content layer.
  *
- * Backend/data is handled separately — this module is the swappable seam.
+ * Backend/data is handled separately, this module is the swappable seam.
  * Replace these static exports with fetchers later; components only depend
  * on the types and accessor functions below.
  */
@@ -223,7 +223,7 @@ export const PEPTIDES: Peptide[] = [
     researchSummary: `Its branded form has an established clinical trial base for one narrow indication; all other uses are off-label or unapproved. ${HEDGE}`,
     safetyNotes: [
       ...FDA_BASE,
-      "Approval covers a single, narrow indication — not general weight loss or anti-aging use.",
+      "Approval covers a single, narrow indication, not general weight loss or anti-aging use.",
     ],
     relatedTerms: ["GHRH", "Not FDA-Approved"],
   },
@@ -275,7 +275,7 @@ export const PEPTIDES: Peptide[] = [
     researchSummary: `Has more human trial data than most research compounds (including multi-month studies), but it was never approved and development was discontinued. ${HEDGE}`,
     safetyNotes: [
       ...RUO_BASE,
-      "Not actually a peptide — it's an orally active small molecule.",
+      "Not actually a peptide: it's an orally active small molecule.",
       "Prohibited in competitive sport under WADA rules.",
     ],
     relatedTerms: ["Agonist", "Secretagogue", "Receptor"],
@@ -404,7 +404,7 @@ export const PEPTIDES: Peptide[] = [
     researchSummary: `Evidence is limited to animal and cell studies; there are no published human trials. ${HEDGE}`,
     safetyNotes: [
       ...RUO_BASE,
-      "Not actually a peptide — it's a small-molecule enzyme inhibitor.",
+      "Not actually a peptide: it's a small-molecule enzyme inhibitor.",
       "No human safety data exists.",
     ],
     relatedTerms: ["RUO", "In Vitro"],
@@ -461,7 +461,7 @@ export const PEPTIDES: Peptide[] = [
     researchSummary: `The approved implant has a defined clinical trial base for one rare condition; non-branded injectable versions sold online are unapproved. ${HEDGE}`,
     safetyNotes: [
       ...FDA_BASE,
-      "Approval covers a rare condition via a physician-administered implant — not cosmetic tanning.",
+      "Approval covers a rare condition via a physician-administered implant, not cosmetic tanning.",
     ],
     relatedTerms: ["Analog", "Agonist"],
   },
@@ -477,7 +477,7 @@ export const PEPTIDES: Peptide[] = [
     researchSummary: `Studied almost exclusively as a topical cosmetic ingredient; evidence supports modest cosmetic effects, not structural change. ${HEDGE}`,
     safetyNotes: [
       ...UNREVIEWED_BASE,
-      "Studied for topical use only — injectable use is not a researched or approved route.",
+      "Studied for topical use only: injectable use is not a researched or approved route.",
     ],
     relatedTerms: ["Bioavailability"],
   },
@@ -545,7 +545,7 @@ export const PEPTIDES: Peptide[] = [
     category: "Longevity & Cellular",
     legalStatus: "RUO",
     whatItIs:
-      "A mitochondria-derived peptide studied for cytoprotective signaling — the idea that it helps cells resist stress and programmed death in lab models.",
+      "A mitochondria-derived peptide studied for cytoprotective signaling, the idea that it helps cells resist stress and programmed death in lab models.",
     commonlyResearchedFor: [
       "Cellular stress resistance",
       "Neuroprotection models",
@@ -566,7 +566,7 @@ export const PEPTIDES: Peptide[] = [
     researchSummary: `Famous from a single line of mouse studies; there is no human data, and senolytic science is still young. ${HEDGE}`,
     safetyNotes: [
       ...RUO_BASE,
-      "Zero human safety or efficacy data — all findings are from animal models.",
+      "Zero human safety or efficacy data, all findings are from animal models.",
     ],
     relatedTerms: ["In Vitro", "RUO"],
   },
@@ -651,7 +651,7 @@ export const PEPTIDES: Peptide[] = [
     category: "Cognitive & Mood",
     legalStatus: "Not Reviewed",
     whatItIs:
-      "A synthetic peptide analog of an ACTH fragment, used clinically in Russia and studied for attention and neuroprotection — without the hormonal effects of ACTH.",
+      "A synthetic peptide analog of an ACTH fragment, used clinically in Russia and studied for attention and neuroprotection, without the hormonal effects of ACTH.",
     commonlyResearchedFor: [
       "Attention & focus research",
       "Neuroprotection models",
@@ -731,7 +731,7 @@ export const PEPTIDES: Peptide[] = [
     category: "Cognitive & Mood",
     legalStatus: "Not Reviewed",
     whatItIs:
-      "A mixture of brain-derived peptides used in some countries for stroke and dementia, with a genuinely large — but contested — clinical literature.",
+      "A mixture of brain-derived peptides used in some countries for stroke and dementia, with a genuinely large, but contested, clinical literature.",
     commonlyResearchedFor: [
       "Stroke recovery (non-US clinical use)",
       "Dementia research",
@@ -739,7 +739,7 @@ export const PEPTIDES: Peptide[] = [
     researchSummary: `Many trials exist, but independent replications are mixed and major Western regulators have not approved it. ${HEDGE}`,
     safetyNotes: [
       ...UNREVIEWED_BASE,
-      "It's a biological mixture, not a single peptide — composition can vary between manufacturers.",
+      "It's a biological mixture, not a single peptide, composition can vary between manufacturers.",
     ],
     relatedTerms: ["Clinical Trial", "Not FDA-Approved"],
   },
@@ -797,7 +797,7 @@ export const PEPTIDES: Peptide[] = [
     researchSummary: `Approved and essential in obstetrics; behavioral-science findings for intranasal use have proven hard to replicate. ${HEDGE}`,
     safetyNotes: [
       ...FDA_BASE,
-      "The approved form is an IV hospital drug — unapproved sprays and troches are a different, unstudied product class.",
+      "The approved form is an IV hospital drug, unapproved sprays and troches are a different, unstudied product class.",
     ],
     relatedTerms: ["Endogenous", "Bioavailability"],
   },
@@ -832,7 +832,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     term: "Bioavailability",
     definition:
-      "How much of a substance actually reaches circulation in an active form — the reason most peptides can't simply be swallowed.",
+      "How much of a substance actually reaches circulation in an active form, the reason most peptides can't simply be swallowed.",
   },
   {
     term: "Clinical Trial",
@@ -842,22 +842,22 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     term: "Compounding",
     definition:
-      "When a licensed pharmacy prepares a customized version of a drug for an individual patient — legal in narrow circumstances, heavily restricted for many peptides.",
+      "When a licensed pharmacy prepares a customized version of a drug for an individual patient, legal in narrow circumstances, heavily restricted for many peptides.",
   },
   {
     term: "Endogenous",
     definition:
-      "Made naturally by your own body — the opposite of something introduced from outside.",
+      "Made naturally by your own body, the opposite of something introduced from outside.",
   },
   {
     term: "GHRH",
     definition:
-      "Growth Hormone-Releasing Hormone — a signal that tells the pituitary gland to release growth hormone.",
+      "Growth Hormone-Releasing Hormone, a signal that tells the pituitary gland to release growth hormone.",
   },
   {
     term: "GLP-1",
     definition:
-      "Glucagon-Like Peptide-1 — a hormone/receptor target involved in blood sugar and appetite regulation.",
+      "Glucagon-Like Peptide-1: a hormone/receptor target involved in blood sugar and appetite regulation.",
   },
   {
     term: "Half-life",
@@ -867,17 +867,17 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     term: "In Vitro",
     definition:
-      'Studied "in glass" — in a dish or test tube, not in a living organism. The earliest and weakest form of evidence.',
+      'Studied "in glass" : in a dish or test tube, not in a living organism. The earliest and weakest form of evidence.',
   },
   {
     term: "In Vivo",
     definition:
-      "Studied in a living organism — stronger evidence than in-vitro work, but animal results often don't translate to humans.",
+      "Studied in a living organism: stronger evidence than in-vitro work, but animal results often don't translate to humans.",
   },
   {
     term: "Lyophilized",
     definition:
-      "Freeze-dried into a stable powder — the form most research peptides are shipped in before reconstitution.",
+      "Freeze-dried into a stable powder, the form most research peptides are shipped in before reconstitution.",
   },
   {
     term: "Mitochondria",
@@ -897,7 +897,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     term: "Peptide",
     definition:
-      "A short chain of amino acids — smaller than a protein. Insulin is a famous example.",
+      "A short chain of amino acids: smaller than a protein. Insulin is a famous example.",
   },
   {
     term: "Placebo",
@@ -907,7 +907,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     term: "Receptor",
     definition:
-      "A protein on a cell's surface that receives chemical signals — the 'lock' that peptides act as 'keys' for.",
+      "A protein on a cell's surface that receives chemical signals, the 'lock' that peptides act as 'keys' for.",
   },
   {
     term: "Reconstitution",
@@ -917,7 +917,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     term: "RUO",
     definition:
-      "Research Use Only — a label meaning a substance is sold for lab research, not approved or labeled for human use.",
+      "Research Use Only: a label meaning a substance is sold for lab research, not approved or labeled for human use.",
   },
   {
     term: "Secretagogue",
@@ -927,17 +927,17 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     term: "Subcutaneous",
     definition:
-      "Into the fat layer just under the skin — the route most injectable peptides are studied with.",
+      "Into the fat layer just under the skin, the route most injectable peptides are studied with.",
   },
   {
     term: "Telomerase",
     definition:
-      "An enzyme that maintains the protective caps on chromosomes; a major focus — and source of hype — in aging research.",
+      "An enzyme that maintains the protective caps on chromosomes; a major focus, and source of hype, in aging research.",
   },
   {
     term: "WADA",
     definition:
-      "The World Anti-Doping Agency — its prohibited list bans many peptides in competitive sport, even ones sold legally as research chemicals.",
+      "The World Anti-Doping Agency: its prohibited list bans many peptides in competitive sport, even ones sold legally as research chemicals.",
   },
 ];
 
@@ -977,7 +977,7 @@ export const NEOVIV_URL = "https://neoviv.app";
 export const SUPPORT_EMAIL = "support@neoviv.app";
 
 export const INFUSION_INTRO =
-  "An IV (intravenous) infusion delivers fluids, electrolytes, and vitamins directly into the bloodstream through a small drip — the same delivery method hospitals rely on, adapted by NeoViv into a calm, concierge wellness visit.";
+  "An IV (intravenous) infusion delivers fluids, electrolytes, and vitamins directly into the bloodstream through a small drip, the same delivery method hospitals rely on, adapted by NeoViv into a calm, concierge wellness visit.";
 
 export interface InfusionPoint {
   title: string;
@@ -989,7 +989,7 @@ export const INFUSION_BENEFITS: InfusionPoint[] = [
   {
     title: "Rapid hydration",
     detail:
-      "Fluids reach the bloodstream immediately — rehydrating far faster than drinking water alone when you're already depleted.",
+      "Fluids reach the bloodstream immediately, rehydrating far faster than drinking water alone when you're already depleted.",
   },
   {
     title: "Full absorption",
@@ -999,7 +999,7 @@ export const INFUSION_BENEFITS: InfusionPoint[] = [
   {
     title: "Natural energy",
     detail:
-      "B-vitamins and amino blends support the body's own energy production — no caffeine spike, no crash.",
+      "B-vitamins and amino blends support the body's own energy production: no caffeine spike, no crash.",
   },
   {
     title: "Faster recovery",
@@ -1014,7 +1014,7 @@ export const INFUSION_BENEFITS: InfusionPoint[] = [
   {
     title: "Travel & events",
     detail:
-      "A favorite before and after flights, festivals, and race weekends — when you need to feel right on a schedule.",
+      "A favorite before and after flights, festivals, and race weekends, when you need to feel right on a schedule.",
   },
 ];
 
@@ -1028,7 +1028,7 @@ export const INFUSION_STEPS: InfusionPoint[] = [
   {
     title: "A nurse comes to you",
     detail:
-      "A licensed NeoViv nurse arrives at your home, hotel, office, gym, or event — anywhere across South Florida.",
+      "A licensed NeoViv nurse arrives at your home, hotel, office, gym, or event, anywhere across South Florida.",
   },
   {
     title: "Relax for 45–60 min",
@@ -1038,7 +1038,7 @@ export const INFUSION_STEPS: InfusionPoint[] = [
 ];
 
 export const INFUSION_SAFETY_NOTE =
-  "Every NeoViv infusion is administered by a licensed nurse after a health review. This page is educational, not medical advice — talk to a qualified clinician about what's right for you.";
+  "Every NeoViv infusion is administered by a licensed nurse after a health review. This page is educational, not medical advice, talk to a qualified clinician about what's right for you.";
 
 /* ---- Membership ---- */
 
@@ -1047,14 +1047,14 @@ export const MEMBERSHIP_TRIAL_DAYS = 3;
 
 /**
  * Order pairs with the icon list on the Membership screen. Membership is the
- * deals tier only — the guide itself (library, profiles, drip menu,
+ * deals tier only, the guide itself (library, profiles, drip menu,
  * deep-dives, glossary, Droppy) is free for everyone, always.
  */
 export const MEMBERSHIP_PERKS: InfusionPoint[] = [
   {
     title: "30% off your first drip",
     detail:
-      "Members get launch pricing on their first NeoViv infusion — code NEODROP30 at booking.",
+      "Members get launch pricing on their first NeoViv infusion, code NEODROP30 at booking.",
   },
   {
     title: "Members-only drip pricing",
@@ -1064,7 +1064,7 @@ export const MEMBERSHIP_PERKS: InfusionPoint[] = [
   {
     title: "The Drop newsletter",
     detail:
-      "New drips, fresh research in plain language, and member deals — first, in your inbox.",
+      "New drips, fresh research in plain language, and member deals, first, in your inbox.",
   },
   {
     title: "Priority booking",
@@ -1085,12 +1085,12 @@ export const INFUSION_PILLARS: InfusionPoint[] = [
   {
     title: "Energy & focus",
     detail:
-      "B-vitamins and NAD+ support your cells' own energy production — locked in, without the caffeine crash.",
+      "B-vitamins and NAD+ support your cells' own energy production: locked in, without the caffeine crash.",
   },
   {
     title: "Skin & glow",
     detail:
-      "Deep hydration plus antioxidants like glutathione and vitamin C — the inside-out glow routine.",
+      "Deep hydration plus antioxidants like glutathione and vitamin C, the inside-out glow routine.",
   },
   {
     title: "Reset & immunity",
@@ -1120,11 +1120,11 @@ export const DRIP_GUIDES: DripGuide[] = [
     title: "The Recovery Playbook",
     minutes: "3 min read",
     teaser:
-      "Hard training drains more than your legs — here's what a recovery drip puts back, and when to book it.",
+      "Hard training drains more than your legs, here's what a recovery drip puts back, and when to book it.",
     sections: [
       {
         heading: "What training takes out",
-        body: "Intense sessions burn through fluids, electrolytes, and amino acids, and generate oxidative stress. You feel it as soreness, heavy legs, and flat energy the next day. Food and water replace all of this eventually — digestion just takes the scenic route.",
+        body: "Intense sessions burn through fluids, electrolytes, and amino acids, and generate oxidative stress. You feel it as soreness, heavy legs, and flat energy the next day. Food and water replace all of this eventually, digestion just takes the scenic route.",
       },
       {
         heading: "What goes in a recovery drip",
@@ -1132,7 +1132,7 @@ export const DRIP_GUIDES: DripGuide[] = [
       },
       {
         heading: "Timing it",
-        body: "Most people book within a day of a big effort — after races, tournaments, or a heavy training block. Think of it as a head start on the recovery your body is already doing, not a replacement for sleep, protein, and rest days.",
+        body: "Most people book within a day of a big effort, after races, tournaments, or a heavy training block. Think of it as a head start on the recovery your body is already doing, not a replacement for sleep, protein, and rest days.",
       },
     ],
   },
@@ -1141,11 +1141,11 @@ export const DRIP_GUIDES: DripGuide[] = [
     title: "NAD+ & the Energy Molecule",
     minutes: "3 min read",
     teaser:
-      "The coenzyme behind cellular energy — why it trends, and what to realistically expect from a session.",
+      "The coenzyme behind cellular energy, why it trends, and what to realistically expect from a session.",
     sections: [
       {
         heading: "What NAD+ actually is",
-        body: "NAD+ (nicotinamide adenine dinucleotide) is a coenzyme found in every cell, central to turning food into ATP — your cells' energy currency. Levels naturally decline with age, which is one reason it has become a longevity-world favorite.",
+        body: "NAD+ (nicotinamide adenine dinucleotide) is a coenzyme found in every cell, central to turning food into ATP, your cells' energy currency. Levels naturally decline with age, which is one reason it has become a longevity-world favorite.",
       },
       {
         heading: "Why people infuse it",
@@ -1153,7 +1153,7 @@ export const DRIP_GUIDES: DripGuide[] = [
       },
       {
         heading: "Setting expectations",
-        body: "An NAD+ drip runs slower than a hydration drip — often one to two hours, because fast infusion can cause temporary flushing or nausea. It's a 'feel it build over days' drip, not an instant buzz.",
+        body: "An NAD+ drip runs slower than a hydration drip, often one to two hours, because fast infusion can cause temporary flushing or nausea. It's a 'feel it build over days' drip, not an instant buzz.",
       },
     ],
   },
@@ -1162,7 +1162,7 @@ export const DRIP_GUIDES: DripGuide[] = [
     title: "The Glow Guide",
     minutes: "2 min read",
     teaser:
-      "Glutathione, vitamin C, and what 'skin from within' actually means — beyond the filter.",
+      "Glutathione, vitamin C, and what 'skin from within' actually means: beyond the filter.",
     sections: [
       {
         heading: "Skin starts with hydration",
@@ -1170,7 +1170,7 @@ export const DRIP_GUIDES: DripGuide[] = [
       },
       {
         heading: "The antioxidant duo",
-        body: "Glutathione is the body's master antioxidant, and vitamin C supports normal collagen formation. Together they're the backbone of most glow-style drips — studied for roles in skin brightness and oxidative stress, with research still developing.",
+        body: "Glutathione is the body's master antioxidant, and vitamin C supports normal collagen formation. Together they're the backbone of most glow-style drips, studied for roles in skin brightness and oxidative stress, with research still developing.",
       },
     ],
   },
@@ -1179,7 +1179,7 @@ export const DRIP_GUIDES: DripGuide[] = [
     title: "The Morning-After Reset",
     minutes: "2 min read",
     teaser:
-      "Festivals, flights, and big nights — the plain science of bouncing back fast.",
+      "Festivals, flights, and big nights, the plain science of bouncing back fast.",
     sections: [
       {
         heading: "Why you feel wrecked",
@@ -1225,9 +1225,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "45–60 min",
     inside: ["Magnesium", "Calcium", "B-complex", "B12", "Vitamin C"],
     tagline:
-      "The original IV vitamin drip — a 1960s formula that started the entire industry.",
+      "The original IV vitamin drip: a 1960s formula that started the entire industry.",
     whatItDoes:
-      "Named for Baltimore physician John Myers, this is the blueprint most modern drips are built on: magnesium, calcium, B-vitamins, and vitamin C delivered straight to the bloodstream. It's the all-rounder — people reach for it for general energy, immune support, and those weeks when everything feels like a lot. Research on the formula itself is limited, but each ingredient has well-documented roles in normal energy metabolism and immune function.",
+      "Named for Baltimore physician John Myers, this is the blueprint most modern drips are built on: magnesium, calcium, B-vitamins, and vitamin C delivered straight to the bloodstream. It's the all-rounder: people reach for it for general energy, immune support, and those weeks when everything feels like a lot. Research on the formula itself is limited, but each ingredient has well-documented roles in normal energy metabolism and immune function.",
     goodFor: ["First-timers", "All-around reset", "Low-energy weeks"],
   },
   {
@@ -1238,9 +1238,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "30–45 min",
     inside: ["Saline or Lactated Ringer's", "Electrolytes"],
     tagline:
-      "Just fluids and electrolytes — the same foundation hospitals use, minus the waiting room.",
+      "Just fluids and electrolytes: the same foundation hospitals use, minus the waiting room.",
     whatItDoes:
-      "The simplest drip on the menu and the backbone of every other one. When you're already depleted — heat, flights, training, a stomach bug — drinking water has to queue behind digestion. IV fluids skip the line, restoring hydration directly. No vitamins, no extras, no mystery: this is the drip for 'I just need to feel human again.'",
+      "The simplest drip on the menu and the backbone of every other one. When you're already depleted by heat, flights, training, or a stomach bug, drinking water has to queue behind digestion. IV fluids skip the line, restoring hydration directly. No vitamins, no extras, no mystery: this is the drip for 'I just need to feel human again.'",
     goodFor: ["Heat days", "Post-flight", "Sweat-heavy workouts"],
   },
   {
@@ -1251,9 +1251,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "1–2 hrs",
     inside: ["NAD+ (nicotinamide adenine dinucleotide)"],
     tagline:
-      "The coenzyme your cells use to make energy — slow-dripped, because fast isn't the point.",
+      "The coenzyme your cells use to make energy, slow-dripped, because fast isn't the point.",
     whatItDoes:
-      "NAD+ sits at the center of how cells turn food into ATP, your energy currency — and levels naturally decline with age, which is why oral precursors like NMN and NR became supplement staples. IV NAD+ skips digestion entirely (oral NAD+ is largely broken down before it lands). Sessions run slow, one to two hours, because a fast drip can cause temporary flushing, chest pressure, or nausea — nurses pace it to how you feel, and clinics often schedule it as a short series rather than a one-off. People commonly describe clearer energy and focus building over the days after; broader longevity research is active but still early.",
+      "NAD+ sits at the center of how cells turn food into ATP, your energy currency, and levels naturally decline with age, which is why oral precursors like NMN and NR became supplement staples. IV NAD+ skips digestion entirely (oral NAD+ is largely broken down before it lands). Sessions run slow, one to two hours, because a fast drip can cause temporary flushing, chest pressure, or nausea, nurses pace it to how you feel, and clinics often schedule it as a short series rather than a one-off. People commonly describe clearer energy and focus building over the days after; broader longevity research is active but still early.",
     goodFor: ["Deep energy", "Focus blocks", "Longevity-curious", "Series programs"],
   },
   {
@@ -1264,9 +1264,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "30–45 min",
     inside: ["Vitamin B12", "B-complex", "Fluids"],
     tagline:
-      "B-vitamins that support your body's own energy production — no caffeine, no crash.",
+      "B-vitamins that support your body's own energy production: no caffeine, no crash.",
     whatItDoes:
-      "B12 supports normal red blood cell formation and cellular energy production, and it's famously hard to get enough of on plant-based diets — it's found almost entirely in animal foods. A B12 drip restocks it directly. This is the 'locked in without the jitters' option: steady support for your cells' energy machinery rather than a stimulant spike.",
+      "B12 supports normal red blood cell formation and cellular energy production, and it's famously hard to get enough of on plant-based diets, it's found almost entirely in animal foods. A B12 drip restocks it directly. This is the 'locked in without the jitters' option: steady support for your cells' energy machinery rather than a stimulant spike.",
     goodFor: ["Plant-based diets", "Study sessions", "Busy weeks"],
   },
   {
@@ -1279,7 +1279,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     tagline:
       "Fluids, aminos, and electrolytes to replace what hard training actually takes.",
     whatItDoes:
-      "Intense sessions drain fluids, electrolytes, and amino acids while generating oxidative stress — that's the soreness and heavy legs the next day. Recovery drips combine rehydration with amino blends (the building blocks of muscle repair), magnesium, and antioxidants like vitamin C. Think of it as a head start on the recovery your body is already doing — not a replacement for sleep and protein.",
+      "Intense sessions drain fluids, electrolytes, and amino acids while generating oxidative stress, that's the soreness and heavy legs the next day. Recovery drips combine rehydration with amino blends (the building blocks of muscle repair), magnesium, and antioxidants like vitamin C. Think of it as a head start on the recovery your body is already doing, not a replacement for sleep and protein.",
     goodFor: ["Post-race", "Tournament weekends", "Heavy training blocks"],
   },
   {
@@ -1290,9 +1290,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "45–60 min",
     inside: ["Fluids", "Electrolytes", "B vitamins", "Vitamin C", "Anti-nausea support"],
     tagline:
-      "Festivals, weddings, big nights — the fastest route back to functional.",
+      "Festivals, weddings, big nights, the fastest route back to functional.",
     whatItDoes:
-      "Alcohol is a dehydration multiplier: fluid loss, electrolyte imbalance, poor sleep, and inflammation stack into the classic 'never again' morning. A reset drip rehydrates directly, restocks B-vitamins, and can include anti-nausea support after a nurse's health review. It won't erase last night — but replacing what you lost beats waiting it out on the couch.",
+      "Alcohol is a dehydration multiplier: fluid loss, electrolyte imbalance, poor sleep, and inflammation stack into the classic 'never again' morning. A reset drip rehydrates directly, restocks B-vitamins, and can include anti-nausea support after a nurse's health review. It won't erase last night: but replacing what you lost beats waiting it out on the couch.",
     goodFor: ["Festivals", "Weddings", "Big nights out"],
   },
   {
@@ -1303,9 +1303,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "45 min",
     inside: ["Fluids", "Electrolytes", "B-complex", "Vitamin C", "Zinc"],
     tagline:
-      "Cabin air is desert-dry — this is the 'land and feel like yourself' drip.",
+      "Cabin air is desert-dry: this is the 'land and feel like yourself' drip.",
     whatItDoes:
-      "A few hours at altitude dehydrates you more than you'd guess, and broken sleep compounds it. Travel drips pair direct rehydration with B-vitamins for energy metabolism and vitamin C plus zinc for normal immune function — the two things frequent flyers deplete fastest. Popular on both sides of a trip: pre-flight to start topped up, post-flight to arrive human.",
+      "A few hours at altitude dehydrates you more than you'd guess, and broken sleep compounds it. Travel drips pair direct rehydration with B-vitamins for energy metabolism and vitamin C plus zinc for normal immune function, the two things frequent flyers deplete fastest. Popular on both sides of a trip: pre-flight to start topped up, post-flight to arrive human.",
     goodFor: ["Long flights", "Work trips", "Away-game weekends"],
   },
   {
@@ -1316,9 +1316,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "45–60 min",
     inside: ["Biotin", "Vitamin C", "Glutathione", "Fluids"],
     tagline:
-      "Deep hydration plus the antioxidant duo — the inside-out glow routine.",
+      "Deep hydration plus the antioxidant duo, the inside-out glow routine.",
     whatItDoes:
-      "Dehydrated skin looks dull, full stop — so glow drips start with direct rehydration, then add the antioxidants. Biotin supports normal hair and skin, vitamin C supports normal collagen formation, and glutathione is the body's own master antioxidant. It's the favorite before events, shoots, and weddings: a same-week freshness that works from the bloodstream out, not the filter down.",
+      "Dehydrated skin looks dull, full stop, so glow drips start with direct rehydration, then add the antioxidants. Biotin supports normal hair and skin, vitamin C supports normal collagen formation, and glutathione is the body's own master antioxidant. It's the favorite before events, shoots, and weddings: a same-week freshness that works from the bloodstream out, not the filter down.",
     goodFor: ["Events", "Photoshoots", "Skincare maximalists"],
   },
   {
@@ -1329,9 +1329,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "15–30 min",
     inside: ["Glutathione"],
     tagline:
-      "Your body's own master antioxidant, topped up — solo or stacked onto another drip.",
+      "Your body's own master antioxidant, topped up, solo or stacked onto another drip.",
     whatItDoes:
-      "Glutathione is made by your body and defends cells against oxidative stress — but production dips with age, stress, and hard training. IV delivery raises blood levels far more reliably than oral supplements, which digestion largely breaks down. It's often given as a quick 'push' after a hydration or glow drip, and is studied for roles in detoxification pathways and skin brightness.",
+      "Glutathione is made by your body and defends cells against oxidative stress, but production dips with age, stress, and hard training. IV delivery raises blood levels far more reliably than oral supplements, which digestion largely breaks down. It's often given as a quick 'push' after a hydration or glow drip, and is studied for roles in detoxification pathways and skin brightness.",
     goodFor: ["Glow stacks", "Recovery add-on", "Antioxidant support"],
   },
   {
@@ -1342,9 +1342,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "45–60 min",
     inside: ["Vitamin C", "Zinc", "Vitamin D", "Fluids"],
     tagline:
-      "The immune-function trio — for cold season, travel season, and everyone's-coughing season.",
+      "The immune-function trio: for cold season, travel season, and everyone's-coughing season.",
     whatItDoes:
-      "Vitamin C, zinc, and vitamin D each have well-documented roles in normal immune function — this drip simply delivers them without the gut as a middleman. It won't make you invincible (nothing will), but keeping these nutrients topped up is one of the more evidence-backed things you can do when the office starts dropping like flies.",
+      "Vitamin C, zinc, and vitamin D each have well-documented roles in normal immune function, this drip simply delivers them without the gut as a middleman. It won't make you invincible (nothing will), but keeping these nutrients topped up is one of the more evidence-backed things you can do when the office starts dropping like flies.",
     goodFor: ["Cold season", "Pre-travel", "Everyone's coughing"],
   },
   {
@@ -1357,7 +1357,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     tagline:
       "Antioxidant support at blood levels you simply can't reach with a gummy.",
     whatItDoes:
-      "Oral vitamin C absorption plateaus — your gut caps how much gets through. IV delivery pushes blood levels many times higher, where vitamin C acts as a potent antioxidant. It's a staple of integrative clinics, and research continues into its wider roles. Higher doses require a nurse's health review first, which NeoViv handles as part of booking.",
+      "Oral vitamin C absorption plateaus, your gut caps how much gets through. IV delivery pushes blood levels many times higher, where vitamin C acts as a potent antioxidant. It's a staple of integrative clinics, and research continues into its wider roles. Higher doses require a nurse's health review first, which NeoViv handles as part of booking.",
     goodFor: ["Intensive immune support", "Recovery support", "Antioxidant reset"],
   },
   {
@@ -1368,9 +1368,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "30–45 min",
     inside: ["Magnesium", "Fluids"],
     tagline:
-      "The relaxation mineral — for tense shoulders, restless nights, and wired weeks.",
+      "The relaxation mineral: for tense shoulders, restless nights, and wired weeks.",
     whatItDoes:
-      "Magnesium supports normal muscle relaxation and nervous-system function, and modern diets run chronically low on it. IV magnesium bypasses the digestive upset that high-dose oral magnesium can cause. People reach for it during high-stress stretches, for muscle tightness, and as an evening wind-down — it's the closest a drip gets to a deep exhale.",
+      "Magnesium supports normal muscle relaxation and nervous-system function, and modern diets run chronically low on it. IV magnesium bypasses the digestive upset that high-dose oral magnesium can cause. People reach for it during high-stress stretches, for muscle tightness, and as an evening wind-down, it's the closest a drip gets to a deep exhale.",
     goodFor: ["Tense weeks", "Muscle tightness", "Wind-down support"],
   },
   {
@@ -1383,7 +1383,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     tagline:
       "The ER-style 'headache cocktail,' adapted for a calm room and a nurse at your side.",
     whatItDoes:
-      "Emergency departments have long used IV combinations — fluids, magnesium, and symptom-targeted support — for severe headaches and migraines. The concierge version brings the same idea to your couch, minus the fluorescent lights. Because this drip involves medication-level support, it always follows a health review, and recurring migraines deserve a real workup with your clinician.",
+      "Emergency departments have long used IV combinations, fluids, magnesium, and symptom-targeted support, for severe headaches and migraines. The concierge version brings the same idea to your couch, minus the fluorescent lights. Because this drip involves medication-level support, it always follows a health review, and recurring migraines deserve a real workup with your clinician.",
     goodFor: ["Migraine-prone", "Tension-heavy weeks", "After a health review"],
   },
   {
@@ -1394,9 +1394,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "60+ min",
     inside: ["Iron (clinical formulation)", "Fluids"],
     tagline:
-      "For diagnosed low iron — the clinical fix when oral supplements aren't cutting it.",
+      "For diagnosed low iron: the clinical fix when oral supplements aren't cutting it.",
     whatItDoes:
-      "Iron deficiency is one of the most common nutrient gaps in the US, especially among women and endurance athletes — and oral iron is famously rough on the stomach and slow to work. IV iron rebuilds stores directly, with energy typically improving over the following weeks. This one is strictly clinical: it requires lab work showing deficiency and medical oversight, not just feeling tired.",
+      "Iron deficiency is one of the most common nutrient gaps in the US, especially among women and endurance athletes, and oral iron is famously rough on the stomach and slow to work. IV iron rebuilds stores directly, with energy typically improving over the following weeks. This one is strictly clinical: it requires lab work showing deficiency and medical oversight, not just feeling tired.",
     goodFor: ["Diagnosed low iron", "Always tired, confirmed by labs", "When oral iron fails"],
   },
   {
@@ -1407,7 +1407,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "30–45 min",
     inside: ["Alpha-lipoic acid", "Fluids"],
     tagline:
-      "The antioxidant that recharges other antioxidants — including glutathione itself.",
+      "The antioxidant that recharges other antioxidants, including glutathione itself.",
     whatItDoes:
       "Alpha-lipoic acid (ALA) is unusual among antioxidants: it works in both water and fat environments, and it helps regenerate other antioxidants like glutathione and vitamin C back into active form. It's studied for roles in nerve health and oxidative stress, and clinics often pair it with glutathione in antioxidant-focused protocols. Research is promising but still developing.",
     goodFor: ["Antioxidant protocols", "Pairs with glutathione", "Oxidative-stress support"],
@@ -1420,9 +1420,9 @@ export const INFUSION_TYPES: InfusionType[] = [
     session: "30–45 min",
     inside: ["Methionine", "Inositol", "Choline", "B12", "Fluids"],
     tagline:
-      "Nutrients that support normal fat metabolism — a training partner, not a shortcut.",
+      "Nutrients that support normal fat metabolism, a training partner, not a shortcut.",
     whatItDoes:
-      "MIC stands for methionine, inositol, and choline — nutrients involved in how the body processes fats, usually paired with B12. Honest framing: these support normal metabolism, and they work best alongside training and nutrition, not instead of them. People typically book it as part of a broader program rather than a one-off.",
+      "MIC stands for methionine, inositol, and choline, nutrients involved in how the body processes fats, usually paired with B12. Honest framing: these support normal metabolism, and they work best alongside training and nutrition, not instead of them. People typically book it as part of a broader program rather than a one-off.",
     goodFor: ["Training programs", "Metabolism support", "Structured plans"],
   },
 ];

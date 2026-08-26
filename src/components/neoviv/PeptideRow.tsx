@@ -3,7 +3,7 @@ import { ChevronRight } from "lucide-react";
 import type { Peptide } from "@/lib/data";
 import { StatusPill } from "./StatusPill";
 
-/** Shared peptide row — used on Home, Library, category lists, and Saved. */
+/** Shared peptide row, used on Home, Library, category lists, and Saved. */
 export function PeptideRow({
   peptide,
   index = 0,

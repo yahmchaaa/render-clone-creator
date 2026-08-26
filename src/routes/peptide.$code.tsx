@@ -13,17 +13,17 @@ export const Route = createFileRoute("/peptide/$code")({
     const p = getPeptide(params.code);
     return {
       meta: [
-        { title: p ? `${p.name} — neoviv` : "Peptide — neoviv" },
+        { title: p ? `${p.name} : neoviv` : "Peptide: neoviv" },
         {
           name: "description",
           content: p
-            ? `${p.whatItIs} Educational reference only — not medical advice.`
-            : "Peptide profile — educational reference only.",
+            ? `${p.whatItIs} Educational reference only, not medical advice.`
+            : "Peptide profile: educational reference only.",
         },
-        { property: "og:title", content: p ? `${p.name} — neoviv` : "neoviv" },
+        { property: "og:title", content: p ? `${p.name} : neoviv` : "neoviv" },
         {
           property: "og:description",
-          content: p?.whatItIs ?? "Peptide profile — educational reference only.",
+          content: p?.whatItIs ?? "Peptide profile: educational reference only.",
         },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary" },

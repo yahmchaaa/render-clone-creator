@@ -29,13 +29,13 @@ const ENTITLED = new Set(["trialing", "active"]);
 
 /**
  * Billing goes live after TestFlight, just before public launch. While this
- * is false everyone is treated as a member — flip to true once Stripe
+ * is false everyone is treated as a member, flip to true once Stripe
  * checkout + webhook are wired up.
  *
  * Scope: even when live, membership ONLY gates the deals tier (first-drip
  * discount, member drip pricing, the Drop newsletter). The peptide library,
- * search, glossary, saved profiles, Droppy, and the full infusion menu —
- * including drip deep-dives — always stay free.
+ * search, glossary, saved profiles, Droppy, and the full infusion menu, 
+ * including drip deep-dives, always stay free.
  */
 export const BILLING_LIVE = false;
 

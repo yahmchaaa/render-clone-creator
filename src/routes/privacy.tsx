@@ -8,30 +8,30 @@ const SECTIONS: { heading: string; body: string[] }[] = [
   {
     heading: "What neoviv is",
     body: [
-      "neoviv is an educational field guide to peptides and IV infusions, published by NeoViv. It is a reference app — it does not provide medical advice, diagnosis, or treatment, and it never asks you to enter health information.",
+      "neoviv is an educational field guide to peptides and IV infusions, published by NeoViv. It is a reference app, it does not provide medical advice, diagnosis, or treatment, and it never asks you to enter health information.",
     ],
   },
   {
     heading: "What we collect",
     body: [
-      "Account email and password (if you create an account) — used only to sign you in. You can also sign in with Google; we receive your name and email from Google and nothing else.",
-      "Membership status — once paid membership launches, we store your subscription state (trial, active, canceled) so the app knows which deals to show you. Payment details are handled by our payments provider and never touch our servers.",
-      "Saved profiles — your bookmarked peptides live in your device's local storage only. They are never uploaded to us.",
-      "Droppy conversations — messages you send to Droppy are processed by our AI provider to generate an answer. Don't share personal or health details with Droppy; conversations aren't used to build a profile about you.",
+      "Account email and password (if you create an account), used only to sign you in. You can also sign in with Google; we receive your name and email from Google and nothing else.",
+      "Membership status: once paid membership launches, we store your subscription state (trial, active, canceled) so the app knows which deals to show you. Payment details are handled by our payments provider and never touch our servers.",
+      "Saved profiles: your bookmarked peptides live in your device's local storage only. They are never uploaded to us.",
+      "Droppy conversations: messages you send to Droppy are processed by our AI provider to generate an answer. Don't share personal or health details with Droppy; conversations aren't used to build a profile about you.",
     ],
   },
   {
     heading: "What we never do",
     body: [
       "We don't sell your data, share it with advertisers, or run third-party ad tracking.",
-      "We don't collect health records, symptoms, or medical history — the app has nowhere to enter them, by design.",
+      "We don't collect health records, symptoms, or medical history, the app has nowhere to enter them, by design.",
       "We don't send marketing email unless you explicitly join the Drop newsletter.",
     ],
   },
   {
     heading: "Third-party services",
     body: [
-      "We rely on a small number of processors to run the app: cloud hosting and authentication (to keep your account working), an AI provider (to power Droppy), and — once billing launches — a payments provider for membership checkout. Each processes only what's needed to provide its service.",
+      "We rely on a small number of processors to run the app: cloud hosting and authentication (to keep your account working), an AI provider (to power Droppy), and, once billing launches, a payments provider for membership checkout. Each processes only what's needed to provide its service.",
     ],
   },
   {
@@ -58,13 +58,13 @@ const SECTIONS: { heading: string; body: string[] }[] = [
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy policy — neoviv" },
+      { title: "Privacy policy: neoviv" },
       {
         name: "description",
         content:
           "How neoviv handles your data: what we collect, what we never do, and how to delete your account.",
       },
-      { property: "og:title", content: "Privacy policy — neoviv" },
+      { property: "og:title", content: "Privacy policy: neoviv" },
       {
         property: "og:description",
         content:
@@ -115,7 +115,7 @@ function Privacy() {
         ))}
 
         <p className="text-center font-mono text-[11px] leading-relaxed tracking-wide text-ink-faint">
-          Educational reference only — not medical advice.
+          Educational reference only, not medical advice.
         </p>
       </div>
     </DetailShell>

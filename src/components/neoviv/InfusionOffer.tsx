@@ -3,7 +3,7 @@ import { NEOVIV_URL } from "@/lib/data";
 
 /**
  * 30%-off first-infusion offer. Signup happens on neoviv.app (text or
- * newsletter) — this card only promotes and links out.
+ * newsletter), this card only promotes and links out.
  */
 export function InfusionOffer() {
   return (

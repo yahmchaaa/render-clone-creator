@@ -18,13 +18,13 @@ import { vialPhoto } from "@/lib/vial-photos";
 export const Route = createFileRoute("/whats-inside")({
   head: () => ({
     meta: [
-      { title: "What's actually in the bag — neoviv" },
+      { title: "What's actually in the bag: neoviv" },
       {
         name: "description",
         content:
-          "The real compounded IV kits, premixes, and single ingredients clinics draw from — contents, concentrations, and what each one is in there for.",
+          "The real compounded IV kits, premixes, and single ingredients clinics draw from, contents, concentrations, and what each one is in there for.",
       },
-      { property: "og:title", content: "What's actually in the bag — neoviv" },
+      { property: "og:title", content: "What's actually in the bag: neoviv" },
       {
         property: "og:description",
         content:
@@ -97,7 +97,7 @@ function WhatsInside() {
             What's actually in the bag.
           </h1>
           <p className="text-sm leading-relaxed text-ink-soft">
-            Not marketing names — the real compounded kits, premixes, and vials
+            Not marketing names, the real compounded kits, premixes, and vials
             clinics draw from, with label contents, concentrations, and the
             reason each one is in there.
           </p>

@@ -8,12 +8,12 @@ import { useSaved } from "@/lib/saved";
 export const Route = createFileRoute("/saved")({
   head: () => ({
     meta: [
-      { title: "Saved — neoviv" },
+      { title: "Saved: neoviv" },
       {
         name: "description",
         content: "Your bookmarked peptide profiles.",
       },
-      { property: "og:title", content: "Saved — neoviv" },
+      { property: "og:title", content: "Saved: neoviv" },
       { property: "og:description", content: "Your bookmarked peptide profiles." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -40,7 +40,7 @@ function Saved() {
           <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line bg-paper-raised px-6 py-16 text-center shadow-sm">
             <DropIcon className="h-9 w-7" />
             <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-              Nothing saved yet — tap the bookmark on any peptide profile to
+              Nothing saved yet, tap the bookmark on any peptide profile to
               add it here.
             </p>
           </div>

@@ -15,12 +15,12 @@ export const Route = createFileRoute("/glossary")({
     typeof search["term"] === "string" ? { term: search["term"] } : {},
   head: () => ({
     meta: [
-      { title: "Glossary — neoviv" },
+      { title: "Glossary: neoviv" },
       {
         name: "description",
         content: "A–Z reference of peptide and research terms in plain language.",
       },
-      { property: "og:title", content: "Glossary — neoviv" },
+      { property: "og:title", content: "Glossary: neoviv" },
       {
         property: "og:description",
         content: "A–Z reference of peptide and research terms in plain language.",
