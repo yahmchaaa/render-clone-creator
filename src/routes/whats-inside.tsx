@@ -13,6 +13,7 @@ import {
   type IvKit,
 } from "@/lib/pharmacy";
 import { cn } from "@/lib/utils";
+import { vialPhoto } from "@/lib/vial-photos";
 
 export const Route = createFileRoute("/whats-inside")({
   head: () => ({
@@ -229,6 +230,7 @@ function KitCard({
   open: boolean;
   onToggle: () => void;
 }) {
+  const photo = vialPhoto(kit.slug);
   return (
     <article className="animate-rise overflow-hidden rounded-2xl border border-line bg-paper-raised">
       <button
@@ -237,9 +239,20 @@ function KitCard({
         aria-expanded={open}
         className="flex w-full items-start gap-3 px-3.5 py-3 text-left"
       >
-        <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-teal-tint">
-          <FlaskConical className="size-4 text-teal-700" />
-        </span>
+        {photo ? (
+          <img
+            src={photo}
+            alt={`${kit.name} vial`}
+            width={56}
+            height={56}
+            loading="lazy"
+            className="mt-0.5 size-14 shrink-0 rounded-lg bg-muted object-contain p-1"
+          />
+        ) : (
+          <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-teal-tint">
+            <FlaskConical className="size-4 text-teal-700" />
+          </span>
+        )}
         <span className="min-w-0 flex-1">
           <span className="block font-display text-base font-semibold text-ink">
             {kit.name}
@@ -319,6 +332,7 @@ function IngredientCard({
   open: boolean;
   onToggle: () => void;
 }) {
+  const photo = vialPhoto(ing.slug);
   return (
     <article className="animate-rise overflow-hidden rounded-2xl border border-line bg-paper-raised">
       <button
