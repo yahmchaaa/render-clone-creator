@@ -319,7 +319,9 @@ function Infusions() {
                           <span aria-hidden="true">·</span>
                           <span>{d.session}</span>
                         </span>
+                        </span>
                       </button>
+
                       <button
                         type="button"
                         onClick={() => toggleCompare(d.slug)}
