@@ -30,7 +30,7 @@ export const lovable = {
       try {
         await supabase.auth.setSession(result.tokens);
       } catch (e) {
-        return { error: e instanceof Error ? e: new Error(String(e)) };
+        return { error: e instanceof Error ? e : new Error(String(e)) };
       }
       return result;
     },

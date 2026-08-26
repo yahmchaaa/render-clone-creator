@@ -79,7 +79,7 @@ function AuthPage() {
       }
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message: "Something went wrong.",
+        error instanceof Error ? error.message : "Something went wrong.",
       );
     } finally {
       setBusy(false);

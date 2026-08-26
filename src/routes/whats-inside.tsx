@@ -179,7 +179,7 @@ function WhatsInside() {
                 kit={kit}
                 open={openKit === kit.slug}
                 onToggle={() =>
-                  setOpenKit((s) => (s === kit.slug ? null: kit.slug))
+                  setOpenKit((s) => (s === kit.slug ? null : kit.slug))
                 }
               />
             ))}
@@ -193,7 +193,7 @@ function WhatsInside() {
                 ing={ing}
                 open={openIng === ing.slug}
                 onToggle={() =>
-                  setOpenIng((s) => (s === ing.slug ? null: ing.slug))
+                  setOpenIng((s) => (s === ing.slug ? null : ing.slug))
                 }
               />
             ))}
