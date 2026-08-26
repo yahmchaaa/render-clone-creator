@@ -1240,7 +1240,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     tagline:
       "Just fluids and electrolytes: the same foundation hospitals use, minus the waiting room.",
     whatItDoes:
-      "The simplest drip on the menu and the backbone of every other one. When you're already depleted: heat, flights, training, a stomach bug, drinking water has to queue behind digestion. IV fluids skip the line, restoring hydration directly. No vitamins, no extras, no mystery: this is the drip for 'I just need to feel human again.'",
+      "The simplest drip on the menu and the backbone of every other one. When you're already depleted by heat, flights, training, or a stomach bug, drinking water has to queue behind digestion. IV fluids skip the line, restoring hydration directly. No vitamins, no extras, no mystery: this is the drip for 'I just need to feel human again.'",
     goodFor: ["Heat days", "Post-flight", "Sweat-heavy workouts"],
   },
   {
