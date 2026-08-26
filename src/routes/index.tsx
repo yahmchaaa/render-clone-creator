@@ -29,17 +29,17 @@ const HOME_VIALS = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "neoviv — a field guide for peptides" },
+      { title: "neoviv : a field guide for peptides" },
       {
         name: "description",
         content:
-          "Plain-language peptide profiles, categories, and a glossary. Educational reference only — not medical advice.",
+          "Plain-language peptide profiles, categories, and a glossary. Educational reference only, not medical advice.",
       },
-      { property: "og:title", content: "neoviv — a field guide for peptides" },
+      { property: "og:title", content: "neoviv : a field guide for peptides" },
       {
         property: "og:description",
         content:
-          "Plain-language peptide profiles, categories, and a glossary. Educational reference only — not medical advice.",
+          "Plain-language peptide profiles, categories, and a glossary. Educational reference only, not medical advice.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -203,7 +203,7 @@ function SearchResults({
   if (empty) {
     return (
       <p className="py-8 text-center text-sm text-ink-faint">
-        No matches — try a peptide name, category, or glossary term.
+        No matches, try a peptide name, category, or glossary term.
       </p>
     );
   }

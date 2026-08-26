@@ -4,12 +4,12 @@
  * pharmacy product info sheets, 2024–2026).
  *
  * Educational reference only. Compounded products are not evaluated by the FDA
- * for safety, efficacy, or quality. Rx only — a licensed provider decides what
+ * for safety, efficacy, or quality. Rx only, a licensed provider decides what
  * goes in your bag.
  */
 
 export const PHARMACY_NOTE =
-  "These are the real compounded kits and vials clinics draw from. Compounded products aren't FDA-evaluated for safety, efficacy, or quality, and everything here is prescription-only — this page is for understanding what's on the label, not for self-dosing.";
+  "These are the real compounded kits and vials clinics draw from. Compounded products aren't FDA-evaluated for safety, efficacy, or quality, and everything here is prescription-only, this page is for understanding what's on the label, not for self-dosing.";
 
 export interface IvKit {
   slug: string;
@@ -91,7 +91,7 @@ export const IV_KITS: IvKit[] = [
     name: "Alleviate Kit",
     tags: ["PMS", "IV Kits"],
     overview:
-      "Built for PMS weeks — cramping, bloating, irritability, lower-back pain, and migraine-type headaches.",
+      "Built for PMS weeks : cramping, bloating, irritability, lower-back pain, and migraine-type headaches.",
     contents: [
       "Calcium Chloride 10% (100 mg/mL) 30mL",
       "Olympia Vita-Complex 30mL",
@@ -210,7 +210,7 @@ export const IV_KITS: IvKit[] = [
       {
         label: "Alpha Lipoic Acid",
         points: [
-          "The \u201cuniversal antioxidant\u201d — recycles vitamins C and E, CoQ10, and glutathione",
+          "The \u201cuniversal antioxidant\u201d, recycles vitamins C and E, CoQ10, and glutathione",
           "Works inside mitochondria, where glucose becomes energy",
         ],
       },
@@ -356,7 +356,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     concentration: "200mg/mL (5mL and 30mL vials)",
     route: "IV / IM / SubQ",
     what:
-      "A tripeptide of cysteine, glycine, and glutamic acid — the antioxidant your own cells make, used in longevity, vitality, and skin-focused protocols.",
+      "A tripeptide of cysteine, glycine, and glutamic acid, the antioxidant your own cells make, used in longevity, vitality, and skin-focused protocols.",
     points: [
       "Vital to mitochondrial function and DNA production",
       "Supports immune function and metabolism",
@@ -373,7 +373,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     concentration: "25mg/mL",
     route: "IV only",
     what:
-      "A fatty acid your body makes that works in both water and fat environments — which is why it can recharge other antioxidants.",
+      "A fatty acid your body makes that works in both water and fat environments, which is why it can recharge other antioxidants.",
     points: [
       "Recycles vitamins C and E, CoQ10, and glutathione back to active form",
       "Works inside mitochondria converting glucose to energy",
@@ -422,7 +422,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     concentration: "5mg/mL (10mL / 30mL)",
     route: "IV / IM / SubQ",
     what:
-      "The already-active form of B12 — no conversion step needed, which is why energy-support regimens reach for it.",
+      "The already-active form of B12, no conversion step needed, which is why energy-support regimens reach for it.",
     points: [
       "Helps use fats and carbohydrates for energy",
       "Supports metabolism, blood cells, and nerve function",
@@ -438,7 +438,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     concentration: "300mg/mL (80mg/mL inside Mineral Blend)",
     route: "IV",
     what:
-      "The mineral behind nerve, muscle, bone, and heart function — and the reason a drip can feel calming.",
+      "The mineral behind nerve, muscle, bone, and heart function, and the reason a drip can feel calming.",
     points: [
       "Integral to energy synthesis inside cells and to DNA creation",
       "Used for muscle spasms and migraine-type pain",
@@ -500,7 +500,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     concentration: "8.4%, 30mL",
     route: "IV",
     what:
-      "An alkalinizing agent used to neutralize acidity — most often in vein care, where it makes local anesthetic sting far less.",
+      "An alkalinizing agent used to neutralize acidity, most often in vein care, where it makes local anesthetic sting far less.",
     points: [
       "Neutralizes the pH of lidocaine-epinephrine solutions to reduce injection pain",
       "Supportive role in sclerotherapy and endovenous procedures",
@@ -517,7 +517,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     concentration: "0.9mg/mL aqueous, 10mL",
     route: "SubQ or IM",
     what:
-      "A growth-hormone-releasing peptide now supplied as a ready-to-use liquid — no reconstitution, no mixing syringe.",
+      "A growth-hormone-releasing peptide now supplied as a ready-to-use liquid, no reconstitution, no mixing syringe.",
     points: [
       "Signals your own pituitary rather than replacing growth hormone",
       "Refrigerated 2–8°C before and after opening",
@@ -567,7 +567,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     concentration: "30mL sublingual spray",
     route: "Sublingual",
     what:
-      "Amino acids and B-vitamins in a mango, green-coffee-bean, and raspberry-ketone base — sprayed under the tongue so it skips digestion.",
+      "Amino acids and B-vitamins in a mango, green-coffee-bean, and raspberry-ketone base, sprayed under the tongue so it skips digestion.",
     points: [
       "Acetyl-L-carnitine, methylcobalamin, leucine, arginine, inositol, methionine, betaine, thiamine, folic acid",
       "Formulated to help the body convert fat into energy",

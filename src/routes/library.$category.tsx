@@ -8,12 +8,12 @@ export const Route = createFileRoute("/library/$category")({
     const category = CATEGORIES.find((c) => categorySlug(c) === params.category);
     return {
       meta: [
-        { title: `${category ?? "Category"} — neoviv` },
+        { title: `${category ?? "Category"} : neoviv` },
         {
           name: "description",
-          content: `Peptide profiles in ${category ?? "this category"} — educational reference only.`,
+          content: `Peptide profiles in ${category ?? "this category"} : educational reference only.`,
         },
-        { property: "og:title", content: `${category ?? "Category"} — neoviv` },
+        { property: "og:title", content: `${category ?? "Category"} : neoviv` },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary" },
       ],

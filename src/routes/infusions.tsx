@@ -54,17 +54,17 @@ const STEP_ICONS = [CalendarCheck, MapPin, Clock3];
 export const Route = createFileRoute("/infusions")({
   head: () => ({
     meta: [
-      { title: "IV infusions, explained — neoviv" },
+      { title: "IV infusions, explained : neoviv" },
       {
         name: "description",
         content:
-          "Every IV drip on the US market — Myers' Cocktail, NAD+, glutathione, recovery, glow, and more — search them, compare them side by side, and learn what each one does.",
+          "Every IV drip on the US market, Myers' Cocktail, NAD+, glutathione, recovery, glow, and more, search them, compare them side by side, and learn what each one does.",
       },
-      { property: "og:title", content: "IV infusions, explained — neoviv" },
+      { property: "og:title", content: "IV infusions, explained : neoviv" },
       {
         property: "og:description",
         content:
-          "Every IV drip on the US market, explained in plain language — search by ingredient, compare drips side by side, and see what each one does.",
+          "Every IV drip on the US market, explained in plain language, search by ingredient, compare drips side by side, and see what each one does.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -138,7 +138,7 @@ function Infusions() {
             Drip smarter.
           </h1>
           <p className="text-sm leading-relaxed text-ink-soft">
-            An IV infusion skips the line — your digestive system — and delivers
+            An IV infusion skips the line, your digestive system, and delivers
             fluids, vitamins, and aminos straight to your bloodstream.
             Translation: faster recovery, real energy, and glow you can't
             filter.
@@ -181,7 +181,7 @@ function Infusions() {
                 What's actually in the bag
               </span>
               <span className="block text-xs leading-snug text-ink-soft">
-                Real compounded kits, premixes, and vials — contents,
+                Real compounded kits, premixes, and vials, contents,
                 concentrations, and why each one is in there.
               </span>
             </span>
@@ -214,7 +214,7 @@ function Infusions() {
             </span>
           </Eyebrow>
           <p className="text-xs leading-snug text-ink-soft">
-            Every major infusion on the US market — search by name or
+            Every major infusion on the US market, search by name or
             ingredient, tap a drip for the full story, or pick up to{" "}
             {MAX_COMPARE} to compare side by side.
           </p>
@@ -231,7 +231,7 @@ function Infusions() {
                 setDripQuery(e.target.value);
                 setOpenDrip(null);
               }}
-              placeholder="Search drips or ingredients — try “glutathione”"
+              placeholder="Search drips or ingredients : try “glutathione”"
               aria-label="Search drips by name or ingredient"
               className="w-full rounded-xl border border-line bg-paper-raised py-3 pr-3.5 pl-10 text-sm text-ink shadow-sm placeholder:text-ink-faint focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 focus:outline-none"
             />
@@ -265,7 +265,7 @@ function Infusions() {
 
           {filteredDrips.length === 0 ? (
             <p className="rounded-2xl border border-line bg-paper-raised p-4 text-center text-sm text-ink-soft">
-              No drips match “{dripQuery.trim()}” — try an ingredient like
+              No drips match “{dripQuery.trim()}”, try an ingredient like
               “magnesium” or “B12”.
             </p>
           ) : (
@@ -496,7 +496,7 @@ function Infusions() {
           </div>
         </section>
 
-        {/* Deals tier — the only thing membership ever gates. The guide
+        {/* Deals tier, the only thing membership ever gates. The guide
             itself (library, profiles, drip menu, deep-dives) stays free. */}
         {!BILLING_LIVE || membership.isMember ? (
           <InfusionOffer />
@@ -519,7 +519,7 @@ function Infusions() {
           </div>
           <p className="text-sm leading-snug text-ink-soft">
             NeoViv nurses deliver private IV hydration to homes, hotels, gyms,
-            and events across South Florida — from Miami to Palm Beach. Explore
+            and events across South Florida, from Miami to Palm Beach. Explore
             treatments and book your first visit on the NeoViv site.
           </p>
           <a
@@ -713,7 +713,7 @@ function CompareSheet({
         </div>
 
         <p className="border-t border-line px-4 py-3 text-center font-mono text-[10px] leading-relaxed tracking-wide text-ink-faint">
-          Educational, not medical advice — a NeoViv nurse helps you pick at
+          Educational, not medical advice, a NeoViv nurse helps you pick at
           booking.
         </p>
       </div>

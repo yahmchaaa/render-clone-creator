@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 /**
- * The neoviv teardrop logomark — the dot over the "i".
+ * The neoviv teardrop logomark, the dot over the "i".
  * Never recolor; usable standalone as bullet, divider, or loading motif.
  */
 export function DropIcon({ className }: { className?: string }) {

@@ -15,7 +15,7 @@ export const deleteAccount = createServerFn({ method: "POST" })
     );
     const { error } = await supabaseAdmin.auth.admin.deleteUser(context.userId);
     if (error) {
-      throw new Error("Couldn't delete your account — try again in a moment.");
+      throw new Error("Couldn't delete your account : try again in a moment.");
     }
     return { ok: true };
   });

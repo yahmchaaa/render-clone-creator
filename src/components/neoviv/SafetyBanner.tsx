@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const KEY = "neoviv.banner-collapsed";
 
 /**
- * Persistent safety banner. Collapsible per session only — never
+ * Persistent safety banner. Collapsible per session only, never
  * permanently dismissible (compliance requirement).
  */
 export function SafetyBanner() {

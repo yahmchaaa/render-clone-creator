@@ -30,13 +30,13 @@ const PERK_ICONS = [BadgePercent, Sparkles, Mail, CalendarCheck];
 export const Route = createFileRoute("/membership")({
   head: () => ({
     meta: [
-      { title: "Membership — neoviv" },
+      { title: "Membership : neoviv" },
       {
         name: "description",
         content:
           "The neoviv deals club: 30% off your first drip, member-only infusion pricing, and the Drop newsletter. 3-day free trial, then $4.99/mo.",
       },
-      { property: "og:title", content: "Membership — neoviv" },
+      { property: "og:title", content: "Membership : neoviv" },
       {
         property: "og:description",
         content:
@@ -65,7 +65,7 @@ function Membership() {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Checkout didn't start — try again.",
+          : "Checkout didn't start : try again.",
       );
       setBusy(false);
     }
@@ -85,7 +85,7 @@ function Membership() {
             Member drip deals
           </h1>
           <p className="text-sm leading-relaxed text-ink-soft">
-            The whole guide — every profile, every drip deep-dive, Droppy —
+            The whole guide, every profile, every drip deep-dive, Droppy, 
             stays free, always. Membership is the deals club.
           </p>
         </header>
@@ -121,7 +121,7 @@ function Membership() {
           <p className="inline-block rounded-full border border-teal-300/60 bg-paper-raised px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-teal-700">
             {BILLING_LIVE
               ? `${MEMBERSHIP_TRIAL_DAYS}-day free trial`
-              : "Early access — deals on us"}
+              : "Early access : deals on us"}
           </p>
           <p className="font-display text-4xl font-bold tracking-tight text-ink">
             {BILLING_LIVE ? (
@@ -137,8 +137,8 @@ function Membership() {
           </p>
           <p className="text-xs leading-snug text-ink-soft">
             {BILLING_LIVE
-              ? `Free for ${MEMBERSHIP_TRIAL_DAYS} days, then ${MEMBERSHIP_PRICE}/mo. Cancel anytime — no emails, no phone calls.`
-              : `Everything's free while we're in early access — deals included. Membership (${MEMBERSHIP_PRICE}/mo after a ${MEMBERSHIP_TRIAL_DAYS}-day trial) starts at public launch. The library and drip menu stay free either way.`}
+              ? `Free for ${MEMBERSHIP_TRIAL_DAYS} days, then ${MEMBERSHIP_PRICE}/mo. Cancel anytime, no emails, no phone calls.`
+              : `Everything's free while we're in early access : deals included. Membership (${MEMBERSHIP_PRICE}/mo after a ${MEMBERSHIP_TRIAL_DAYS}-day trial) starts at public launch. The library and drip menu stay free either way.`}
           </p>
 
           {membership.isMember ? (
@@ -193,7 +193,7 @@ function Membership() {
         <AccountSection />
 
         <p className="text-center font-mono text-[11px] leading-relaxed tracking-wide text-ink-faint">
-          Educational reference only — not medical advice. IV therapy is
+          Educational reference only, not medical advice. IV therapy is
           provided separately by NeoViv's licensed nurses.{" "}
           <Link to="/privacy" className="underline underline-offset-2">
             Privacy policy
@@ -214,7 +214,7 @@ function AccountSection() {
 
   const signOut = async () => {
     await supabase.auth.signOut();
-    toast.success("Signed out — see you soon.");
+    toast.success("Signed out : see you soon.");
     void navigate({ to: "/" });
   };
 
@@ -234,7 +234,7 @@ function AccountSection() {
       toast.error(
         error instanceof Error
           ? error.message
-          : "Couldn't delete your account — try again.",
+          : "Couldn't delete your account : try again.",
       );
       setDeleting(false);
     }

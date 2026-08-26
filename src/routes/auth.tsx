@@ -23,13 +23,13 @@ export const Route = createFileRoute("/auth")({
   },
   head: () => ({
     meta: [
-      { title: "Sign in — neoviv" },
+      { title: "Sign in : neoviv" },
       {
         name: "description",
         content:
           "Sign in to neoviv to start your 3-day free trial and unlock the full peptide field guide.",
       },
-      { property: "og:title", content: "Sign in — neoviv" },
+      { property: "og:title", content: "Sign in : neoviv" },
       {
         property: "og:description",
         content:
@@ -207,7 +207,7 @@ function AuthPage() {
         )}
 
         <p className="text-center font-mono text-[10px] leading-relaxed tracking-wide text-ink-faint">
-          Educational reference only — not medical advice.{" "}
+          Educational reference only, not medical advice.{" "}
           <Link to="/privacy" className="underline underline-offset-2">
             Privacy policy
           </Link>

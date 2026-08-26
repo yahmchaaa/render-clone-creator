@@ -2,7 +2,7 @@ import { TriangleAlert } from "lucide-react";
 import { DropIcon } from "./DropIcon";
 
 /**
- * Safety & legal callout box — amber-tinted, bordered, with the
+ * Safety & legal callout box, amber-tinted, bordered, with the
  * compliance bullets for a peptide profile.
  */
 export function SafetyCallout({ notes }: { notes: string[] }) {
