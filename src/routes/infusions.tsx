@@ -157,6 +157,25 @@ function Infusions() {
           </div>
         </section>
 
+        <Link
+          to="/whats-inside"
+          className="pressable flex items-center gap-3 rounded-2xl border border-teal-300/60 bg-teal-tint px-3.5 py-3"
+        >
+          <FlaskConical className="size-5 shrink-0 text-teal-700" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-bold text-ink">
+              What's actually in the bag
+            </span>
+            <span className="block text-xs leading-snug text-ink-soft">
+              Real compounded kits, premixes, and vials — contents,
+              concentrations, and why each one is in there.
+            </span>
+          </span>
+          <ArrowUpRight className="size-4 shrink-0 text-teal-700" />
+        </Link>
+
+
+
         <section aria-labelledby="drip-menu" className="space-y-2.5">
           <Eyebrow>
             <span id="drip-menu">
