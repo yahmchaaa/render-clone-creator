@@ -287,10 +287,22 @@ function Infusions() {
                     <div className="flex items-start gap-2 p-3.5">
                       <button
                         type="button"
-                        onClick={() => setOpenDrip(open ? null: d.slug)}
+                        onClick={() => setOpenDrip(open ? null : d.slug)}
                         aria-expanded={open}
-                        className="min-w-0 flex-1 text-left"
+                        className="flex min-w-0 flex-1 items-start gap-3 text-left"
                       >
+                        {dripPhoto(d.slug) && (
+                          <img
+                            src={dripPhoto(d.slug)}
+                            alt={`${d.name} infusion`}
+                            width={768}
+                            height={512}
+                            loading="lazy"
+                            className="size-14 flex-none rounded-lg border border-line object-cover"
+                          />
+                        )}
+                        <span className="min-w-0 flex-1">
+
                         <span className="flex flex-wrap items-baseline gap-x-2">
                           <span className="text-sm font-bold text-ink">
                             {d.name}
