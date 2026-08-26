@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowLeftRight,
   ArrowUpRight,
@@ -7,6 +7,8 @@ import {
   ChevronDown,
   Clock3,
   Dumbbell,
+  FlaskConical,
+
   MapPin,
   Plus,
   RotateCcw,
