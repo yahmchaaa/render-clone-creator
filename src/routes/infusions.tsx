@@ -35,6 +35,17 @@ import {
 } from "@/lib/data";
 import { BILLING_LIVE, useMembership } from "@/lib/membership";
 import { cn } from "@/lib/utils";
+import { vialPhoto } from "@/lib/vial-photos";
+
+/** A few real pharmacy vials as a teaser for the "what's inside" screen. */
+const PREVIEW_VIALS: string[] = [
+  "vita-complex",
+  "glutathione",
+  "mineral-blend",
+  "methylcobalamin",
+  "alpha-lipoic-acid",
+  "myers-premix",
+];
 
 /** Icon order matches INFUSION_PILLARS / INFUSION_STEPS in @/lib/data. */
 const PILLAR_ICONS = [Dumbbell, Zap, Sparkles, RotateCcw];
