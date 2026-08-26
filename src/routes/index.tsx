@@ -98,6 +98,47 @@ function Home() {
               ))}
             </div>
 
+            <Link
+              to="/whats-inside"
+              className="pressable block overflow-hidden rounded-2xl border border-line bg-paper-raised shadow-sm transition-colors hover:border-teal-400"
+            >
+              <img
+                src={insideHero.url}
+                alt="Compounded vials and an IV bag on a clinic tray"
+                loading="lazy"
+                className="h-36 w-full object-cover"
+              />
+              <div className="space-y-2.5 p-3.5">
+                <span className="flex items-center gap-3">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-bold text-ink">
+                      What&apos;s actually in the bag
+                    </span>
+                    <span className="block text-xs text-ink-faint">
+                      Real pharmacy kits, vials &amp; concentrations
+                    </span>
+                  </span>
+                  <ChevronRight className="size-4 flex-none text-teal-700" />
+                </span>
+                <span className="flex items-center gap-2">
+                  {HOME_VIALS.map((slug) => {
+                    const src = vialPhoto(slug);
+                    if (!src) return null;
+                    return (
+                      <img
+                        key={slug}
+                        src={src}
+                        alt=""
+                        loading="lazy"
+                        className="size-11 flex-none rounded-lg bg-paper-sunk object-contain p-0.5"
+                      />
+                    );
+                  })}
+                </span>
+              </div>
+            </Link>
+
+
             <section aria-labelledby="featured-heading" className="space-y-3">
               <Eyebrow>
                 <span id="featured-heading">Frequently looked up</span>
