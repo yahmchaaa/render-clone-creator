@@ -265,3 +265,71 @@ policy for `authenticated`).
 - Worker runtime: no Node-only packages. Use the Stripe SDK's fetch-based client or raw
   `fetch` against the Stripe API.
 - `process.env.*` reads belong inside handlers, not at module scope.
+
+---
+
+## 9. File structure (what each key file does)
+
+```
+src/
+  routes/
+    __root.tsx            root layout: dark shell, nav chrome, Droppy FAB, Toaster, head meta
+    index.tsx             Home: featured peptides, infusion pillars, vial-photo card
+    library.tsx           layout (<Outlet/>) for library subtree
+    library.index.tsx     paged peptide grid + search
+    library.$category.tsx category-filtered grid (8 categories)
+    peptide.$code.tsx     full peptide profile, safety notes, glossary deep links
+    glossary.tsx          A–Z terms, paged, anchor targets for relatedTerms
+    saved.tsx             localStorage bookmarks list
+    infusions.tsx         drip menu (16), search, compare sheet, deep dives, gated offer
+    whats-inside.tsx      Olympia kits/ingredients reference w/ vial photos, tabs + search
+    membership.tsx        pricing / early-access state / account deletion
+    auth.tsx              email+password + Google OAuth, ?next= redirect
+    privacy.tsx           App Store privacy policy
+    api/droppy.ts         POST streaming AI chat endpoint
+  lib/
+    data.ts               ALL static content: 40 peptides, 27 glossary, 16 drips, 4 guides,
+                          8 categories, marketing + pricing constants ("swappable seam")
+    pharmacy.ts           8 IV kits + 16 ingredients from Olympia info sheets
+    vial-photos.ts        slug → vial photo asset mapping (15 photos)
+    membership.ts         BILLING_LIVE flag, useMembership(), ENTITLED statuses
+    billing.functions.ts  createCheckoutSession — STUB, the Stripe seam
+    account.functions.ts  deleteAccount (admin delete, App Store 5.1.1(v))
+    auth.ts               useAuth(): getSession + onAuthStateChange
+    droppy.server.ts      builds Droppy system prompt from the full catalog
+    ai-gateway.server.ts  Lovable AI Gateway client (LOVABLE_API_KEY)
+    saved.ts              localStorage bookmarks (neoviv.saved.v1) + change event
+  components/neoviv/      DropIcon, Droppy, MemberGate, InfusionOffer, InfusionPromo,
+                          PeptideRow, SafetyBanner, SafetyCallout, StatusPill, chrome
+  integrations/supabase/  GENERATED — client, client.server, auth middleware/attacher, types
+  start.ts                attachSupabaseAuth + error/CSRF middleware
+capacitor.config.ts       iOS shell, appId app.neoviv.guide, server.url → published site
+ios/                      generated Xcode project
+supabase/migrations/      3 migrations (subscriptions; infusion_leads created then dropped)
+docs/APP_STORE_CONNECT.md submission checklist, description, screenshots notes
+```
+
+## 10. Integrations summary
+
+| Area | Status |
+| --- | --- |
+| Database + Auth | Lovable Cloud (Supabase) — Postgres, email/password + Google OAuth |
+| AI/LLM | Lovable AI Gateway, `openai/gpt-5.6-sol`, streaming (`/api/droppy`) |
+| Payments | Stripe **not enabled**; only a throwing stub + DB columns |
+| Email | None (no transactional email, no newsletter backend — lives on neoviv.app) |
+| SMS | Outbound `sms:` deep link only; no Twilio |
+| Storage | None — all images are bundled repo assets |
+| Analytics/monitoring | None beyond Lovable error reporting helpers |
+
+## 11. Open items / known gaps (consolidated)
+
+1. Stripe: checkout fn is a stub, no webhook, no portal, no INSERT/UPDATE policies exercised.
+2. `BILLING_LIVE = false` masks all gating bugs — flip locally to test.
+3. Droppy is public, unauthenticated, and unrate-limited (abuse/cost risk before launch).
+4. Bookmarks are device-local only; no `saved_items` table or cross-device sync.
+5. No route gate (`_authenticated/` subtree does not exist); `/membership` and `/saved`
+   render for anonymous users.
+6. No roles/profiles tables; no admin surface; content is code-only (requires a deploy to edit).
+7. No server-side pagination or search — the whole catalog ships in the JS bundle.
+8. `support@neoviv.app` inbox and production-domain Google OAuth verification still pending;
+   Google blocks OAuth in embedded webviews, so email is the Capacitor fallback.
