@@ -35,6 +35,17 @@ import {
 } from "@/lib/data";
 import { BILLING_LIVE, useMembership } from "@/lib/membership";
 import { cn } from "@/lib/utils";
+import { vialPhoto } from "@/lib/vial-photos";
+
+/** A few real pharmacy vials as a teaser for the "what's inside" screen. */
+const PREVIEW_VIALS: string[] = [
+  "vita-complex",
+  "glutathione",
+  "mineral-blend",
+  "methylcobalamin",
+  "alpha-lipoic-acid",
+  "myers-premix",
+];
 
 /** Icon order matches INFUSION_PILLARS / INFUSION_STEPS in @/lib/data. */
 const PILLAR_ICONS = [Dumbbell, Zap, Sparkles, RotateCcw];
@@ -161,19 +172,37 @@ function Infusions() {
 
         <Link
           to="/whats-inside"
-          className="pressable flex items-center gap-3 rounded-2xl border border-teal-300/60 bg-teal-tint px-3.5 py-3"
+          className="pressable block rounded-2xl border border-teal-300/60 bg-teal-tint px-3.5 py-3"
         >
-          <FlaskConical className="size-5 shrink-0 text-teal-700" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold text-ink">
-              What's actually in the bag
+          <span className="flex items-center gap-3">
+            <FlaskConical className="size-5 shrink-0 text-teal-700" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-bold text-ink">
+                What's actually in the bag
+              </span>
+              <span className="block text-xs leading-snug text-ink-soft">
+                Real compounded kits, premixes, and vials — contents,
+                concentrations, and why each one is in there.
+              </span>
             </span>
-            <span className="block text-xs leading-snug text-ink-soft">
-              Real compounded kits, premixes, and vials — contents,
-              concentrations, and why each one is in there.
-            </span>
+            <ArrowUpRight className="size-4 shrink-0 text-teal-700" />
           </span>
-          <ArrowUpRight className="size-4 shrink-0 text-teal-700" />
+          <span className="mt-2.5 flex gap-2 overflow-hidden">
+            {PREVIEW_VIALS.map((slug) => {
+              const src = vialPhoto(slug);
+              return src ? (
+                <img
+                  key={slug}
+                  src={src}
+                  alt=""
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  className="size-12 shrink-0 rounded-lg bg-paper-raised object-contain p-1"
+                />
+              ) : null;
+            })}
+          </span>
         </Link>
 
 
