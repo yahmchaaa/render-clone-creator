@@ -1,4 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Capacitor } from "@capacitor/core";
 import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -51,6 +52,13 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [confirmSent, setConfirmSent] = useState(false);
+  // Native shells (iOS/Android) can't complete the Google redirect flow inside
+  // the embedded webview — hide the option there and default to email/password.
+  const [isNative, setIsNative] = useState(false);
+
+  useEffect(() => {
+    setIsNative(Capacitor.isNativePlatform());
+  }, []);
 
   useEffect(() => {
     if (!loading && user) {
@@ -134,22 +142,26 @@ function AuthPage() {
           </div>
         ) : (
           <div className="space-y-3">
-            <button
-              type="button"
-              onClick={() => void signInWithGoogle()}
-              className="flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-paper-raised px-4 py-3 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-muted"
-            >
-              <GoogleMark />
-              Continue with Google
-            </button>
+            {!isNative && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => void signInWithGoogle()}
+                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-paper-raised px-4 py-3 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-muted"
+                >
+                  <GoogleMark />
+                  Continue with Google
+                </button>
 
-            <div className="flex items-center gap-3" aria-hidden="true">
-              <span className="h-px flex-1 bg-line" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
-                or email
-              </span>
-              <span className="h-px flex-1 bg-line" />
-            </div>
+                <div className="flex items-center gap-3" aria-hidden="true">
+                  <span className="h-px flex-1 bg-line" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+                    or email
+                  </span>
+                  <span className="h-px flex-1 bg-line" />
+                </div>
+              </>
+            )}
 
             <form
               onSubmit={(e) => {
