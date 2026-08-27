@@ -8,11 +8,33 @@ import {
   withLovableAiGatewayRunIdHeader,
 } from "@/lib/ai-gateway.server";
 import { buildDroppySystemPrompt } from "@/lib/droppy.server";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit.server";
+
+// Basic abuse protection (BILLING_LIVE stays false; this caps abuse, not access).
+const DROPPY_RATE_LIMIT = 15; // messages per window
+const DROPPY_RATE_WINDOW_MS = 60_000; // one minute
+const MAX_MESSAGES = 40; // per request
+const MAX_TOTAL_CHARS = 20_000; // summed over the message array
 
 export const Route = createFileRoute("/api/droppy")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        const clientIp = getClientIp(request);
+        const rate = checkRateLimit(`droppy:${clientIp}`, DROPPY_RATE_LIMIT, DROPPY_RATE_WINDOW_MS);
+        if (!rate.allowed) {
+          return new Response(
+            "Droppy's catching up — you're sending messages a little too fast. Give it a few seconds and try again.",
+            {
+              status: 429,
+              headers: {
+                "content-type": "text/plain; charset=utf-8",
+                "retry-after": String(rate.retryAfterSeconds),
+              },
+            },
+          );
+        }
+
         const lovableApiKey = process.env["LOVABLE_API_KEY"];
         if (!lovableApiKey) {
           return Response.json(
@@ -31,6 +53,18 @@ export const Route = createFileRoute("/api/droppy")({
             { error: "Expected { messages: UIMessage[] }." },
             { status: 400 },
           );
+        }
+
+        // Keep prompt size bounded: cap message count and total payload length.
+        if (messages.length > MAX_MESSAGES) {
+          return Response.json(
+            { error: "That conversation got too long — start a fresh chat." },
+            { status: 400 },
+          );
+        }
+        const totalChars = messages.reduce((n, m) => n + JSON.stringify(m).length, 0);
+        if (totalChars > MAX_TOTAL_CHARS) {
+          return Response.json({ error: "That message is too large to send." }, { status: 400 });
         }
 
         const initialRunId = getLovableAiGatewayRunId(request);
