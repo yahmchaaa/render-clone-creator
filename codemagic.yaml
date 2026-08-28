@@ -1,0 +1,86 @@
+# Codemagic CI/CD for neoviv iOS (TestFlight)
+#
+# Builds, signs, and uploads the Capacitor iOS shell to App Store Connect /
+# TestFlight — no local Xcode or Mac required.
+#
+# Architecture note: this app is a live TanStack Start web app wrapped in a
+# Capacitor shell (server.url points at render-clone-creator.lovable.app). The
+# shell bundles only a tiny offline fallback (capacitor-shell/), so there is no
+# web build step — `cap sync ios` copies the committed fallback into the native
+# project and regenerates the (gitignored) capacitor.config.json + public/ dir.
+#
+# Signing uses Codemagic automatic code signing: an App Store Connect API key
+# (env group "app_store_credentials") lets Codemagic auto-generate the
+# distribution certificate + provisioning profile via `fetch-signing-files`.
+# No CocoaPods — Capacitor 8 uses Swift Package Manager (CapApp-SPM).
+
+workflows:
+  ios-build:
+    name: neoviv iOS (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    environment:
+      groups:
+        # Create this group in Codemagic (Team settings > Environment variables)
+        # with exactly these three variables:
+        #   APP_STORE_CONNECT_ISSUER_ID
+        #   APP_STORE_CONNECT_KEY_IDENTIFIER
+        #   APP_STORE_CONNECT_PRIVATE_KEY
+        - app_store_credentials
+      vars:
+        BUNDLE_ID: app.neoviv.guide
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+      xcode: latest
+    triggering:
+      events:
+        - push
+        - tag
+        - pull_request
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+    scripts:
+      - name: Install bun
+        script: npm install -g bun
+      - name: Install dependencies
+        script: bun install
+      - name: Sync Capacitor native project
+        script: bun run cap:sync
+      - name: Initialize keychain
+        script: keychain initialize
+      - name: Fetch signing files (auto-generate cert + profile)
+        script: app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
+      - name: Add certificates to keychain
+        script: keychain add-certificates
+      - name: Apply provisioning profiles
+        script: xcode-project use-profiles
+      - name: Set build number
+        script: |
+          cd ios/App
+          agvtool new-version -all "$BUILD_NUMBER"
+      - name: Build and sign IPA
+        script: |
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      app_store_connect:
+        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
+        key_id: $APP_STORE_CONNECT_KEY_IDENTIFIER
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
+        # Uncomment once a beta group exists in App Store Connect:
+        # beta_groups:
+        #   - Internal Testers
+      email:
+        recipients:
+          - support@neoviv.app
+        notify:
+          success: true
+          failure: true
