@@ -157,52 +157,8 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {/* Branded launch screen: SSR'd inline so it paints before any CSS/JS
-            loads (also the cold-start view inside the native shell).
-            RootComponent fades and removes it after hydration. */}
-        <div
-          id="launch-splash"
-          aria-hidden="true"
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 9999,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "#0D0B08",
-            transition: "opacity 320ms ease",
-          }}
-        >
-          <svg
-            width="52"
-            height="60"
-            viewBox="0 0 24 28"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M12 1C12 1 22 14.5 22 19.5C22 24.19 17.52 27.5 12 27.5C6.48 27.5 2 24.19 2 19.5C2 14.5 12 1 12 1Z"
-              fill="url(#launchdrop)"
-            />
-            <defs>
-              <linearGradient
-                id="launchdrop"
-                x1="4"
-                y1="2"
-                x2="20"
-                y2="27"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop stopColor="#93E3D3" />
-                <stop offset="0.55" stopColor="#14B8A6" />
-                <stop offset="1" stopColor="#0D9488" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
         {children}
-        {/* Failsafe: if hydration ever fails or stalls, still dismiss the
+        {/* Failsafe: if hydration ever fails or stalls, still dismiss any
             launch splash so users never stare at a frozen drop. */}
         <script
           dangerouslySetInnerHTML={{
@@ -230,6 +186,49 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      {/* Branded launch screen: paints from the initial HTML so the drop
+          appears before JS/CSS, then fades once the app hydrates. */}
+      <div
+        id="launch-splash"
+        aria-hidden="true"
+        style={{
+          position: "fixed",
+          inset: 0,
+          zIndex: 9999,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "#0D0B08",
+          transition: "opacity 320ms ease",
+        }}
+      >
+        <svg
+          width="52"
+          height="60"
+          viewBox="0 0 24 28"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 1C12 1 22 14.5 22 19.5C22 24.19 17.52 27.5 12 27.5C6.48 27.5 2 24.19 2 19.5C2 14.5 12 1 12 1Z"
+            fill="url(#launchdrop)"
+          />
+          <defs>
+            <linearGradient
+              id="launchdrop"
+              x1="4"
+              y1="2"
+              x2="20"
+              y2="27"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop stopColor="#93E3D3" />
+              <stop offset="0.55" stopColor="#14B8A6" />
+              <stop offset="1" stopColor="#0D9488" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster position="top-center" />
