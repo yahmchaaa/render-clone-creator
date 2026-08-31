@@ -155,21 +155,19 @@ export function Droppy() {
         </section>
       )}
 
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close Droppy assistant" : "Ask Droppy"}
-        aria-expanded={open}
-        className="fixed bottom-24 right-4 z-50 flex size-13 items-center justify-center rounded-full bg-coral-500 p-3 shadow-lg transition-all hover:scale-105 hover:bg-coral-700 active:scale-95"
-      >
-        {open ? (
-          <X className="size-5 text-onfill" />
-        ) : (
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Ask Droppy"
+          aria-expanded={false}
+          className="fixed bottom-24 right-4 z-50 flex size-13 items-center justify-center rounded-full bg-coral-500 p-3 shadow-lg transition-all hover:scale-105 hover:bg-coral-700 active:scale-95"
+        >
           <span className="animate-bob flex">
             <Droplet className="size-5 text-onfill" />
           </span>
-        )}
-      </button>
+        </button>
+      )}
     </>
   );
 }
