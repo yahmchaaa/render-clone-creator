@@ -60,24 +60,17 @@ function WhatsInside() {
   const kits = useMemo(
     () =>
       q
-        ? IV_KITS.filter((k) =>
-            matchesQuery([k.name, k.overview, ...k.tags, ...k.contents], q),
-          )
+        ? IV_KITS.filter((k) => matchesQuery([k.name, k.overview, ...k.tags, ...k.contents], q))
         : IV_KITS,
     [q],
   );
 
   const ingredients = useMemo(() => {
     const byGroup =
-      group === "All"
-        ? IV_INGREDIENTS
-        : IV_INGREDIENTS.filter((i) => i.group === group);
+      group === "All" ? IV_INGREDIENTS : IV_INGREDIENTS.filter((i) => i.group === group);
     return q
       ? byGroup.filter((i) =>
-          matchesQuery(
-            [i.name, i.aka, i.group, i.what, i.concentration, ...i.points],
-            q,
-          ),
+          matchesQuery([i.name, i.aka, i.group, i.what, i.concentration, ...i.points], q),
         )
       : byGroup;
   }, [group, q]);
@@ -97,9 +90,8 @@ function WhatsInside() {
             What's actually in the bag.
           </h1>
           <p className="text-sm leading-relaxed text-ink-soft">
-            Not marketing names, the real compounded kits, premixes, and vials
-            clinics draw from, with label contents, concentrations, and the
-            reason each one is in there.
+            Not marketing names, the real compounded kits, premixes, and vials clinics draw from,
+            with label contents, concentrations, and the reason each one is in there.
           </p>
           <img
             src={heroAsset.url}
@@ -178,9 +170,7 @@ function WhatsInside() {
                 key={kit.slug}
                 kit={kit}
                 open={openKit === kit.slug}
-                onToggle={() =>
-                  setOpenKit((s) => (s === kit.slug ? null : kit.slug))
-                }
+                onToggle={() => setOpenKit((s) => (s === kit.slug ? null : kit.slug))}
               />
             ))}
             {kits.length === 0 && <EmptyState />}
@@ -192,9 +182,7 @@ function WhatsInside() {
                 key={ing.slug}
                 ing={ing}
                 open={openIng === ing.slug}
-                onToggle={() =>
-                  setOpenIng((s) => (s === ing.slug ? null : ing.slug))
-                }
+                onToggle={() => setOpenIng((s) => (s === ing.slug ? null : ing.slug))}
               />
             ))}
             {ingredients.length === 0 ? (
@@ -221,15 +209,7 @@ function EmptyState() {
   );
 }
 
-function KitCard({
-  kit,
-  open,
-  onToggle,
-}: {
-  kit: IvKit;
-  open: boolean;
-  onToggle: () => void;
-}) {
+function KitCard({ kit, open, onToggle }: { kit: IvKit; open: boolean; onToggle: () => void }) {
   const photo = vialPhoto(kit.slug);
   return (
     <article className="animate-rise overflow-hidden rounded-2xl border border-line bg-paper-raised">
@@ -254,12 +234,8 @@ function KitCard({
           </span>
         )}
         <span className="min-w-0 flex-1">
-          <span className="block font-display text-base font-semibold text-ink">
-            {kit.name}
-          </span>
-          <span className="mt-0.5 block text-xs leading-relaxed text-ink-soft">
-            {kit.overview}
-          </span>
+          <span className="block font-display text-base font-semibold text-ink">{kit.name}</span>
+          <span className="mt-0.5 block text-xs leading-relaxed text-ink-soft">{kit.overview}</span>
           <span className="mt-1.5 flex flex-wrap gap-1.5">
             {kit.tags.map((t) => (
               <span
@@ -295,10 +271,7 @@ function KitCard({
               <p className="text-xs font-semibold text-ink">{block.label}</p>
               <ul className="mt-1 space-y-1">
                 {block.points.map((p) => (
-                  <li
-                    key={p}
-                    className="flex gap-2 text-xs leading-relaxed text-ink-soft"
-                  >
+                  <li key={p} className="flex gap-2 text-xs leading-relaxed text-ink-soft">
                     <span className="mt-1.5 size-1 shrink-0 rounded-full bg-teal-500" />
                     {p}
                   </li>
@@ -307,9 +280,7 @@ function KitCard({
             </div>
           ))}
           {kit.yields && (
-            <p className="font-mono text-[11px] text-ink-faint">
-              Yields ~{kit.yields}
-            </p>
+            <p className="font-mono text-[11px] text-ink-faint">Yields ~{kit.yields}</p>
           )}
           {kit.precautions && (
             <p className="rounded-lg border border-coral-line bg-coral-tint px-3 py-2 text-xs leading-relaxed text-ink-soft">
@@ -353,17 +324,13 @@ function IngredientCard({
         )}
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-base font-semibold text-ink">
-              {ing.name}
-            </span>
+            <span className="font-display text-base font-semibold text-ink">{ing.name}</span>
             <span className="rounded-full bg-muted px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-faint">
               {ing.group}
             </span>
           </span>
           <span className="mt-0.5 block text-xs text-ink-faint">{ing.aka}</span>
-          <span className="mt-1 block text-xs leading-relaxed text-ink-soft">
-            {ing.what}
-          </span>
+          <span className="mt-1 block text-xs leading-relaxed text-ink-soft">{ing.what}</span>
         </span>
         <ChevronDown
           className={cn(
@@ -376,10 +343,7 @@ function IngredientCard({
         <div className="space-y-3 border-t border-line px-3.5 py-3">
           <ul className="space-y-1">
             {ing.points.map((p) => (
-              <li
-                key={p}
-                className="flex gap-2 text-xs leading-relaxed text-ink-soft"
-              >
+              <li key={p} className="flex gap-2 text-xs leading-relaxed text-ink-soft">
                 <span className="mt-1.5 size-1 shrink-0 rounded-full bg-teal-500" />
                 {p}
               </li>

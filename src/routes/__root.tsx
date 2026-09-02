@@ -202,13 +202,7 @@ function RootComponent() {
           transition: "opacity 320ms ease",
         }}
       >
-        <svg
-          width="52"
-          height="60"
-          viewBox="0 0 24 28"
-          fill="none"
-          aria-hidden="true"
-        >
+        <svg width="52" height="60" viewBox="0 0 24 28" fill="none" aria-hidden="true">
           <path
             d="M12 1C12 1 22 14.5 22 19.5C22 24.19 17.52 27.5 12 27.5C6.48 27.5 2 24.19 2 19.5C2 14.5 12 1 12 1Z"
             fill="url(#launchdrop)"

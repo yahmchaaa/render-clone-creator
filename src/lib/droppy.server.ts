@@ -7,9 +7,7 @@ export function buildDroppySystemPrompt(): string {
       `- ${p.name} (${p.fullName}) : category: ${p.category}; status: ${p.legalStatus}. ${p.whatItIs}`,
   ).join("\n");
   const terms = GLOSSARY.map((t) => `- ${t.term}: ${t.definition}`).join("\n");
-  const guides = DRIP_GUIDES.map((g) => `- ${g.title}: ${g.teaser}`).join(
-    "\n",
-  );
+  const guides = DRIP_GUIDES.map((g) => `- ${g.title}: ${g.teaser}`).join("\n");
   const drips = INFUSION_TYPES.map(
     (d) =>
       `- ${d.name} ("${d.aka}") : ${d.category}, ${d.session}. Inside: ${d.inside.join(", ")}. ${d.tagline}`,

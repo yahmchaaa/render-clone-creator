@@ -37,18 +37,13 @@ function Glossary() {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
 
-  const sorted = useMemo(
-    () => [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term)),
-    [],
-  );
+  const sorted = useMemo(() => [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term)), []);
 
   const filtered = useMemo(
     () =>
       q
         ? sorted.filter(
-            (t) =>
-              t.term.toLowerCase().includes(q) ||
-              t.definition.toLowerCase().includes(q),
+            (t) => t.term.toLowerCase().includes(q) || t.definition.toLowerCase().includes(q),
           )
         : sorted,
     [q, sorted],
@@ -78,9 +73,7 @@ function Glossary() {
       <div className="space-y-5">
         <div className="space-y-1">
           <Eyebrow>A–Z</Eyebrow>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
-            Glossary
-          </h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">Glossary</h1>
         </div>
 
         <label className="flex items-center gap-2.5 rounded-xl border border-line bg-paper-raised px-3.5 py-3 shadow-sm focus-within:border-teal-400">
@@ -96,9 +89,7 @@ function Glossary() {
         </label>
 
         {filtered.length === 0 ? (
-          <p className="py-8 text-center text-sm text-ink-faint">
-            No terms match that search.
-          </p>
+          <p className="py-8 text-center text-sm text-ink-faint">No terms match that search.</p>
         ) : (
           <>
             <div className="divide-y divide-line rounded-2xl border border-line bg-paper-raised px-4 shadow-sm">
@@ -111,20 +102,12 @@ function Glossary() {
                     highlightSlug === termSlug(t.term) && "bg-teal-tint/70 px-2",
                   )}
                 >
-                  <h2 className="font-mono text-sm font-semibold text-teal-700">
-                    {t.term}
-                  </h2>
-                  <p className="mt-1 text-sm leading-snug text-ink-soft">
-                    {t.definition}
-                  </p>
+                  <h2 className="font-mono text-sm font-semibold text-teal-700">{t.term}</h2>
+                  <p className="mt-1 text-sm leading-snug text-ink-soft">{t.definition}</p>
                 </div>
               ))}
             </div>
-            <LoadMore
-              remaining={remaining}
-              onLoadMore={loadMore}
-              label="terms"
-            />
+            <LoadMore remaining={remaining} onLoadMore={loadMore} label="terms" />
           </>
         )}
       </div>

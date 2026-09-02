@@ -1,13 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Eyebrow, LoadMore, TabShell } from "@/components/neoviv/chrome";
 import { usePaged } from "@/hooks/use-paged";
-import {
-  CATEGORIES,
-  LAST_UPDATED,
-  PEPTIDES,
-  categoryCount,
-  categorySlug,
-} from "@/lib/data";
+import { CATEGORIES, LAST_UPDATED, PEPTIDES, categoryCount, categorySlug } from "@/lib/data";
 
 export const Route = createFileRoute("/library/")({
   head: () => ({
@@ -36,9 +30,7 @@ function Library() {
       <div className="space-y-5">
         <div className="space-y-1">
           <Eyebrow>Browse</Eyebrow>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
-            Library
-          </h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">Library</h1>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
@@ -49,28 +41,18 @@ function Library() {
               params={{ category: categorySlug(c) }}
               className="flex min-h-24 flex-col justify-between gap-4 rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm transition-colors hover:border-teal-300"
             >
-              <span
-                className="h-1 w-6 rounded-full bg-teal-500"
-                aria-hidden="true"
-              />
+              <span className="h-1 w-6 rounded-full bg-teal-500" aria-hidden="true" />
               <span>
-                <span className="block text-sm leading-tight font-bold text-ink">
-                  {c}
-                </span>
+                <span className="block text-sm leading-tight font-bold text-ink">{c}</span>
                 <span className="mt-1 block font-mono text-[11px] text-ink-faint">
-                  {categoryCount(c)}{" "}
-                  {categoryCount(c) === 1 ? "profile" : "profiles"}
+                  {categoryCount(c)} {categoryCount(c) === 1 ? "profile" : "profiles"}
                 </span>
               </span>
             </Link>
           ))}
         </div>
 
-        <LoadMore
-          remaining={remaining}
-          onLoadMore={loadMore}
-          label="categories"
-        />
+        <LoadMore remaining={remaining} onLoadMore={loadMore} label="categories" />
 
         <p className="pt-2 text-center font-mono text-[11px] tracking-wide text-ink-faint">
           {PEPTIDES.length} peptide profiles · Updated {LAST_UPDATED}

@@ -16,9 +16,7 @@ interface AuthSearch {
 export const Route = createFileRoute("/auth")({
   validateSearch: (search: Record<string, unknown>): AuthSearch => {
     const next = search["next"];
-    return typeof next === "string" &&
-      next.startsWith("/") &&
-      !next.startsWith("//")
+    return typeof next === "string" && next.startsWith("/") && !next.startsWith("//")
       ? { next }
       : {};
   },
@@ -86,9 +84,7 @@ function AuthPage() {
         setConfirmSent(true);
       }
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Something went wrong.",
-      );
+      toast.error(error instanceof Error ? error.message : "Something went wrong.");
     } finally {
       setBusy(false);
     }
@@ -121,13 +117,10 @@ function AuthPage() {
 
         {confirmSent ? (
           <div className="space-y-3 rounded-2xl border border-teal-300/60 bg-teal-tint p-5 text-center">
-            <p className="font-display text-lg font-bold text-ink">
-              Check your inbox
-            </p>
+            <p className="font-display text-lg font-bold text-ink">Check your inbox</p>
             <p className="text-sm leading-snug text-ink-soft">
-              We sent a confirmation link to{" "}
-              <span className="font-semibold text-ink">{email}</span>. Confirm
-              it, then come back and sign in.
+              We sent a confirmation link to <span className="font-semibold text-ink">{email}</span>
+              . Confirm it, then come back and sign in.
             </p>
             <button
               type="button"
@@ -183,9 +176,7 @@ function AuthPage() {
                 type="password"
                 required
                 minLength={6}
-                autoComplete={
-                  mode === "signin" ? "current-password" : "new-password"
-                }
+                autoComplete={mode === "signin" ? "current-password" : "new-password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Password (6+ characters)"
@@ -202,14 +193,10 @@ function AuthPage() {
             </form>
 
             <p className="text-center text-sm text-ink-soft">
-              {mode === "signin"
-                ? "New to neoviv? "
-                : "Already have an account? "}
+              {mode === "signin" ? "New to neoviv? " : "Already have an account? "}
               <button
                 type="button"
-                onClick={() =>
-                  setMode(mode === "signin" ? "signup" : "signin")
-                }
+                onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
                 className="font-semibold text-teal-700 underline underline-offset-4"
               >
                 {mode === "signin" ? "Create one" : "Sign in"}
@@ -231,12 +218,7 @@ function AuthPage() {
 
 function GoogleMark() {
   return (
-    <svg
-      className="size-4"
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg className="size-4" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path
         fill="#4285F4"
         d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.57 5.57 0 0 1-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"

@@ -6,13 +6,7 @@ import { InfusionPromo } from "@/components/neoviv/InfusionPromo";
 import { PeptideRow } from "@/components/neoviv/PeptideRow";
 import { SafetyBanner } from "@/components/neoviv/SafetyBanner";
 import { StatusPill } from "@/components/neoviv/StatusPill";
-import {
-  CATEGORIES,
-  GLOSSARY,
-  PEPTIDES,
-  categorySlug,
-  getFeatured,
-} from "@/lib/data";
+import { CATEGORIES, GLOSSARY, PEPTIDES, categorySlug, getFeatured } from "@/lib/data";
 import insideHero from "@/assets/whats-inside-hero.jpg.asset.json";
 import { vialPhoto } from "@/lib/vial-photos";
 
@@ -24,7 +18,6 @@ const HOME_VIALS = [
   "alpha-lipoic-acid",
   "myers-premix",
 ] as const;
-
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -64,9 +57,7 @@ function Home() {
     );
     const categories = CATEGORIES.filter((c) => c.toLowerCase().includes(q));
     const terms = GLOSSARY.filter(
-      (t) =>
-        t.term.toLowerCase().includes(q) ||
-        t.definition.toLowerCase().includes(q),
+      (t) => t.term.toLowerCase().includes(q) || t.definition.toLowerCase().includes(q),
     );
     return { peptides, categories, terms };
   }, [q, searching]);
@@ -74,6 +65,7 @@ function Home() {
   return (
     <TabShell>
       <div className="space-y-5">
+        <h1 className="sr-only">neoviv: a plain-language field guide for peptides and infusions</h1>
         <SafetyBanner />
 
         <label className="flex items-center gap-2.5 rounded-xl border border-line bg-paper-raised px-3.5 py-3 shadow-sm focus-within:border-teal-400">
@@ -150,7 +142,6 @@ function Home() {
               </div>
             </Link>
 
-
             <section aria-labelledby="featured-heading" className="space-y-3">
               <Eyebrow>
                 <span id="featured-heading">Frequently looked up</span>
@@ -168,9 +159,7 @@ function Home() {
             >
               <Sparkles className="size-5 flex-none text-coral-700" />
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-ink">
-                  Go limitless
-                </span>
+                <span className="block text-sm font-bold text-ink">Go limitless</span>
                 <span className="block truncate text-xs text-ink-faint">
                   Every profile &amp; drip guide · try 3 days free
                 </span>
@@ -196,9 +185,7 @@ function SearchResults({
   };
 }) {
   const empty =
-    results.peptides.length === 0 &&
-    results.categories.length === 0 &&
-    results.terms.length === 0;
+    results.peptides.length === 0 && results.categories.length === 0 && results.terms.length === 0;
 
   if (empty) {
     return (
@@ -244,15 +231,8 @@ function SearchResults({
           <Eyebrow>Glossary</Eyebrow>
           <div className="divide-y divide-line rounded-2xl border border-line bg-paper-raised px-3.5 shadow-sm">
             {results.terms.map((t) => (
-              <Link
-                key={t.term}
-                to="/glossary"
-                search={{ term: t.term }}
-                className="block py-3"
-              >
-                <span className="font-mono text-xs font-semibold text-teal-700">
-                  {t.term}
-                </span>
+              <Link key={t.term} to="/glossary" search={{ term: t.term }} className="block py-3">
+                <span className="font-mono text-xs font-semibold text-teal-700">{t.term}</span>
                 <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
                   {t.definition}
                 </span>

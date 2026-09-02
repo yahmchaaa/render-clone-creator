@@ -190,11 +190,7 @@ export const IV_KITS: IvKit[] = [
     tags: ["Focus", "IV Kits"],
     overview:
       "A cognitive-leaning kit: vitamin B6, taurine, and alpha-lipoic acid, used in regimens built around memory and mental clarity.",
-    contents: [
-      "Pyridoxine 85mg/mL 30mL",
-      "Taurine 50mg/mL 30mL",
-      "Alpha Lipoic Acid 25mg/mL 30mL",
-    ],
+    contents: ["Pyridoxine 85mg/mL 30mL", "Taurine 50mg/mL 30mL", "Alpha Lipoic Acid 25mg/mL 30mL"],
     why: [
       {
         label: "Pyridoxine (B6)",
@@ -321,8 +317,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     concentration:
       "Thiamine (B1) 100mg/mL · Niacinamide (B3) 100mg/mL · Riboflavin (B2) 2mg/mL · Dexpanthenol (B5) 2mg/mL · Pyridoxine (B6) 2mg/mL",
     route: "IV or IM",
-    what:
-      "The B-vitamin backbone inside most energy, recovery, and hangover kits. Its job is converting what you eat into usable energy.",
+    what: "The B-vitamin backbone inside most energy, recovery, and hangover kits. Its job is converting what you eat into usable energy.",
     points: [
       "B1 helps convert fat and carbs into energy and supports immunity",
       "B3 eases inflammation and supports healthy-looking skin",
@@ -339,8 +334,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     concentration:
       "Magnesium Chloride 80mg/mL · Zinc Sulfate 1mg/mL · Manganese 20mcg/mL · Copper Gluconate 0.2mg/mL",
     route: "IV or IM",
-    what:
-      "The hydration half of a recovery bag: the minerals your cells use to move fluid where it belongs.",
+    what: "The hydration half of a recovery bag: the minerals your cells use to move fluid where it belongs.",
     points: [
       "Reverses the effects of dehydration",
       "Helps regulate fluid balance across cell membranes",
@@ -355,8 +349,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Antioxidants",
     concentration: "200mg/mL (5mL and 30mL vials)",
     route: "IV / IM / SubQ",
-    what:
-      "A tripeptide of cysteine, glycine, and glutamic acid, the antioxidant your own cells make, used in longevity, vitality, and skin-focused protocols.",
+    what: "A tripeptide of cysteine, glycine, and glutamic acid, the antioxidant your own cells make, used in longevity, vitality, and skin-focused protocols.",
     points: [
       "Vital to mitochondrial function and DNA production",
       "Supports immune function and metabolism",
@@ -372,8 +365,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Antioxidants",
     concentration: "25mg/mL",
     route: "IV only",
-    what:
-      "A fatty acid your body makes that works in both water and fat environments, which is why it can recharge other antioxidants.",
+    what: "A fatty acid your body makes that works in both water and fat environments, which is why it can recharge other antioxidants.",
     points: [
       "Recycles vitamins C and E, CoQ10, and glutathione back to active form",
       "Works inside mitochondria converting glucose to energy",
@@ -388,8 +380,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Vitamins",
     concentration: "500mg/mL (preserved), 200mg/mL in Myers premix",
     route: "IV",
-    what:
-      "Vitamin C at doses you can't reach orally. Central to immunity kits and the collagen story behind post-op and glow protocols.",
+    what: "Vitamin C at doses you can't reach orally. Central to immunity kits and the collagen story behind post-op and glow protocols.",
     points: [
       "Studied for its role in collagen synthesis",
       "Antioxidant support against oxidative stress",
@@ -405,8 +396,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Vitamins",
     concentration: "2mg/mL, 30mL",
     route: "IV / IM / SubQ",
-    what:
-      "A highly bioavailable form of vitamin B12, used when someone is actually deficient rather than just tired.",
+    what: "A highly bioavailable form of vitamin B12, used when someone is actually deficient rather than just tired.",
     points: [
       "Helps metabolize carbohydrates for energy",
       "Cofactor converting homocysteine to methionine",
@@ -421,8 +411,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Vitamins",
     concentration: "5mg/mL (10mL / 30mL)",
     route: "IV / IM / SubQ",
-    what:
-      "The already-active form of B12, no conversion step needed, which is why energy-support regimens reach for it.",
+    what: "The already-active form of B12, no conversion step needed, which is why energy-support regimens reach for it.",
     points: [
       "Helps use fats and carbohydrates for energy",
       "Supports metabolism, blood cells, and nerve function",
@@ -437,8 +426,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Minerals",
     concentration: "300mg/mL (80mg/mL inside Mineral Blend)",
     route: "IV",
-    what:
-      "The mineral behind nerve, muscle, bone, and heart function, and the reason a drip can feel calming.",
+    what: "The mineral behind nerve, muscle, bone, and heart function, and the reason a drip can feel calming.",
     points: [
       "Integral to energy synthesis inside cells and to DNA creation",
       "Used for muscle spasms and migraine-type pain",
@@ -453,8 +441,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Minerals",
     concentration: "100mg/mL (10%)",
     route: "IV only",
-    what:
-      "Calcium is the fifth most abundant element in your body and runs nerve signalling, blood clotting, and heart contractility.",
+    what: "Calcium is the fifth most abundant element in your body and runs nerve signalling, blood clotting, and heart contractility.",
     points: [
       "Helps regulate the levels of other minerals",
       "Supports proper muscle and nerve function",
@@ -468,8 +455,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Minerals",
     concentration: "10mg/mL",
     route: "IV",
-    what:
-      "An essential mineral for building and maintaining tissue, with anti-inflammatory properties that show up in healing and skin protocols.",
+    what: "An essential mineral for building and maintaining tissue, with anti-inflammatory properties that show up in healing and skin protocols.",
     points: [
       "Helps facilitate healing of wounds and burns",
       "Research suggests early supplementation may shorten a common cold",
@@ -483,8 +469,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Blends",
     concentration: "50mg/mL",
     route: "IV",
-    what:
-      "An amino acid used in circulation, healing, and cognitive kits for its antioxidant and osmotic-balance roles.",
+    what: "An amino acid used in circulation, healing, and cognitive kits for its antioxidant and osmotic-balance roles.",
     points: [
       "Supports heart function",
       "Regulates osmotic and electrolyte balance for circulatory flow",
@@ -499,8 +484,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Minerals",
     concentration: "8.4%, 30mL",
     route: "IV",
-    what:
-      "An alkalinizing agent used to neutralize acidity, most often in vein care, where it makes local anesthetic sting far less.",
+    what: "An alkalinizing agent used to neutralize acidity, most often in vein care, where it makes local anesthetic sting far less.",
     points: [
       "Neutralizes the pH of lidocaine-epinephrine solutions to reduce injection pain",
       "Supportive role in sclerotherapy and endovenous procedures",
@@ -516,8 +500,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Hormone & metabolic",
     concentration: "0.9mg/mL aqueous, 10mL",
     route: "SubQ or IM",
-    what:
-      "A growth-hormone-releasing peptide now supplied as a ready-to-use liquid, no reconstitution, no mixing syringe.",
+    what: "A growth-hormone-releasing peptide now supplied as a ready-to-use liquid, no reconstitution, no mixing syringe.",
     points: [
       "Signals your own pituitary rather than replacing growth hormone",
       "Refrigerated 2–8°C before and after opening",
@@ -533,8 +516,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Hormone & metabolic",
     concentration: "1mg/mL, 5mL",
     route: "IV / IM / SubQ",
-    what:
-      "A synthetic gonadotropin-releasing hormone that prompts LH and FSH release, used inside hormone-optimization plans.",
+    what: "A synthetic gonadotropin-releasing hormone that prompts LH and FSH release, used inside hormone-optimization plans.",
     points: [
       "Supports the body's own testosterone signalling pathway",
       "Common alongside TRT and BHRT protocols",
@@ -550,8 +532,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Hormone & metabolic",
     concentration: "5mg, 10mg, or 25mg capsules (60 count)",
     route: "Oral",
-    what:
-      "A naturally occurring hormone upstream of both estrogen and testosterone, which declines with age.",
+    what: "A naturally occurring hormone upstream of both estrogen and testosterone, which declines with age.",
     points: [
       "Supports natural production of estrogen and testosterone",
       "May help preserve bone strength and lean muscle",
@@ -566,8 +547,7 @@ export const IV_INGREDIENTS: IvIngredient[] = [
     group: "Hormone & metabolic",
     concentration: "30mL sublingual spray",
     route: "Sublingual",
-    what:
-      "Amino acids and B-vitamins in a mango, green-coffee-bean, and raspberry-ketone base, sprayed under the tongue so it skips digestion.",
+    what: "Amino acids and B-vitamins in a mango, green-coffee-bean, and raspberry-ketone base, sprayed under the tongue so it skips digestion.",
     points: [
       "Acetyl-L-carnitine, methylcobalamin, leucine, arginine, inositol, methionine, betaine, thiamine, folic acid",
       "Formulated to help the body convert fat into energy",

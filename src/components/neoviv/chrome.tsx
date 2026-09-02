@@ -43,9 +43,7 @@ export function TabBar() {
             activeProps={{ className: "text-teal-700" }}
           >
             <Icon className="size-5" strokeWidth={2} />
-            <span className="font-mono text-[10px] font-medium tracking-wide">
-              {label}
-            </span>
+            <span className="font-mono text-[10px] font-medium tracking-wide">{label}</span>
           </Link>
         ))}
       </div>
@@ -54,13 +52,7 @@ export function TabBar() {
 }
 
 /** Root tab screens: top app bar with wordmark + bottom tab bar. */
-export function TabShell({
-  children,
-  eyebrow,
-}: {
-  children: ReactNode;
-  eyebrow?: string;
-}) {
+export function TabShell({ children, eyebrow }: { children: ReactNode; eyebrow?: string }) {
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
       <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/90 backdrop-blur">

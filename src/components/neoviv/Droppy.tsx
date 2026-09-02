@@ -6,20 +6,13 @@ import ReactMarkdown from "react-markdown";
 import { DropIcon } from "./DropIcon";
 import { cn } from "@/lib/utils";
 
-const STARTERS = [
-  "What is BPC-157?",
-  "Which drip after a festival?",
-  "Peptides vs supplements?",
-];
+const STARTERS = ["What is BPC-157?", "Which drip after a festival?", "Peptides vs supplements?"];
 
 /** Droppy, the floating AI guide available on every screen. */
 export function Droppy() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
-  const transport = useMemo(
-    () => new DefaultChatTransport({ api: "/api/droppy" }),
-    [],
-  );
+  const transport = useMemo(() => new DefaultChatTransport({ api: "/api/droppy" }), []);
   const { messages, sendMessage, status, error } = useChat({ transport });
   const busy = status === "submitted" || status === "streaming";
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -63,15 +56,12 @@ export function Droppy() {
             </button>
           </header>
 
-          <div
-            ref={scrollRef}
-            className="flex-1 space-y-3 overflow-y-auto px-3.5 py-3"
-          >
+          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-3.5 py-3">
             {messages.length === 0 && (
               <div className="space-y-3 pt-2">
                 <p className="px-1 text-sm leading-snug text-ink-soft">
-                  Hey, I'm Droppy. Ask me anything about peptides, infusions, or
-                  where to find things in the guide.
+                  Hey, I'm Droppy. Ask me anything about peptides, infusions, or where to find
+                  things in the guide.
                 </p>
                 <div className="flex flex-wrap gap-1.5 px-1">
                   {STARTERS.map((s) => (
