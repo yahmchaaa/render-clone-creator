@@ -31,17 +31,14 @@ function Saved() {
       <div className="space-y-5">
         <div className="space-y-1">
           <Eyebrow>Bookmarks</Eyebrow>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
-            Saved
-          </h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">Saved</h1>
         </div>
 
         {peptides.length === 0 ? (
           <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line bg-paper-raised px-6 py-16 text-center shadow-sm">
             <DropIcon className="h-9 w-7" />
             <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-              Nothing saved yet, tap the bookmark on any peptide profile to
-              add it here.
+              Nothing saved yet, tap the bookmark on any peptide profile to add it here.
             </p>
           </div>
         ) : (

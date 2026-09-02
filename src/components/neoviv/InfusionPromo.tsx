@@ -10,9 +10,7 @@ export function InfusionPromo() {
     >
       <Droplets className="size-5 flex-none text-teal-700" />
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-bold text-ink">
-          IV infusions, explained
-        </span>
+        <span className="block text-sm font-bold text-ink">IV infusions, explained</span>
         <span className="block truncate text-xs text-ink-faint">
           What a drip does and why it works, from NeoViv
         </span>

@@ -48,10 +48,10 @@ function CategoryList() {
     <DetailShell label="Library">
       <div className="space-y-5">
         <div className="space-y-1">
-          <Eyebrow>{peptides.length} {peptides.length === 1 ? "profile" : "profiles"}</Eyebrow>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">
-            {name}
-          </h1>
+          <Eyebrow>
+            {peptides.length} {peptides.length === 1 ? "profile" : "profiles"}
+          </Eyebrow>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">{name}</h1>
         </div>
         <div className="space-y-2.5">
           {peptides.map((p, i) => (

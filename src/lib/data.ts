@@ -165,10 +165,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "RUO",
     whatItIs:
       "A growth-hormone-releasing hormone (GHRH) analog studied for its effect on the body's natural GH pulses.",
-    commonlyResearchedFor: [
-      "Growth hormone signaling",
-      "Often studied alongside GH secretagogues",
-    ],
+    commonlyResearchedFor: ["Growth hormone signaling", "Often studied alongside GH secretagogues"],
     researchSummary: `Most evidence comes from early-phase and preclinical research; it is not approved for human use. ${HEDGE}`,
     safetyNotes: [
       ...RUO_BASE,
@@ -268,10 +265,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "RUO",
     whatItIs:
       "An orally active ghrelin-receptor agonist that raises GH and IGF-1. Technically a small molecule rather than a peptide, but it's grouped with GH secretagogues in most research contexts.",
-    commonlyResearchedFor: [
-      "GH & IGF-1 elevation",
-      "Appetite and sleep architecture research",
-    ],
+    commonlyResearchedFor: ["GH & IGF-1 elevation", "Appetite and sleep architecture research"],
     researchSummary: `Has more human trial data than most research compounds (including multi-month studies), but it was never approved and development was discontinued. ${HEDGE}`,
     safetyNotes: [
       ...RUO_BASE,
@@ -288,10 +282,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "RUO",
     whatItIs:
       "A modified analog of IGF-1 with an extended half-life, studied for its role in muscle-cell signaling downstream of growth hormone.",
-    commonlyResearchedFor: [
-      "Muscle cell signaling",
-      "Downstream GH pathway research",
-    ],
+    commonlyResearchedFor: ["Muscle cell signaling", "Downstream GH pathway research"],
     researchSummary: `Research is preclinical; the modified structure makes it far more potent and longer-lasting than natural IGF-1, with correspondingly less predictable effects. ${HEDGE}`,
     safetyNotes: [
       ...RUO_BASE,
@@ -348,10 +339,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "Not Reviewed",
     whatItIs:
       "A triple agonist targeting GIP, GLP-1, and glucagon receptors, currently in late-stage clinical trials for weight management.",
-    commonlyResearchedFor: [
-      "Weight management (investigational)",
-      "Metabolic signaling research",
-    ],
+    commonlyResearchedFor: ["Weight management (investigational)", "Metabolic signaling research"],
     researchSummary: `Phase 2 trial results drew wide attention for large average weight reductions; it remains investigational and is not approved anywhere. ${HEDGE}`,
     safetyNotes: [
       ...UNREVIEWED_BASE,
@@ -419,10 +407,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "Not Reviewed",
     whatItIs:
       "A naturally occurring copper-binding peptide studied for skin repair and collagen signaling; widely used in topical cosmetic formulations.",
-    commonlyResearchedFor: [
-      "Skin repair signaling",
-      "Collagen production (topical research)",
-    ],
+    commonlyResearchedFor: ["Skin repair signaling", "Collagen production (topical research)"],
     researchSummary: `Reasonably well-studied topically; injectable use is far less researched and not approved. ${HEDGE}`,
     safetyNotes: [
       ...UNREVIEWED_BASE,
@@ -436,8 +421,7 @@ export const PEPTIDES: Peptide[] = [
     fullName: "Melanotan II",
     category: "Skin & Pigment",
     legalStatus: "RUO",
-    whatItIs:
-      "A synthetic analog of alpha-MSH originally studied for skin pigmentation.",
+    whatItIs: "A synthetic analog of alpha-MSH originally studied for skin pigmentation.",
     commonlyResearchedFor: ["Pigmentation research"],
     researchSummary: `Not approved for human use in the US; the FDA has issued public warnings about unapproved injectable versions. ${HEDGE}`,
     safetyNotes: [
@@ -513,10 +497,7 @@ export const PEPTIDES: Peptide[] = [
       "Exercise-response research",
     ],
     researchSummary: `Early human trials have begun for related compounds, but MOTS-c itself remains preclinical-to-early-phase. ${HEDGE}`,
-    safetyNotes: [
-      ...RUO_BASE,
-      WADA_NOTE,
-    ],
+    safetyNotes: [...RUO_BASE, WADA_NOTE],
     relatedTerms: ["Mitochondria", "RUO", "Endogenous"],
   },
   {
@@ -527,10 +508,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "Not Reviewed",
     whatItIs:
       "A mitochondria-targeted peptide that has gone through formal clinical trials for several mitochondrial-disease indications, without approval to date.",
-    commonlyResearchedFor: [
-      "Mitochondrial disease (clinical trials)",
-      "Cellular energy research",
-    ],
+    commonlyResearchedFor: ["Mitochondrial disease (clinical trials)", "Cellular energy research"],
     researchSummary: `One of the more clinically studied compounds in this library, but trial results have been mixed and it remains unapproved. ${HEDGE}`,
     safetyNotes: [
       ...UNREVIEWED_BASE,
@@ -546,10 +524,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "RUO",
     whatItIs:
       "A mitochondria-derived peptide studied for cytoprotective signaling, the idea that it helps cells resist stress and programmed death in lab models.",
-    commonlyResearchedFor: [
-      "Cellular stress resistance",
-      "Neuroprotection models",
-    ],
+    commonlyResearchedFor: ["Cellular stress resistance", "Neuroprotection models"],
     researchSummary: `Entirely preclinical; most data comes from cell and animal models of age-related disease. ${HEDGE}`,
     safetyNotes: RUO_BASE,
     relatedTerms: ["Mitochondria", "Endogenous", "RUO"],
@@ -612,10 +587,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "RUO",
     whatItIs:
       "A naturally occurring antimicrobial peptide made by the human immune system, studied for broad antimicrobial and immune-signaling activity.",
-    commonlyResearchedFor: [
-      "Antimicrobial research",
-      "Immune signaling models",
-    ],
+    commonlyResearchedFor: ["Antimicrobial research", "Immune signaling models"],
     researchSummary: `Well-characterized in lab settings as part of innate immunity; therapeutic use in humans is unstudied and unapproved. ${HEDGE}`,
     safetyNotes: [
       ...RUO_BASE,
@@ -652,10 +624,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "Not Reviewed",
     whatItIs:
       "A synthetic peptide analog of an ACTH fragment, used clinically in Russia and studied for attention and neuroprotection, without the hormonal effects of ACTH.",
-    commonlyResearchedFor: [
-      "Attention & focus research",
-      "Neuroprotection models",
-    ],
+    commonlyResearchedFor: ["Attention & focus research", "Neuroprotection models"],
     researchSummary: `Approved in Russia for certain neurological uses; Western clinical trial data is limited, so evidence quality varies. ${HEDGE}`,
     safetyNotes: [
       ...UNREVIEWED_BASE,
@@ -673,10 +642,7 @@ export const PEPTIDES: Peptide[] = [
       "A synthetic analog of the immune peptide tuftsin, used in Russia as an anxiolytic and studied for calm-focus effects.",
     commonlyResearchedFor: ["Anxiety-response research", "Stress resilience models"],
     researchSummary: `Russian clinical use exists, but rigorous Western-style trials are lacking; mechanisms remain under study. ${HEDGE}`,
-    safetyNotes: [
-      ...UNREVIEWED_BASE,
-      "Approved in Russia; not FDA-reviewed.",
-    ],
+    safetyNotes: [...UNREVIEWED_BASE, "Approved in Russia; not FDA-reviewed."],
     relatedTerms: ["Analog", "Nootropic"],
   },
   {
@@ -705,10 +671,7 @@ export const PEPTIDES: Peptide[] = [
       "A peptide derived from ciliary neurotrophic factor research, studied in animal models of neurodegeneration for its effect on neurogenesis.",
     commonlyResearchedFor: ["Neurogenesis research (animal models)"],
     researchSummary: `Preclinical only; a small number of rodent studies drive all the interest. ${HEDGE}`,
-    safetyNotes: [
-      ...RUO_BASE,
-      "No human safety data exists.",
-    ],
+    safetyNotes: [...RUO_BASE, "No human safety data exists."],
     relatedTerms: ["In Vitro", "RUO"],
   },
   {
@@ -732,10 +695,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "Not Reviewed",
     whatItIs:
       "A mixture of brain-derived peptides used in some countries for stroke and dementia, with a genuinely large, but contested, clinical literature.",
-    commonlyResearchedFor: [
-      "Stroke recovery (non-US clinical use)",
-      "Dementia research",
-    ],
+    commonlyResearchedFor: ["Stroke recovery (non-US clinical use)", "Dementia research"],
     researchSummary: `Many trials exist, but independent replications are mixed and major Western regulators have not approved it. ${HEDGE}`,
     safetyNotes: [
       ...UNREVIEWED_BASE,
@@ -753,9 +713,7 @@ export const PEPTIDES: Peptide[] = [
     legalStatus: "FDA-Approved",
     whatItIs:
       "A melanocortin receptor agonist; its active ingredient is FDA-approved under a specific brand for a defined condition, though compounded versions are commonly sold as research chemicals.",
-    commonlyResearchedFor: [
-      "Sexual arousal response research (under its approved brand)",
-    ],
+    commonlyResearchedFor: ["Sexual arousal response research (under its approved brand)"],
     researchSummary: `A clinical trial base exists for the approved indication; compounded versions carry less oversight. ${HEDGE}`,
     safetyNotes: [
       ...FDA_BASE,
@@ -861,8 +819,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     term: "Half-life",
-    definition:
-      "The time it takes for half of a substance to clear from the body.",
+    definition: "The time it takes for half of a substance to clear from the body.",
   },
   {
     term: "In Vitro",
@@ -911,8 +868,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     term: "Reconstitution",
-    definition:
-      "Mixing a freeze-dried peptide powder with liquid to prepare it for research use.",
+    definition: "Mixing a freeze-dried peptide powder with liquid to prepare it for research use.",
   },
   {
     term: "RUO",
@@ -921,8 +877,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   },
   {
     term: "Secretagogue",
-    definition:
-      "A substance that triggers another substance, like a hormone, to be released.",
+    definition: "A substance that triggers another substance, like a hormone, to be released.",
   },
   {
     term: "Subcutaneous",
@@ -942,25 +897,14 @@ export const GLOSSARY: GlossaryTerm[] = [
 ];
 
 /** "Frequently looked up" ordering on Home */
-export const FEATURED_CODES = [
-  "BPC",
-  "SEMA",
-  "TIRZ",
-  "TB",
-  "IPA",
-  "GHK",
-  "RETA",
-  "SMX",
-];
+export const FEATURED_CODES = ["BPC", "SEMA", "TIRZ", "TB", "IPA", "GHK", "RETA", "SMX"];
 
 export function getPeptide(code: string): Peptide | undefined {
   return PEPTIDES.find((p) => p.code.toLowerCase() === code.toLowerCase());
 }
 
 export function getFeatured(): Peptide[] {
-  return FEATURED_CODES.map((c) => getPeptide(c)).filter(
-    (p): p is Peptide => Boolean(p),
-  );
+  return FEATURED_CODES.map((c) => getPeptide(c)).filter((p): p is Peptide => Boolean(p));
 }
 
 export function getByCategory(category: string): Peptide[] {
@@ -1053,23 +997,19 @@ export const MEMBERSHIP_TRIAL_DAYS = 3;
 export const MEMBERSHIP_PERKS: InfusionPoint[] = [
   {
     title: "30% off your first drip",
-    detail:
-      "Members get launch pricing on their first NeoViv infusion, code NEODROP30 at booking.",
+    detail: "Members get launch pricing on their first NeoViv infusion, code NEODROP30 at booking.",
   },
   {
     title: "Members-only drip pricing",
-    detail:
-      "Monthly deals on recovery, energy, glow, and reset infusions across South Florida.",
+    detail: "Monthly deals on recovery, energy, glow, and reset infusions across South Florida.",
   },
   {
     title: "The Drop newsletter",
-    detail:
-      "New drips, fresh research in plain language, and member deals, first, in your inbox.",
+    detail: "New drips, fresh research in plain language, and member deals, first, in your inbox.",
   },
   {
     title: "Priority booking",
-    detail:
-      "First dibs on weekend, event, and group slots when the schedule fills up.",
+    detail: "First dibs on weekend, event, and group slots when the schedule fills up.",
   },
 ];
 
@@ -1178,8 +1118,7 @@ export const DRIP_GUIDES: DripGuide[] = [
     slug: "morning-after-reset",
     title: "The Morning-After Reset",
     minutes: "2 min read",
-    teaser:
-      "Festivals, flights, and big nights, the plain science of bouncing back fast.",
+    teaser: "Festivals, flights, and big nights, the plain science of bouncing back fast.",
     sections: [
       {
         heading: "Why you feel wrecked",
@@ -1224,8 +1163,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Energy",
     session: "45–60 min",
     inside: ["Magnesium", "Calcium", "B-complex", "B12", "Vitamin C"],
-    tagline:
-      "The original IV vitamin drip: a 1960s formula that started the entire industry.",
+    tagline: "The original IV vitamin drip: a 1960s formula that started the entire industry.",
     whatItDoes:
       "Named for Baltimore physician John Myers, this is the blueprint most modern drips are built on: magnesium, calcium, B-vitamins, and vitamin C delivered straight to the bloodstream. It's the all-rounder: people reach for it for general energy, immune support, and those weeks when everything feels like a lot. Research on the formula itself is limited, but each ingredient has well-documented roles in normal energy metabolism and immune function.",
     goodFor: ["First-timers", "All-around reset", "Low-energy weeks"],
@@ -1263,8 +1201,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Energy",
     session: "30–45 min",
     inside: ["Vitamin B12", "B-complex", "Fluids"],
-    tagline:
-      "B-vitamins that support your body's own energy production: no caffeine, no crash.",
+    tagline: "B-vitamins that support your body's own energy production: no caffeine, no crash.",
     whatItDoes:
       "B12 supports normal red blood cell formation and cellular energy production, and it's famously hard to get enough of on plant-based diets, it's found almost entirely in animal foods. A B12 drip restocks it directly. This is the 'locked in without the jitters' option: steady support for your cells' energy machinery rather than a stimulant spike.",
     goodFor: ["Plant-based diets", "Study sessions", "Busy weeks"],
@@ -1276,8 +1213,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Recovery",
     session: "45–60 min",
     inside: ["Fluids", "Electrolytes", "Amino blend", "Magnesium", "B vitamins", "Vitamin C"],
-    tagline:
-      "Fluids, aminos, and electrolytes to replace what hard training actually takes.",
+    tagline: "Fluids, aminos, and electrolytes to replace what hard training actually takes.",
     whatItDoes:
       "Intense sessions drain fluids, electrolytes, and amino acids while generating oxidative stress, that's the soreness and heavy legs the next day. Recovery drips combine rehydration with amino blends (the building blocks of muscle repair), magnesium, and antioxidants like vitamin C. Think of it as a head start on the recovery your body is already doing, not a replacement for sleep and protein.",
     goodFor: ["Post-race", "Tournament weekends", "Heavy training blocks"],
@@ -1289,8 +1225,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Recovery",
     session: "45–60 min",
     inside: ["Fluids", "Electrolytes", "B vitamins", "Vitamin C", "Anti-nausea support"],
-    tagline:
-      "Festivals, weddings, big nights, the fastest route back to functional.",
+    tagline: "Festivals, weddings, big nights, the fastest route back to functional.",
     whatItDoes:
       "Alcohol is a dehydration multiplier: fluid loss, electrolyte imbalance, poor sleep, and inflammation stack into the classic 'never again' morning. A reset drip rehydrates directly, restocks B-vitamins, and can include anti-nausea support after a nurse's health review. It won't erase last night: but replacing what you lost beats waiting it out on the couch.",
     goodFor: ["Festivals", "Weddings", "Big nights out"],
@@ -1302,8 +1237,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Recovery",
     session: "45 min",
     inside: ["Fluids", "Electrolytes", "B-complex", "Vitamin C", "Zinc"],
-    tagline:
-      "Cabin air is desert-dry: this is the 'land and feel like yourself' drip.",
+    tagline: "Cabin air is desert-dry: this is the 'land and feel like yourself' drip.",
     whatItDoes:
       "A few hours at altitude dehydrates you more than you'd guess, and broken sleep compounds it. Travel drips pair direct rehydration with B-vitamins for energy metabolism and vitamin C plus zinc for normal immune function, the two things frequent flyers deplete fastest. Popular on both sides of a trip: pre-flight to start topped up, post-flight to arrive human.",
     goodFor: ["Long flights", "Work trips", "Away-game weekends"],
@@ -1315,8 +1249,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Glow",
     session: "45–60 min",
     inside: ["Biotin", "Vitamin C", "Glutathione", "Fluids"],
-    tagline:
-      "Deep hydration plus the antioxidant duo, the inside-out glow routine.",
+    tagline: "Deep hydration plus the antioxidant duo, the inside-out glow routine.",
     whatItDoes:
       "Dehydrated skin looks dull, full stop, so glow drips start with direct rehydration, then add the antioxidants. Biotin supports normal hair and skin, vitamin C supports normal collagen formation, and glutathione is the body's own master antioxidant. It's the favorite before events, shoots, and weddings: a same-week freshness that works from the bloodstream out, not the filter down.",
     goodFor: ["Events", "Photoshoots", "Skincare maximalists"],
@@ -1328,8 +1261,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Glow",
     session: "15–30 min",
     inside: ["Glutathione"],
-    tagline:
-      "Your body's own master antioxidant, topped up, solo or stacked onto another drip.",
+    tagline: "Your body's own master antioxidant, topped up, solo or stacked onto another drip.",
     whatItDoes:
       "Glutathione is made by your body and defends cells against oxidative stress, but production dips with age, stress, and hard training. IV delivery raises blood levels far more reliably than oral supplements, which digestion largely breaks down. It's often given as a quick 'push' after a hydration or glow drip, and is studied for roles in detoxification pathways and skin brightness.",
     goodFor: ["Glow stacks", "Recovery add-on", "Antioxidant support"],
@@ -1354,8 +1286,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Immunity",
     session: "60–90 min",
     inside: ["High-dose vitamin C"],
-    tagline:
-      "Antioxidant support at blood levels you simply can't reach with a gummy.",
+    tagline: "Antioxidant support at blood levels you simply can't reach with a gummy.",
     whatItDoes:
       "Oral vitamin C absorption plateaus, your gut caps how much gets through. IV delivery pushes blood levels many times higher, where vitamin C acts as a potent antioxidant. It's a staple of integrative clinics, and research continues into its wider roles. Higher doses require a nurse's health review first, which NeoViv handles as part of booking.",
     goodFor: ["Intensive immune support", "Recovery support", "Antioxidant reset"],
@@ -1367,8 +1298,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Recovery",
     session: "30–45 min",
     inside: ["Magnesium", "Fluids"],
-    tagline:
-      "The relaxation mineral: for tense shoulders, restless nights, and wired weeks.",
+    tagline: "The relaxation mineral: for tense shoulders, restless nights, and wired weeks.",
     whatItDoes:
       "Magnesium supports normal muscle relaxation and nervous-system function, and modern diets run chronically low on it. IV magnesium bypasses the digestive upset that high-dose oral magnesium can cause. People reach for it during high-stress stretches, for muscle tightness, and as an evening wind-down, it's the closest a drip gets to a deep exhale.",
     goodFor: ["Tense weeks", "Muscle tightness", "Wind-down support"],
@@ -1380,8 +1310,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Clinical",
     session: "45–60 min",
     inside: ["Magnesium", "Fluids", "Anti-nausea support", "Pain support"],
-    tagline:
-      "The ER-style 'headache cocktail,' adapted for a calm room and a nurse at your side.",
+    tagline: "The ER-style 'headache cocktail,' adapted for a calm room and a nurse at your side.",
     whatItDoes:
       "Emergency departments have long used IV combinations, fluids, magnesium, and symptom-targeted support, for severe headaches and migraines. The concierge version brings the same idea to your couch, minus the fluorescent lights. Because this drip involves medication-level support, it always follows a health review, and recurring migraines deserve a real workup with your clinician.",
     goodFor: ["Migraine-prone", "Tension-heavy weeks", "After a health review"],
@@ -1393,8 +1322,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Clinical",
     session: "60+ min",
     inside: ["Iron (clinical formulation)", "Fluids"],
-    tagline:
-      "For diagnosed low iron: the clinical fix when oral supplements aren't cutting it.",
+    tagline: "For diagnosed low iron: the clinical fix when oral supplements aren't cutting it.",
     whatItDoes:
       "Iron deficiency is one of the most common nutrient gaps in the US, especially among women and endurance athletes, and oral iron is famously rough on the stomach and slow to work. IV iron rebuilds stores directly, with energy typically improving over the following weeks. This one is strictly clinical: it requires lab work showing deficiency and medical oversight, not just feeling tired.",
     goodFor: ["Diagnosed low iron", "Always tired, confirmed by labs", "When oral iron fails"],
@@ -1406,8 +1334,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Clinical",
     session: "30–45 min",
     inside: ["Alpha-lipoic acid", "Fluids"],
-    tagline:
-      "The antioxidant that recharges other antioxidants, including glutathione itself.",
+    tagline: "The antioxidant that recharges other antioxidants, including glutathione itself.",
     whatItDoes:
       "Alpha-lipoic acid (ALA) is unusual among antioxidants: it works in both water and fat environments, and it helps regenerate other antioxidants like glutathione and vitamin C back into active form. It's studied for roles in nerve health and oxidative stress, and clinics often pair it with glutathione in antioxidant-focused protocols. Research is promising but still developing.",
     goodFor: ["Antioxidant protocols", "Pairs with glutathione", "Oxidative-stress support"],
@@ -1419,8 +1346,7 @@ export const INFUSION_TYPES: InfusionType[] = [
     category: "Energy",
     session: "30–45 min",
     inside: ["Methionine", "Inositol", "Choline", "B12", "Fluids"],
-    tagline:
-      "Nutrients that support normal fat metabolism, a training partner, not a shortcut.",
+    tagline: "Nutrients that support normal fat metabolism, a training partner, not a shortcut.",
     whatItDoes:
       "MIC stands for methionine, inositol, and choline, nutrients involved in how the body processes fats, usually paired with B12. Honest framing: these support normal metabolism, and they work best alongside training and nutrition, not instead of them. People typically book it as part of a broader program rather than a one-off.",
     goodFor: ["Training programs", "Metabolism support", "Structured plans"],

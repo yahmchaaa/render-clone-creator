@@ -3,13 +3,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./auth";
 
 export type MembershipStatus =
-  | "loading"
-  | "anonymous"
-  | "free"
-  | "trialing"
-  | "active"
-  | "past_due"
-  | "canceled";
+  "loading" | "anonymous" | "free" | "trialing" | "active" | "past_due" | "canceled";
 
 export interface Membership {
   status: MembershipStatus;
@@ -34,7 +28,7 @@ const ENTITLED = new Set(["trialing", "active"]);
  *
  * Scope: even when live, membership ONLY gates the deals tier (first-drip
  * discount, member drip pricing, the Drop newsletter). The peptide library,
- * search, glossary, saved profiles, Droppy, and the full infusion menu, 
+ * search, glossary, saved profiles, Droppy, and the full infusion menu,
  * including drip deep-dives, always stay free.
  */
 export const BILLING_LIVE = false;

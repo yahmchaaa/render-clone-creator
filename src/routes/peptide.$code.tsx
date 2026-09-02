@@ -54,9 +54,7 @@ function PeptideDetail() {
           <h1 className="font-display text-xl font-bold tracking-tight text-ink">
             Profile not found
           </h1>
-          <p className="mt-2 text-sm text-ink-soft">
-            That peptide profile doesn't exist.
-          </p>
+          <p className="mt-2 text-sm text-ink-soft">That peptide profile doesn't exist.</p>
 
           <Link
             to="/library"
@@ -81,11 +79,7 @@ function PeptideDetail() {
           className="flex size-9 items-center justify-center rounded-lg text-teal-700 transition-colors hover:bg-teal-tint active:scale-90"
         >
           <span key={String(isSaved)} className="animate-pop flex">
-            {isSaved ? (
-              <BookmarkCheck className="size-5" />
-            ) : (
-              <Bookmark className="size-5" />
-            )}
+            {isSaved ? <BookmarkCheck className="size-5" /> : <Bookmark className="size-5" />}
           </span>
         </button>
       }
@@ -123,9 +117,7 @@ function PeptideDetail() {
             {peptide.commonlyResearchedFor.map((item) => (
               <li key={item} className="flex items-start gap-2.5">
                 <DropIcon className="mt-1 h-3 w-2.5 flex-none" />
-                <span className="text-sm leading-snug text-ink-soft">
-                  {item}
-                </span>
+                <span className="text-sm leading-snug text-ink-soft">{item}</span>
               </li>
             ))}
           </ul>
@@ -135,9 +127,7 @@ function PeptideDetail() {
           <Eyebrow>
             <span id="research-says">What the research says</span>
           </Eyebrow>
-          <p className="text-sm leading-relaxed text-ink-soft">
-            {peptide.researchSummary}
-          </p>
+          <p className="text-sm leading-relaxed text-ink-soft">{peptide.researchSummary}</p>
         </section>
 
         <SafetyCallout notes={peptide.safetyNotes} />

@@ -98,9 +98,7 @@ function Privacy() {
             className="space-y-2"
           >
             <Eyebrow>
-              <span
-                id={`privacy-${s.heading.toLowerCase().replaceAll(" ", "-")}`}
-              >
+              <span id={`privacy-${s.heading.toLowerCase().replaceAll(" ", "-")}`}>
                 {s.heading}
               </span>
             </Eyebrow>

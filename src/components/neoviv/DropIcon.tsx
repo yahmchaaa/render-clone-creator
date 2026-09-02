@@ -19,14 +19,7 @@ export function DropIcon({ className }: { className?: string }) {
         fill={`url(#${id})`}
       />
       <defs>
-        <linearGradient
-          id={id}
-          x1="4"
-          y1="2"
-          x2="20"
-          y2="27"
-          gradientUnits="userSpaceOnUse"
-        >
+        <linearGradient id={id} x1="4" y1="2" x2="20" y2="27" gradientUnits="userSpaceOnUse">
           <stop stopColor="#93E3D3" />
           <stop offset="0.55" stopColor="#14B8A6" />
           <stop offset="1" stopColor="#0D9488" />

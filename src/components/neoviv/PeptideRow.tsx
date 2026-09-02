@@ -4,13 +4,7 @@ import type { Peptide } from "@/lib/data";
 import { StatusPill } from "./StatusPill";
 
 /** Shared peptide row, used on Home, Library, category lists, and Saved. */
-export function PeptideRow({
-  peptide,
-  index = 0,
-}: {
-  peptide: Peptide;
-  index?: number;
-}) {
+export function PeptideRow({ peptide, index = 0 }: { peptide: Peptide; index?: number }) {
   return (
     <Link
       to="/peptide/$code"
@@ -22,12 +16,8 @@ export function PeptideRow({
         {peptide.code}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-semibold text-ink">
-          {peptide.name}
-        </span>
-        <span className="block truncate text-xs text-ink-faint">
-          {peptide.category}
-        </span>
+        <span className="block truncate text-sm font-semibold text-ink">{peptide.name}</span>
+        <span className="block truncate text-xs text-ink-faint">{peptide.category}</span>
       </span>
       <StatusPill status={peptide.legalStatus} />
       <ChevronRight className="size-4 flex-none text-ink-faint" />

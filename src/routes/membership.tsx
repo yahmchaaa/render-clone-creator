@@ -17,11 +17,7 @@ import { deleteAccount } from "@/lib/account.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { createCheckoutSession } from "@/lib/billing.functions";
-import {
-  MEMBERSHIP_PERKS,
-  MEMBERSHIP_PRICE,
-  MEMBERSHIP_TRIAL_DAYS,
-} from "@/lib/data";
+import { MEMBERSHIP_PERKS, MEMBERSHIP_PRICE, MEMBERSHIP_TRIAL_DAYS } from "@/lib/data";
 import { BILLING_LIVE, useMembership } from "@/lib/membership";
 
 /** Icon order matches MEMBERSHIP_PERKS in @/lib/data. */
@@ -62,11 +58,7 @@ function Membership() {
       })) as { url: string };
       window.location.href = url;
     } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "Checkout didn't start: try again.",
-      );
+      toast.error(error instanceof Error ? error.message : "Checkout didn't start: try again.");
       setBusy(false);
     }
   };
@@ -85,8 +77,8 @@ function Membership() {
             Member drip deals
           </h1>
           <p className="text-sm leading-relaxed text-ink-soft">
-            The whole guide, every profile, every drip deep-dive, Droppy, 
-            stays free, always. Membership is the deals club.
+            The whole guide, every profile, every drip deep-dive, Droppy, stays free, always.
+            Membership is the deals club.
           </p>
         </header>
 
@@ -102,9 +94,7 @@ function Membership() {
                   <Icon className="size-4 text-teal-700" />
                 </span>
                 <span>
-                  <span className="block text-sm font-bold text-ink">
-                    {perk.title}
-                  </span>
+                  <span className="block text-sm font-bold text-ink">{perk.title}</span>
                   <span className="mt-0.5 block text-sm leading-snug text-ink-soft">
                     {perk.detail}
                   </span>
@@ -119,17 +109,13 @@ function Membership() {
           className="space-y-4 rounded-2xl border border-teal-300/60 bg-teal-tint p-5 text-center shadow-sm"
         >
           <p className="inline-block rounded-full border border-teal-300/60 bg-paper-raised px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-teal-700">
-            {BILLING_LIVE
-              ? `${MEMBERSHIP_TRIAL_DAYS}-day free trial`
-              : "Early access: deals on us"}
+            {BILLING_LIVE ? `${MEMBERSHIP_TRIAL_DAYS}-day free trial` : "Early access: deals on us"}
           </p>
           <p className="font-display text-4xl font-bold tracking-tight text-ink">
             {BILLING_LIVE ? (
               <>
                 {MEMBERSHIP_PRICE}
-                <span className="text-base font-semibold text-ink-soft">
-                  /mo
-                </span>
+                <span className="text-base font-semibold text-ink-soft">/mo</span>
               </>
             ) : (
               "Free"
@@ -193,8 +179,8 @@ function Membership() {
         <AccountSection />
 
         <p className="text-center font-mono text-[11px] leading-relaxed tracking-wide text-ink-faint">
-          Educational reference only, not medical advice. IV therapy is
-          provided separately by NeoViv's licensed nurses.{" "}
+          Educational reference only, not medical advice. IV therapy is provided separately by
+          NeoViv's licensed nurses.{" "}
           <Link to="/privacy" className="underline underline-offset-2">
             Privacy policy
           </Link>
@@ -232,9 +218,7 @@ function AccountSection() {
       void navigate({ to: "/" });
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Couldn't delete your account: try again.",
+        error instanceof Error ? error.message : "Couldn't delete your account: try again.",
       );
       setDeleting(false);
     }

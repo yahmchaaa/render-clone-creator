@@ -49,10 +49,7 @@ export const Route = createFileRoute("/api/droppy")({
           if (!Array.isArray(body.messages)) throw new Error("bad shape");
           messages = body.messages;
         } catch {
-          return Response.json(
-            { error: "Expected { messages: UIMessage[] }." },
-            { status: 400 },
-          );
+          return Response.json({ error: "Expected { messages: UIMessage[] }." }, { status: 400 });
         }
 
         // Keep prompt size bounded: cap message count and total payload length.
@@ -99,9 +96,7 @@ export const Route = createFileRoute("/api/droppy")({
           const response = result.toUIMessageStreamResponse({
             sendReasoning: true,
             headers: getLovableAiGatewayResponseHeaders(undefined, {
-              ...(initialRunId
-                ? { "X-Lovable-AIG-Run-ID": initialRunId }
-                : {}),
+              ...(initialRunId ? { "X-Lovable-AIG-Run-ID": initialRunId } : {}),
             }),
           });
           return withLovableAiGatewayRunIdHeader(response, runIdFetch);
@@ -116,10 +111,7 @@ export const Route = createFileRoute("/api/droppy")({
           console.error("Droppy request failed:", error);
           return Response.json(
             {
-              error:
-                error instanceof Error
-                  ? error.message
-                  : "Droppy hit a snag. Try again.",
+              error: error instanceof Error ? error.message : "Droppy hit a snag. Try again.",
             },
             { status: 502 },
           );

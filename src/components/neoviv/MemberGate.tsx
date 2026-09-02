@@ -6,21 +6,13 @@ import { DropIcon } from "./DropIcon";
  * Paywall card shown in place of member-only content. The single
  * conversion surface for locked sections, keep it calm, not pushy.
  */
-export function MemberGate({
-  title,
-  blurb,
-}: {
-  title: string;
-  blurb?: string;
-}) {
+export function MemberGate({ title, blurb }: { title: string; blurb?: string }) {
   return (
     <div className="space-y-3 rounded-2xl border border-teal-300/60 bg-teal-tint p-5 text-center shadow-sm">
       <span className="mx-auto flex size-10 items-center justify-center rounded-full bg-paper-raised shadow-sm">
         <Lock className="size-4 text-teal-700" />
       </span>
-      <p className="font-display text-lg font-bold tracking-tight text-ink">
-        {title}
-      </p>
+      <p className="font-display text-lg font-bold tracking-tight text-ink">{title}</p>
       <p className="text-sm leading-snug text-ink-soft">
         {blurb ??
           "Members get 30% off their first drip, member-only pricing, and the Drop newsletter."}

@@ -16,8 +16,7 @@ export function InfusionOffer() {
         <span id="first-drip-offer">30% off your first drip</span>
       </div>
       <p className="text-sm leading-snug text-ink-soft">
-        Text us or join the NeoViv newsletter and get 30% off your first
-        infusion. Mention code{" "}
+        Text us or join the NeoViv newsletter and get 30% off your first infusion. Mention code{" "}
         <span className="font-mono text-xs font-semibold tracking-wide text-teal-700">
           NEODROP30
         </span>{" "}

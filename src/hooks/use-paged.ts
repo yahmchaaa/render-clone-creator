@@ -8,11 +8,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
  * stable/memoized `items` array: list identity is intentionally not a
  * reset trigger, so filtering must be memoized by the caller.
  */
-export function usePaged<T>(
-  items: readonly T[],
-  pageSize: number,
-  resetKey?: unknown,
-) {
+export function usePaged<T>(items: readonly T[], pageSize: number, resetKey?: unknown) {
   const [count, setCount] = useState(pageSize);
 
   useEffect(() => {
@@ -30,10 +26,7 @@ export function usePaged<T>(
   );
 
   /** Grow the list so the item at `index` is rendered (e.g. deep links). */
-  const reveal = useCallback(
-    (index: number) => setCount((c) => Math.max(c, index + 1)),
-    [],
-  );
+  const reveal = useCallback((index: number) => setCount((c) => Math.max(c, index + 1)), []);
 
   return { visible, remaining, loadMore, reveal };
 }
