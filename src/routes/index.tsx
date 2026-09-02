@@ -74,7 +74,11 @@ function Home() {
   return (
     <TabShell>
       <div className="space-y-5">
+        <h1 className="sr-only">
+          neoviv: a plain-language field guide for peptides and infusions
+        </h1>
         <SafetyBanner />
+
 
         <label className="flex items-center gap-2.5 rounded-xl border border-line bg-paper-raised px-3.5 py-3 shadow-sm focus-within:border-teal-400">
           <Search className="size-4 flex-none text-ink-faint" />

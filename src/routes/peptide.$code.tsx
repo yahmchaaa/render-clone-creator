@@ -11,25 +11,33 @@ import { useSaved } from "@/lib/saved";
 export const Route = createFileRoute("/peptide/$code")({
   head: ({ params }) => {
     const p = getPeptide(params.code);
+    if (!p) {
+      return {
+        meta: [
+          { title: "Profile not found: neoviv" },
+          {
+            name: "description",
+            content: "This peptide profile doesn't exist in the neoviv guide.",
+          },
+          { name: "robots", content: "noindex" },
+        ],
+      };
+    }
     return {
       meta: [
-        { title: p ? `${p.name} : neoviv` : "Peptide: neoviv" },
+        { title: `${p.name} : neoviv` },
         {
           name: "description",
-          content: p
-            ? `${p.whatItIs} Educational reference only, not medical advice.`
-            : "Peptide profile: educational reference only.",
+          content: `${p.whatItIs} Educational reference only, not medical advice.`,
         },
-        { property: "og:title", content: p ? `${p.name} : neoviv` : "neoviv" },
-        {
-          property: "og:description",
-          content: p?.whatItIs ?? "Peptide profile: educational reference only.",
-        },
+        { property: "og:title", content: `${p.name} : neoviv` },
+        { property: "og:description", content: p.whatItIs },
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary" },
       ],
     };
   },
+
   component: PeptideDetail,
 });
 
