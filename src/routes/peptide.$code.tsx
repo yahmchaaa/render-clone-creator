@@ -51,7 +51,13 @@ function PeptideDetail() {
     return (
       <DetailShell label="Profile">
         <div className="py-16 text-center">
-          <p className="text-sm text-ink-soft">That peptide profile doesn't exist.</p>
+          <h1 className="font-display text-xl font-bold tracking-tight text-ink">
+            Profile not found
+          </h1>
+          <p className="mt-2 text-sm text-ink-soft">
+            That peptide profile doesn't exist.
+          </p>
+
           <Link
             to="/library"
             className="mt-3 inline-block text-sm font-semibold text-teal-700 underline underline-offset-4"
