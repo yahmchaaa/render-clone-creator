@@ -987,14 +987,20 @@ export const INFUSION_SAFETY_NOTE =
 /* ---- Membership ---- */
 
 export const MEMBERSHIP_PRICE = "$4.99";
+export const MEMBERSHIP_LIFETIME_PRICE = "$150";
 export const MEMBERSHIP_TRIAL_DAYS = 3;
 
 /**
- * Order pairs with the icon list on the Membership screen. Membership is the
- * deals tier only, the guide itself (library, profiles, drip menu,
- * deep-dives, glossary, Droppy) is free for everyone, always.
+ * Order pairs with the icon list on the Membership screen. Membership covers
+ * Droppy (the AI guide) plus the deals tier. The reference itself (library,
+ * profiles, drip menu, deep-dives, glossary, saved) is free for everyone,
+ * always.
  */
 export const MEMBERSHIP_PERKS: InfusionPoint[] = [
+  {
+    title: "Droppy, unlocked",
+    detail: "Unlimited answers from the AI guide: dosing context, mechanisms, interactions, and where things live in the guide.",
+  },
   {
     title: "30% off your first drip",
     detail: "Members get launch pricing on their first NeoViv infusion, code NEODROP30 at booking.",
