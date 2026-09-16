@@ -20,7 +20,12 @@ import { deleteAccount } from "@/lib/account.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { createCheckoutSession } from "@/lib/billing.functions";
-import { MEMBERSHIP_PERKS, MEMBERSHIP_PRICE, MEMBERSHIP_TRIAL_DAYS } from "@/lib/data";
+import {
+  MEMBERSHIP_LIFETIME_PRICE,
+  MEMBERSHIP_PERKS,
+  MEMBERSHIP_PRICE,
+  MEMBERSHIP_TRIAL_DAYS,
+} from "@/lib/data";
 import { BILLING_LIVE, useMembership } from "@/lib/membership";
 
 /** Icon order matches MEMBERSHIP_PERKS in @/lib/data. */
@@ -81,7 +86,8 @@ function Membership() {
           </h1>
           <p className="text-sm leading-relaxed text-ink-soft">
             The whole guide, every profile, every drip deep-dive, Droppy, stays free, always.
-            Membership is the deals club.
+            Membership is the deals club. If you work in healthcare, the lifetime unlock is built
+            for you: the whole reference, once, forever.
           </p>
         </header>
 
@@ -142,8 +148,21 @@ function Membership() {
           <p className="text-xs leading-snug text-ink-soft">
             {BILLING_LIVE
               ? `Free for ${MEMBERSHIP_TRIAL_DAYS} days, then ${MEMBERSHIP_PRICE}/mo. Cancel anytime, no emails, no phone calls.`
-              : `Everything's free while we're in early access: deals included. Membership (${MEMBERSHIP_PRICE}/mo after a ${MEMBERSHIP_TRIAL_DAYS}-day trial) starts at public launch. The library and drip menu stay free either way.`}
+              : `Everything's free while we're in early access, deals included. Membership (${MEMBERSHIP_PRICE}/mo after a ${MEMBERSHIP_TRIAL_DAYS}-day trial) starts at public launch. The library and drip menu stay free either way.`}
           </p>
+
+          {BILLING_LIVE && (
+            <div className="space-y-1 rounded-xl bg-paper-raised p-4">
+              <p className="font-display text-lg font-bold text-ink">
+                Or {MEMBERSHIP_LIFETIME_PRICE}, once, for life
+              </p>
+              <p className="text-xs leading-snug text-ink-soft">
+                One payment, unlimited Droppy and member deals forever, no renewals. Built for
+                nurses, med students, and anyone working in healthcare who wants the full
+                reference at their fingertips.
+              </p>
+            </div>
+          )}
 
           {membership.isMember ? (
             <div className="space-y-1.5 rounded-xl bg-paper-raised p-4">
