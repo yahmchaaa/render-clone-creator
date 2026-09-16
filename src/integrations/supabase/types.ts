@@ -14,6 +14,75 @@ export type Database = {
   }
   public: {
     Tables: {
+      infusion_visits: {
+        Row: {
+          created_at: string
+          drip_name: string
+          drip_slug: string
+          id: string
+          location: string | null
+          notes: string | null
+          updated_at: string
+          user_id: string
+          visited_on: string
+        }
+        Insert: {
+          created_at?: string
+          drip_name: string
+          drip_slug: string
+          id?: string
+          location?: string | null
+          notes?: string | null
+          updated_at?: string
+          user_id: string
+          visited_on?: string
+        }
+        Update: {
+          created_at?: string
+          drip_name?: string
+          drip_slug?: string
+          id?: string
+          location?: string | null
+          notes?: string | null
+          updated_at?: string
+          user_id?: string
+          visited_on?: string
+        }
+        Relationships: []
+      }
+      newsletter_subscribers: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          last_sent_on: string | null
+          source: string
+          status: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          last_sent_on?: string | null
+          source?: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          last_sent_on?: string | null
+          source?: string
+          status?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
