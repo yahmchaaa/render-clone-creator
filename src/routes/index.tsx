@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ChevronRight, Search, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
+import { DailyDrop } from "@/components/neoviv/DailyDrop";
 import { InfusionPromo } from "@/components/neoviv/InfusionPromo";
 import { PeptideRow } from "@/components/neoviv/PeptideRow";
 import { SafetyBanner } from "@/components/neoviv/SafetyBanner";
@@ -167,6 +168,7 @@ function Home() {
               <ChevronRight className="size-4 flex-none text-coral-700" />
             </Link>
 
+            <DailyDrop />
             <InfusionPromo />
           </>
         )}

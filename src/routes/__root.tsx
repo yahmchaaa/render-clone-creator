@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Droppy } from "../components/neoviv/Droppy";
@@ -165,12 +165,13 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        {/* Failsafe: if hydration ever fails or stalls, still dismiss any
-            launch splash so users never stare at a frozen drop. */}
-        <script
+        {/* Failsafe: if hydration ever stalls, fade the launch splash out with
+            CSS only. It must not be removed from the DOM here, React owns that
+            node and detaching it breaks hydration. */}
+        <style
           dangerouslySetInnerHTML={{
             __html:
-              "setTimeout(function(){var s=document.getElementById('launch-splash');if(s){s.style.opacity='0';setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},360)}},3500)",
+              "@keyframes nvSplashOut{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}#launch-splash[data-pending=\"true\"]{animation:nvSplashOut 4s ease forwards}",
           }}
         />
         <Scripts />
@@ -182,13 +183,11 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
-  // Fade out the branded launch splash once the app has hydrated.
+  // Fade out the branded launch splash once the app has hydrated. React keeps
+  // owning the node (never detach it by hand) so hydration stays consistent.
+  const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
-    const splash = document.getElementById("launch-splash");
-    if (!splash) return;
-    splash.style.opacity = "0";
-    const timer = window.setTimeout(() => splash.remove(), 360);
-    return () => window.clearTimeout(timer);
+    setHydrated(true);
   }, []);
 
   return (
@@ -198,6 +197,7 @@ function RootComponent() {
       <div
         id="launch-splash"
         aria-hidden="true"
+        data-pending={hydrated ? "false" : "true"}
         style={{
           position: "fixed",
           inset: 0,
@@ -207,6 +207,9 @@ function RootComponent() {
           justifyContent: "center",
           background: "#0D0B08",
           transition: "opacity 320ms ease",
+          opacity: hydrated ? 0 : 1,
+          visibility: hydrated ? "hidden" : "visible",
+          pointerEvents: "none",
         }}
       >
         <svg width="52" height="60" viewBox="0 0 24 28" fill="none" aria-hidden="true">

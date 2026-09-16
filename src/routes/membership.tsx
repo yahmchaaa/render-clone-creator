@@ -13,6 +13,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
+import { MemberDashboard } from "@/components/neoviv/MemberDashboard";
 import { deleteAccount } from "@/lib/account.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -176,6 +177,8 @@ function Membership() {
           )}
         </section>
 
+        <SignedInDashboard />
+
         <AccountSection />
 
         <p className="text-center font-mono text-[11px] leading-relaxed tracking-wide text-ink-faint">
@@ -188,6 +191,13 @@ function Membership() {
       </div>
     </DetailShell>
   );
+}
+
+/** Saved profiles, infusion history and the Daily Drop, for signed-in members only. */
+function SignedInDashboard() {
+  const { user, loading } = useAuth();
+  if (loading || !user) return null;
+  return <MemberDashboard />;
 }
 
 /** Signed-in account controls: sign out + self-serve deletion (App Store 5.1.1(v)). */
