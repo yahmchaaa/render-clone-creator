@@ -165,12 +165,13 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        {/* Failsafe: if hydration ever fails or stalls, still dismiss any
-            launch splash so users never stare at a frozen drop. */}
-        <script
+        {/* Failsafe: if hydration ever stalls, fade the launch splash out with
+            CSS only. It must not be removed from the DOM here, React owns that
+            node and detaching it breaks hydration. */}
+        <style
           dangerouslySetInnerHTML={{
             __html:
-              "setTimeout(function(){var s=document.getElementById('launch-splash');if(s){s.style.opacity='0';setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},360)}},3500)",
+              "@keyframes nvSplashOut{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}#launch-splash{animation:nvSplashOut 4s ease forwards}",
           }}
         />
         <Scripts />
