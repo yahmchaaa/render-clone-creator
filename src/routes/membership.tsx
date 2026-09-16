@@ -3,9 +3,11 @@ import {
   BadgeCheck,
   BadgePercent,
   CalendarCheck,
+  Check,
   Loader2,
   LogOut,
   Mail,
+  Minus,
   Sparkles,
   Trash2,
 } from "lucide-react";
@@ -105,6 +107,21 @@ function Membership() {
           })}
         </section>
 
+        <FreeVsMember />
+
+        <section
+          aria-label="The math"
+          className="space-y-2 rounded-2xl border border-line bg-paper-raised p-4 shadow-sm"
+        >
+          <Eyebrow>The math</Eyebrow>
+          <p className="text-sm font-bold text-ink">One drip pays for the year</p>
+          <p className="text-sm leading-snug text-ink-soft">
+            IV drips in South Florida typically run $150–$250. Your 30% member code on the
+            first one saves $45–$75, and a full year of membership is $59.88. Use it once and
+            you're already even: every member deal after that is money back.
+          </p>
+        </section>
+
         <section
           aria-label="Pricing"
           className="space-y-4 rounded-2xl border border-teal-300/60 bg-teal-tint p-5 text-center shadow-sm"
@@ -198,6 +215,57 @@ function SignedInDashboard() {
   const { user, loading } = useAuth();
   if (loading || !user) return null;
   return <MemberDashboard />;
+}
+
+/** Side-by-side of what stays free vs what the deals club adds. */
+function FreeVsMember() {
+  const rows: { label: string; free: boolean; member: boolean }[] = [
+    { label: "Full peptide library and profiles", free: true, member: true },
+    { label: "Every drip deep-dive and the compare tool", free: true, member: true },
+    { label: "Droppy, your AI guide", free: true, member: true },
+    { label: "30% off your first NeoViv drip", free: false, member: true },
+    { label: "Member-only drip pricing each month", free: false, member: true },
+    { label: "The Drop: deals and new drips first", free: false, member: true },
+    { label: "Priority booking on busy weekends", free: false, member: true },
+  ];
+  return (
+    <section
+      aria-label="Free vs member"
+      className="overflow-hidden rounded-2xl border border-line bg-paper-raised shadow-sm"
+    >
+      <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-3 border-b border-line px-4 py-3">
+        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-faint">
+          What you get
+        </span>
+        <span className="w-12 text-center font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-faint">
+          Free
+        </span>
+        <span className="w-14 text-center font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-teal-700">
+          Member
+        </span>
+      </div>
+      <ul>
+        {rows.map((row) => (
+          <li
+            key={row.label}
+            className="grid grid-cols-[1fr_auto_auto] items-center gap-x-3 border-b border-line/60 px-4 py-2.5 last:border-0"
+          >
+            <span className="text-xs leading-snug text-ink">{row.label}</span>
+            <span className="flex w-12 justify-center">
+              {row.free ? (
+                <Check className="size-3.5 text-ink-faint" aria-label="Included free" />
+              ) : (
+                <Minus className="size-3.5 text-line" aria-label="Not included" />
+              )}
+            </span>
+            <span className="flex w-14 justify-center">
+              <Check className="size-3.5 text-teal-700" aria-label="Included with membership" />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 /** Signed-in account controls: sign out + self-serve deletion (App Store 5.1.1(v)). */
