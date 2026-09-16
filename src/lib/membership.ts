@@ -26,10 +26,11 @@ const ENTITLED = new Set(["trialing", "active"]);
  * is false everyone is treated as a member, flip to true once Stripe
  * checkout + webhook are wired up.
  *
- * Scope: even when live, membership ONLY gates the deals tier (first-drip
- * discount, member drip pricing, the Drop newsletter). The peptide library,
- * search, glossary, saved profiles, Droppy, and the full infusion menu,
- * including drip deep-dives, always stay free.
+ * Scope: even when live, membership ONLY gates Droppy (the AI guide) and the
+ * deals tier (first-drip discount, member drip pricing, the Drop newsletter).
+ * The peptide library, search, glossary, saved profiles, and the full
+ * infusion menu, including drip deep-dives, always stay free. Plans: 3-day
+ * free trial then $4.99/mo, or a $150 one-time lifetime unlock.
  */
 export const BILLING_LIVE = false;
 
