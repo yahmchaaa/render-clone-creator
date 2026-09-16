@@ -232,6 +232,7 @@ function RootComponent() {
       </div>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <AccountBootstrap />
       <Toaster position="top-center" />
       <Droppy />
     </QueryClientProvider>
