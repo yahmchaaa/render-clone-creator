@@ -60,6 +60,27 @@ export function Droppy() {
             </button>
           </header>
 
+          {gated && (
+            <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
+              <span className="flex size-12 items-center justify-center rounded-full bg-teal-tint">
+                <Lock className="size-5 text-teal-700" />
+              </span>
+              <p className="font-display text-base font-bold text-ink">Droppy is for members</p>
+              <p className="text-sm leading-snug text-ink-soft">
+                Unlimited answers from the AI guide, 30% off your first drip, and member drip
+                pricing. Free for 3 days, then $4.99/mo, or $99.99 once for life. Built with
+                healthcare pros in mind.
+              </p>
+              <Link
+                to="/membership"
+                className="mt-1 flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500"
+              >
+                <DropIcon className="h-3.5 w-3" />
+                See membership
+              </Link>
+            </div>
+          )}
+          {!gated && (
           <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-3.5 py-3">
             {messages.length === 0 && (
               <div className="space-y-3 pt-2">
