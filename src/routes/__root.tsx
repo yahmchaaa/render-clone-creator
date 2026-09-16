@@ -171,7 +171,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <style
           dangerouslySetInnerHTML={{
             __html:
-              "@keyframes nvSplashOut{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}#launch-splash{animation:nvSplashOut 4s ease forwards}",
+              "@keyframes nvSplashOut{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}#launch-splash[data-pending=\"true\"]{animation:nvSplashOut 4s ease forwards}",
           }}
         />
         <Scripts />
@@ -197,6 +197,7 @@ function RootComponent() {
       <div
         id="launch-splash"
         aria-hidden="true"
+        data-pending={hydrated ? "false" : "true"}
         style={{
           position: "fixed",
           inset: 0,
