@@ -13,6 +13,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
+import { MemberDashboard } from "@/components/neoviv/MemberDashboard";
 import { deleteAccount } from "@/lib/account.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -175,6 +176,8 @@ function Membership() {
             </button>
           )}
         </section>
+
+        <SignedInDashboard />
 
         <AccountSection />
 
