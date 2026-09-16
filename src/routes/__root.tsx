@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Droppy } from "../components/neoviv/Droppy";
@@ -206,6 +206,9 @@ function RootComponent() {
           justifyContent: "center",
           background: "#0D0B08",
           transition: "opacity 320ms ease",
+          opacity: hydrated ? 0 : 1,
+          visibility: hydrated ? "hidden" : "visible",
+          pointerEvents: "none",
         }}
       >
         <svg width="52" height="60" viewBox="0 0 24 28" fill="none" aria-hidden="true">
