@@ -1,9 +1,11 @@
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
-import { Droplet, Loader2, SendHorizontal, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Droplet, Loader2, Lock, SendHorizontal, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import { DropIcon } from "./DropIcon";
+import { useMembership } from "@/lib/membership";
 import { cn } from "@/lib/utils";
 
 const STARTERS = ["What is BPC-157?", "Which drip after a festival?", "Peptides vs supplements?"];
