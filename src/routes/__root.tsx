@@ -13,6 +13,13 @@ import appCss from "../styles.css?url";
 import { Droppy } from "../components/neoviv/Droppy";
 import { Toaster } from "../components/ui/sonner";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { useAccountBootstrap } from "../lib/account";
+
+/** Creates the signed-in user's profile + membership rows once per session. */
+function AccountBootstrap() {
+  useAccountBootstrap();
+  return null;
+}
 
 function NotFoundComponent() {
   return (
