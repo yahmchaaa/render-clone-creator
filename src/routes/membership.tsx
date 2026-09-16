@@ -193,6 +193,13 @@ function Membership() {
   );
 }
 
+/** Saved profiles, infusion history and the Daily Drop, for signed-in members only. */
+function SignedInDashboard() {
+  const { user, loading } = useAuth();
+  if (loading || !user) return null;
+  return <MemberDashboard />;
+}
+
 /** Signed-in account controls: sign out + self-serve deletion (App Store 5.1.1(v)). */
 function AccountSection() {
   const { user, loading } = useAuth();
