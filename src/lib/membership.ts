@@ -30,7 +30,7 @@ const ENTITLED = new Set(["trialing", "active"]);
  * deals tier (first-drip discount, member drip pricing, the Drop newsletter).
  * The peptide library, search, glossary, saved profiles, and the full
  * infusion menu, including drip deep-dives, always stay free. Plans: 3-day
- * free trial then $4.99/mo, or a $150 one-time lifetime unlock.
+ * free trial then $4.99/mo, or a $99.99 one-time lifetime unlock.
  */
 export const BILLING_LIVE = false;
 

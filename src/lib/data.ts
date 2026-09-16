@@ -987,7 +987,7 @@ export const INFUSION_SAFETY_NOTE =
 /* ---- Membership ---- */
 
 export const MEMBERSHIP_PRICE = "$4.99";
-export const MEMBERSHIP_LIFETIME_PRICE = "$150";
+export const MEMBERSHIP_LIFETIME_PRICE = "$99.99";
 export const MEMBERSHIP_TRIAL_DAYS = 3;
 
 /**
