@@ -14,6 +14,8 @@ const STARTERS = ["What is BPC-157?", "Which drip after a festival?", "Peptides 
 export function Droppy() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const membership = useMembership();
+  const gated = membership.status === "anonymous" || !membership.isMember;
   const transport = useMemo(() => new DefaultChatTransport({ api: "/api/droppy" }), []);
   const { messages, sendMessage, status, error } = useChat({ transport });
   const busy = status === "submitted" || status === "streaming";
