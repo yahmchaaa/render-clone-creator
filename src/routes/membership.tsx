@@ -105,6 +105,21 @@ function Membership() {
           })}
         </section>
 
+        <FreeVsMember />
+
+        <section
+          aria-label="The math"
+          className="space-y-2 rounded-2xl border border-line bg-paper-raised p-4 shadow-sm"
+        >
+          <Eyebrow>The math</Eyebrow>
+          <p className="text-sm font-bold text-ink">One drip pays for the year</p>
+          <p className="text-sm leading-snug text-ink-soft">
+            IV drips in South Florida typically run $150–$250. Your 30% member code on the
+            first one saves $45–$75, and a full year of membership is $59.88. Use it once and
+            you're already even: every member deal after that is money back.
+          </p>
+        </section>
+
         <section
           aria-label="Pricing"
           className="space-y-4 rounded-2xl border border-teal-300/60 bg-teal-tint p-5 text-center shadow-sm"
