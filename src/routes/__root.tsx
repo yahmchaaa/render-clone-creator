@@ -183,13 +183,11 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
-  // Fade out the branded launch splash once the app has hydrated.
+  // Fade out the branded launch splash once the app has hydrated. React keeps
+  // owning the node (never detach it by hand) so hydration stays consistent.
+  const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
-    const splash = document.getElementById("launch-splash");
-    if (!splash) return;
-    splash.style.opacity = "0";
-    const timer = window.setTimeout(() => splash.remove(), 360);
-    return () => window.clearTimeout(timer);
+    setHydrated(true);
   }, []);
 
   return (
