@@ -9,7 +9,7 @@
 - [ ] Stripe billing (checkout fn, webhook, portal) — blocked on Stripe credentials
 - [ ] Droppy rate limiting before public launch
 - [x] Daily facts newsletter: signup stored per account, 72-fact rotating library, Daily Drop card on Home + dashboard
-- [ ] Daily facts EMAIL delivery: needs a verified sender domain for neoviv.app, then branded template + daily send job
+- [x] Daily facts email newsletter: SKIPPED per user (Sep 16). Daily Drop stays in-app only.
 - [x] Member dashboard on /membership: saved profiles, membership status, infusion history log
 - [x] Real sign-in verified: email/password + Google enabled in Cloud auth
 - Note: app is live on TestFlight, published changes reach the build directly
