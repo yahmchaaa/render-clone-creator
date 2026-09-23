@@ -81,6 +81,7 @@ export function Droppy() {
             </div>
           )}
           {!gated && (
+          <>
           <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-3.5 py-3">
             {messages.length === 0 && (
               <div className="space-y-3 pt-2">
@@ -167,6 +168,8 @@ export function Droppy() {
               <SendHorizontal className="size-4" />
             </button>
           </form>
+          </>
+          )}
         </section>
       )}
 
