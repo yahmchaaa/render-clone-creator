@@ -4,21 +4,15 @@ import { getStripe, getStripeEnvironment } from "@/lib/stripe";
 
 interface StripeEmbeddedCheckoutProps {
   priceId: string;
-  userId?: string;
   returnUrl?: string;
 }
 
 /** Renders Stripe's embedded payment form inside the app's checkout overlay. */
-export function StripeEmbeddedCheckout({
-  priceId,
-  userId,
-  returnUrl,
-}: StripeEmbeddedCheckoutProps) {
+export function StripeEmbeddedCheckout({ priceId, returnUrl }: StripeEmbeddedCheckoutProps) {
   const fetchClientSecret = async (): Promise<string> => {
     const result = await createCheckoutSession({
       data: {
         priceId,
-        userId,
         returnUrl: returnUrl || window.location.href,
         environment: getStripeEnvironment(),
       },

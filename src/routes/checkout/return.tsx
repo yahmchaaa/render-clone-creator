@@ -19,8 +19,8 @@ export const Route = createFileRoute("/checkout/return")({
     ],
   }),
   // session_id is substituted server-side by Stripe from its template.
-  validateSearch: (search: Record<string, unknown>): { session_id?: string } => ({
-    session_id: typeof search.session_id === "string" ? search.session_id : undefined,
+  validateSearch: (search: Record<string, unknown>): { session_id?: string | undefined } => ({
+    session_id: typeof search["session_id"] === "string" ? search["session_id"] : undefined,
   }),
   component: CheckoutReturn,
 });

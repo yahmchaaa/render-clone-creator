@@ -1,8 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
-import type { StripeEnv, createStripeClient } from "@/lib/stripe.server";
-import { verifyWebhook } from "@/lib/stripe.server";
 import { PRICE_MEMBER_LIFETIME } from "@/lib/billing";
+import { createStripeClient, verifyWebhook, type StripeEnv } from "@/lib/stripe.server";
 
 // Defer client construction until first use so env var availability is not
 // assumed at module load time.
@@ -10,19 +9,11 @@ let _supabase: ReturnType<typeof createClient> | null = null;
 function getSupabase() {
   if (!_supabase) {
     _supabase = createClient(
-      process.env.SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      process.env["SUPABASE_URL"]!,
+      process.env["SUPABASE_SERVICE_ROLE_KEY"]!,
     );
   }
   return _supabase;
-}
-
-async function getStripe(env: StripeEnv) {
-  // Local import keeps the gateway client out of module scope.
-  const mod = (await import("@/lib/stripe.server")) as {
-    createStripeClient: typeof createStripeClient;
-  };
-  return mod.createStripeClient(env);
 }
 
 function isoFromUnix(seconds: number | null | undefined): string | null {
@@ -31,7 +22,7 @@ function isoFromUnix(seconds: number | null | undefined): string | null {
 
 /** Keep the single per-user row current: latest subscription wins. */
 async function upsertSubscription(subscription: any, env: StripeEnv) {
-  const userId = subscription.metadata?.userId;
+  const userId = subscription.metadata?.["userId"];
   if (!userId) {
     console.error("No userId in subscription metadata");
     return;
@@ -39,7 +30,7 @@ async function upsertSubscription(subscription: any, env: StripeEnv) {
 
   const item = subscription.items?.data?.[0];
   const priceId =
-    item?.price?.lookup_key || item?.price?.metadata?.lovable_external_id || item?.price?.id;
+    item?.price?.lookup_key || item?.price?.metadata?.["lovable_external_id"] || item?.price?.id;
   const periodStart = item?.current_period_start ?? subscription.current_period_start;
   const periodEnd = item?.current_period_end ?? subscription.current_period_end;
 
@@ -75,12 +66,12 @@ async function markSubscriptionCanceled(subscription: any, env: StripeEnv) {
 
 /** Lifetime unlock: one-time payment grants member access forever. */
 async function fulfillLifetime(session: any, env: StripeEnv) {
-  const userId = session.metadata?.userId;
+  const userId = session.metadata?.["userId"];
   if (!userId) {
     console.error("Lifetime checkout without userId metadata");
     return;
   }
-  const stripe = await getStripe(env);
+  const stripe = createStripeClient(env);
   const items = await stripe.checkout.sessions.listLineItems(session.id, { limit: 5 });
   const lookupKey = items.data?.[0]?.price?.lookup_key;
   if (lookupKey !== PRICE_MEMBER_LIFETIME) return;
@@ -115,7 +106,7 @@ async function fulfillLifetime(session: any, env: StripeEnv) {
       limit: 10,
     });
     for (const sub of active.data) {
-      if (sub.metadata?.userId === userId) {
+      if (sub.metadata?.["userId"] === userId) {
         await stripe.subscriptions.cancel(sub.id, { invoice_now: false, prorate: false });
       }
     }
@@ -127,8 +118,6 @@ async function handleWebhook(req: Request, env: StripeEnv) {
 
   switch (event.type) {
     case "customer.subscription.created":
-      await upsertSubscription(event.data.object, env);
-      break;
     case "customer.subscription.updated":
       await upsertSubscription(event.data.object, env);
       break;

@@ -6,10 +6,7 @@ import {
   createStripeClient,
   getStripeErrorMessage,
 } from "@/lib/stripe.server";
-
-/** Human-readable price IDs this app sells. */
-export const PRICE_MEMBER_MONTHLY = "neoviv_member_monthly";
-export const PRICE_MEMBER_LIFETIME = "neoviv_member_lifetime";
+import { PRICE_MEMBER_LIFETIME, PRICE_MEMBER_MONTHLY } from "@/lib/billing";
 
 const ALLOWED_PRICES = new Set([PRICE_MEMBER_MONTHLY, PRICE_MEMBER_LIFETIME]);
 const TRIAL_DAYS = 3;
@@ -31,15 +28,16 @@ async function resolveOrCreateCustomer(
       query: `metadata['userId']:'${options.userId}'`,
       limit: 1,
     });
-    if (found.data.length) return found.data[0].id;
+    const byMetadata = found.data[0];
+    if (byMetadata) return byMetadata.id;
   }
   if (options.email) {
-    const existing = await stripe.customers.list({ email: options.email, limit: 1 });
-    if (existing.data.length) {
-      const customer = existing.data[0];
-      if (options.userId && customer.metadata?.userId !== options.userId) {
+    const listed = await stripe.customers.list({ email: options.email, limit: 1 });
+    const customer = listed.data[0];
+    if (customer) {
+      if (options.userId && customer.metadata?.["userId"] !== options.userId) {
         await stripe.customers.update(customer.id, {
-          metadata: { ...customer.metadata, userId: options.userId },
+          metadata: { ...(customer.metadata ?? {}), userId: options.userId },
         });
       }
       return customer.id;
@@ -59,28 +57,27 @@ async function resolveOrCreateCustomer(
  */
 export const createCheckoutSession = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(
-    (data: { priceId: string; returnUrl: string; environment: StripeEnv }) => {
-      if (!ALLOWED_PRICES.has(data.priceId)) throw new Error("Unknown plan");
-      if (!/^https?:\/\//.test(data.returnUrl)) throw new Error("Invalid return URL");
-      return data;
-    },
-  )
+  .inputValidator((data: { priceId: string; returnUrl: string; environment: StripeEnv }) => {
+    if (!ALLOWED_PRICES.has(data.priceId)) throw new Error("Unknown plan");
+    if (!/^https?:\/\//.test(data.returnUrl)) throw new Error("Invalid return URL");
+    return data;
+  })
   .handler(async ({ data, context }): Promise<CheckoutSessionResult> => {
     try {
       const { supabase, userId } = context;
       // Derive email server-side; never trust a caller-supplied one.
       const { data: userData } = await supabase.auth.getUser();
+      const email = userData.user?.email ?? null;
 
       const stripe = createStripeClient(data.environment);
 
       const prices = await stripe.prices.list({ lookup_keys: [data.priceId] });
-      if (!prices.data.length) throw new Error("Plan not found");
       const stripePrice = prices.data[0];
+      if (!stripePrice) throw new Error("Plan not found");
       const isRecurring = stripePrice.type === "recurring";
 
       const customerId = await resolveOrCreateCustomer(stripe, {
-        email: userData.user?.email ?? undefined,
+        ...(email ? { email } : {}),
         userId,
       });
 
