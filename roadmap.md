@@ -13,3 +13,4 @@
 - [x] Member dashboard on /membership: saved profiles, membership status, infusion history log
 - [x] Real sign-in verified: email/password + Google enabled in Cloud auth
 - Note: app is live on TestFlight, published changes reach the build directly
+- [ ] Stripe billing: enable seamless Stripe (US seller), create $4.99/mo (3-day trial) + $99.99 lifetime products, checkout fn, webhook, flip BILLING_LIVE, gate Droppy server-side
