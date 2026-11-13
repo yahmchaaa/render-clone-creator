@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.15"
   }
   public: {
     Tables: {
@@ -124,10 +124,13 @@ export type Database = {
       }
       subscriptions: {
         Row: {
+          cancel_at_period_end: boolean
           created_at: string
           current_period_end: string | null
+          environment: string
           id: string
           plan: string
+          price_id: string | null
           provider: string
           provider_customer_id: string | null
           provider_subscription_id: string | null
@@ -137,10 +140,13 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          cancel_at_period_end?: boolean
           created_at?: string
           current_period_end?: string | null
+          environment?: string
           id?: string
           plan?: string
+          price_id?: string | null
           provider?: string
           provider_customer_id?: string | null
           provider_subscription_id?: string | null
@@ -150,10 +156,13 @@ export type Database = {
           user_id: string
         }
         Update: {
+          cancel_at_period_end?: boolean
           created_at?: string
           current_period_end?: string | null
+          environment?: string
           id?: string
           plan?: string
+          price_id?: string | null
           provider?: string
           provider_customer_id?: string | null
           provider_subscription_id?: string | null
