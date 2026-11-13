@@ -4,6 +4,8 @@ import { DropIcon } from "@/components/neoviv/DropIcon";
 import { PeptideRow } from "@/components/neoviv/PeptideRow";
 import { PEPTIDES } from "@/lib/data";
 import { useSaved } from "@/lib/saved";
+import { useAuth } from "@/lib/auth";
+import { SignInPrompt } from "@/components/neoviv/SignInPrompt";
 
 export const Route = createFileRoute("/saved")({
   head: () => ({
@@ -24,6 +26,7 @@ export const Route = createFileRoute("/saved")({
 
 function Saved() {
   const { saved } = useSaved();
+  const { user, loading } = useAuth();
   const peptides = PEPTIDES.filter((p) => saved.includes(p.code));
 
   return (
@@ -34,7 +37,9 @@ function Saved() {
           <h1 className="font-display text-2xl font-bold tracking-tight text-ink">Saved</h1>
         </div>
 
-        {peptides.length === 0 ? (
+        {!loading && !user ? (
+          <SignInPrompt title="Save your favorites" body="Create a free account to bookmark peptides and see them on any device." next="/saved" />
+        ) : peptides.length === 0 ? (
           <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line bg-paper-raised px-6 py-16 text-center shadow-sm">
             <DropIcon className="h-9 w-7" />
             <p className="max-w-xs text-sm leading-relaxed text-ink-soft">

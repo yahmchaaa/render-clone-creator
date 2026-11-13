@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
+import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./auth";
 
@@ -35,6 +37,7 @@ function writeLocal(codes: string[]) {
  */
 export function useSaved() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [saved, setSaved] = useState<string[]>([]);
   const userId = user?.id ?? null;
   const migratedFor = useRef<string | null>(null);
@@ -82,12 +85,22 @@ export function useSaved() {
 
   const toggle = useCallback(
     (code: string) => {
+      if (!userId) {
+        toast("Favorites need a free account", {
+          description: "Sign in to save peptides and find them on any device.",
+          action: {
+            label: "Sign in",
+            onClick: () =>
+              void navigate({ to: "/auth", search: { mode: "signin", next: window.location.pathname } }),
+          },
+        });
+        return;
+      }
       const current = readLocal();
       const isSaved = current.includes(code);
       const next = isSaved ? current.filter((c) => c !== code) : [...current, code];
       writeLocal(next);
 
-      if (!userId) return;
       void (async () => {
         if (isSaved) {
           await supabase.from("saved_peptides").delete().eq("user_id", userId).eq("code", code);
@@ -98,8 +111,8 @@ export function useSaved() {
         }
       })();
     },
-    [userId],
+    [userId, navigate],
   );
 
-  return { saved, toggle };
+  return { saved: userId ? saved : [], toggle };
 }

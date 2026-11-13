@@ -18,7 +18,10 @@ import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as MyTrackerRouteImport } from './routes/my-tracker'
 import { Route as PeptidesRouteImport } from './routes/peptides'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SavedRouteImport } from './routes/saved'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as WhatsInsideRouteImport } from './routes/whats-inside'
 import { Route as ApiDroppyRouteImport } from './routes/api/droppy'
 import { Route as LibraryIndexRouteImport } from './routes/library.index'
@@ -70,9 +73,24 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SavedRoute = SavedRouteImport.update({
   id: '/saved',
   path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WhatsInsideRoute = WhatsInsideRouteImport.update({
@@ -111,7 +129,10 @@ export interface FileRoutesByFullPath {
   '/my-tracker': typeof MyTrackerRoute
   '/peptides': typeof PeptidesRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
+  '/welcome': typeof WelcomeRoute
   '/whats-inside': typeof WhatsInsideRoute
   '/api/droppy': typeof ApiDroppyRoute
   '/library/$category': typeof LibraryCategoryRoute
@@ -127,7 +148,10 @@ export interface FileRoutesByTo {
   '/my-tracker': typeof MyTrackerRoute
   '/peptides': typeof PeptidesRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
+  '/welcome': typeof WelcomeRoute
   '/whats-inside': typeof WhatsInsideRoute
   '/api/droppy': typeof ApiDroppyRoute
   '/library/$category': typeof LibraryCategoryRoute
@@ -145,7 +169,10 @@ export interface FileRoutesById {
   '/my-tracker': typeof MyTrackerRoute
   '/peptides': typeof PeptidesRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
+  '/welcome': typeof WelcomeRoute
   '/whats-inside': typeof WhatsInsideRoute
   '/api/droppy': typeof ApiDroppyRoute
   '/library/$category': typeof LibraryCategoryRoute
@@ -164,7 +191,10 @@ export interface FileRouteTypes {
     | '/my-tracker'
     | '/peptides'
     | '/privacy'
+    | '/profile'
+    | '/reset-password'
     | '/saved'
+    | '/welcome'
     | '/whats-inside'
     | '/api/droppy'
     | '/library/$category'
@@ -180,7 +210,10 @@ export interface FileRouteTypes {
     | '/my-tracker'
     | '/peptides'
     | '/privacy'
+    | '/profile'
+    | '/reset-password'
     | '/saved'
+    | '/welcome'
     | '/whats-inside'
     | '/api/droppy'
     | '/library/$category'
@@ -197,7 +230,10 @@ export interface FileRouteTypes {
     | '/my-tracker'
     | '/peptides'
     | '/privacy'
+    | '/profile'
+    | '/reset-password'
     | '/saved'
+    | '/welcome'
     | '/whats-inside'
     | '/api/droppy'
     | '/library/$category'
@@ -215,7 +251,10 @@ export interface RootRouteChildren {
   MyTrackerRoute: typeof MyTrackerRoute
   PeptidesRoute: typeof PeptidesRoute
   PrivacyRoute: typeof PrivacyRoute
+  ProfileRoute: typeof ProfileRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SavedRoute: typeof SavedRoute
+  WelcomeRoute: typeof WelcomeRoute
   WhatsInsideRoute: typeof WhatsInsideRoute
   ApiDroppyRoute: typeof ApiDroppyRoute
   PeptideCodeRoute: typeof PeptideCodeRoute
@@ -286,11 +325,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/saved': {
       id: '/saved'
       path: '/saved'
       fullPath: '/saved'
       preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/whats-inside': {
@@ -354,7 +414,10 @@ const rootRouteChildren: RootRouteChildren = {
   MyTrackerRoute: MyTrackerRoute,
   PeptidesRoute: PeptidesRoute,
   PrivacyRoute: PrivacyRoute,
+  ProfileRoute: ProfileRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SavedRoute: SavedRoute,
+  WelcomeRoute: WelcomeRoute,
   WhatsInsideRoute: WhatsInsideRoute,
   ApiDroppyRoute: ApiDroppyRoute,
   PeptideCodeRoute: PeptideCodeRoute,

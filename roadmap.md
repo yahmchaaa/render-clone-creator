@@ -16,5 +16,6 @@
 - [x] Real sign-in verified: email/password + Google enabled in Cloud auth
 - [x] Peptides screen (/peptides): 40 cards from data.ts, search/category/favorites filters, educational disclaimer, full-profile links; no consultation actions
 - [x] Payments canceled: every feature free, no plans or paywalls.
+- [x] Real auth: welcome screen, email+password, reset, verify, Apple+Google, profile, delete account, guest prompts, tracker loading fix
 - [ ] Droppy rate limiting before public launch
 - Note: app is live on TestFlight, published changes reach the build directly

@@ -1,6 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useAuth, WELCOMED_KEY } from "@/lib/auth";
 import { ChevronRight, FlaskConical, Search, BookOpen } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
 import { DailyDrop } from "@/components/neoviv/DailyDrop";
 import { InfusionPromo } from "@/components/neoviv/InfusionPromo";
@@ -44,6 +45,14 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const navigate = useNavigate();
+  const { user, loading } = useAuth();
+  // First launch: show the welcome screen (sign up, log in or browse as guest).
+  useEffect(() => {
+    if (!loading && !user && !window.localStorage.getItem(WELCOMED_KEY)) {
+      void navigate({ to: "/welcome", replace: true });
+    }
+  }, [loading, user, navigate]);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const searching = q.length > 0;

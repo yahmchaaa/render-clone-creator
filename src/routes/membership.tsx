@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Loader2, LogOut, Trash2, ShieldCheck } from "lucide-react";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
 import { Button } from "@/components/ui/button";
@@ -14,31 +15,36 @@ export const Route = createFileRoute("/membership")({
 });
 function SettingsPage() {
  const {user} = useAuth();
- return <DetailShell label="Settings"><div className="space-y-6"><h1 className="font-display text-3xl font-bold text-ink">Settings</h1><section className="space-y-3"><ShieldCheck className="size-7 text-teal-400"/><h2 className="text-lg font-semibold">Always free</h2><p className="text-sm text-ink-soft">Every profile, infusion guide, favorite, Droppy answer and optional tracking feature is free. No subscription or payment required.</p></section><section className="space-y-2"><h2 className="text-lg font-semibold">Educational use</h2><p className="text-sm leading-relaxed text-ink-soft">{EDUCATIONAL_DISCLAIMER}</p></section>{!user && <Button asChild><Link to="/auth" search={{next:"/membership"}}>Sign in</Link></Button>}<AccountSection/><Button asChild variant="outline"><Link to="/privacy">Privacy policy</Link></Button></div></DetailShell>;
+ return <DetailShell label="Settings"><div className="space-y-6"><h1 className="font-display text-3xl font-bold text-ink">Settings</h1><section className="space-y-3"><ShieldCheck className="size-7 text-teal-400"/><h2 className="text-lg font-semibold">Always free</h2><p className="text-sm text-ink-soft">Every profile, infusion guide, favorite, Droppy answer and optional tracking feature is free. No subscription or payment required.</p></section><section className="space-y-2"><h2 className="text-lg font-semibold">Educational use</h2><p className="text-sm leading-relaxed text-ink-soft">{EDUCATIONAL_DISCLAIMER}</p></section>{!user && <Button asChild><Link to="/auth" search={{next:"/membership", mode:"signin"}}>Sign in</Link></Button>}{user && <Button asChild variant="outline"><Link to="/profile">Profile</Link></Button>}<AccountSection/><Button asChild variant="outline"><Link to="/privacy">Privacy policy</Link></Button></div></DetailShell>;
 }
 function AccountSection() {
   const { user, loading } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [deleting, setDeleting] = useState(false);
 
   if (loading || !user) return null;
 
   const signOut = async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
     await supabase.auth.signOut();
     toast.success("Signed out: see you soon.");
-    void navigate({ to: "/" });
+    void navigate({ to: "/auth", search: { mode: "signin" }, replace: true });
   };
 
   const onDelete = async () => {
     if (deleting) return;
     const confirmed = window.confirm(
-      "Delete your neoviv account for good? Your sign-in and cloud-saved records are removed permanently. Local favorites on this device stay until you clear them.",
+      "Delete your neoviv account for good? Your profile, favorites and tracker history are removed permanently. This can't be undone.",
     );
     if (!confirmed) return;
     setDeleting(true);
     try {
       await deleteAccount({ data: undefined });
-      await supabase.auth.signOut();
+      queryClient.clear();
+      window.localStorage.removeItem("neoviv.saved.v1");
+      await supabase.auth.signOut({ scope: "local" });
       toast.success("Account deleted. Take care!");
       void navigate({ to: "/" });
     } catch (error) {
