@@ -45,11 +45,11 @@ function SavedSummary() {
   return (
     <section
       aria-label="Saved profiles"
-      className="space-y-3 rounded-2xl border border-line bg-paper-raised p-4 shadow-sm"
+      className="space-y-3 rounded-[20px] bg-paper-raised ring-1 ring-line/60 p-4"
     >
       <div className="flex items-center justify-between gap-2">
         <Eyebrow>Saved profiles</Eyebrow>
-        <span className="font-mono text-[11px] text-ink-faint">{peptides.length}</span>
+        <span className="text-xs text-ink-faint">{peptides.length}</span>
       </div>
 
       {peptides.length === 0 ? (
@@ -66,10 +66,10 @@ function SavedSummary() {
                 params={{ code: p.code }}
                 className="pressable flex items-center gap-2.5 rounded-xl border border-line bg-paper px-3 py-2.5"
               >
-                <Bookmark className="size-3.5 flex-none text-teal-700" />
+                <Bookmark className="size-3.5 flex-none text-teal-400" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-ink">{p.name}</span>
-                  <span className="block truncate font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+                  <span className="block truncate text-xs text-ink-faint">
                     {p.category}
                   </span>
                 </span>
@@ -81,7 +81,7 @@ function SavedSummary() {
 
       <Link
         to="/saved"
-        className="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 underline underline-offset-2"
+        className="inline-flex items-center gap-1 text-xs font-semibold text-teal-400 underline underline-offset-2"
       >
         Open all bookmarks
       </Link>
@@ -122,7 +122,7 @@ export function InfusionHistory() {
   return (
     <section
       aria-label="Infusion history"
-      className="space-y-3 rounded-2xl border border-line bg-paper-raised p-4 shadow-sm"
+      className="space-y-3 rounded-[20px] bg-paper-raised ring-1 ring-line/60 p-4"
     >
       <div className="flex items-center justify-between gap-2">
         <Eyebrow>Infusion history</Eyebrow>
@@ -139,7 +139,7 @@ export function InfusionHistory() {
       {open ? (
         <form onSubmit={(e) => void submit(e)} className="space-y-2.5 rounded-xl bg-paper p-3">
           <label className="block space-y-1">
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+            <span className="text-xs text-ink-faint">
               Which drip
             </span>
             <select
@@ -155,7 +155,7 @@ export function InfusionHistory() {
             </select>
           </label>
           <label className="block space-y-1">
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+            <span className="text-xs text-ink-faint">
               Date
             </span>
             <input
@@ -167,7 +167,7 @@ export function InfusionHistory() {
             />
           </label>
           <label className="block space-y-1">
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+            <span className="text-xs text-ink-faint">
               Where (optional)
             </span>
             <input
@@ -179,7 +179,7 @@ export function InfusionHistory() {
             />
           </label>
           <label className="block space-y-1">
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
+            <span className="text-xs text-ink-faint">
               How you felt (optional)
             </span>
             <textarea
@@ -193,7 +193,7 @@ export function InfusionHistory() {
           <button
             type="submit"
             disabled={add.isPending}
-            className="pressable flex w-full items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-3 py-2.5 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500 disabled:opacity-50"
+            className="pressable flex w-full items-center justify-center gap-1.5 rounded-xl bg-teal-500 px-3 py-2.5 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500 disabled:opacity-50"
           >
             {add.isPending ? (
               <Loader2 className="size-4 animate-spin" />
@@ -207,7 +207,7 @@ export function InfusionHistory() {
 
       {loading ? (
         <div className="flex h-16 items-center justify-center" aria-label="Loading history">
-          <Loader2 className="size-4 animate-spin text-teal-700" />
+          <Loader2 className="size-4 animate-spin text-teal-400" />
         </div>
       ) : visits.length === 0 ? (
         <p className="text-sm leading-snug text-ink-soft">
@@ -222,10 +222,10 @@ export function InfusionHistory() {
               className="flex items-start gap-2.5 rounded-xl border border-line bg-paper p-3"
             >
               <span className="mt-0.5 flex size-8 flex-none items-center justify-center rounded-lg bg-teal-tint">
-                <Syringe className="size-3.5 text-teal-700" />
+                <Syringe className="size-3.5 text-teal-400" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-bold text-ink">{v.drip_name}</span>
+                <span className="block truncate text-sm font-semibold text-ink">{v.drip_name}</span>
                 <span className="mt-0.5 flex flex-wrap items-center gap-x-2 font-mono text-[10px] uppercase tracking-[0.1em] text-ink-faint">
                   <span>{formatDate(v.visited_on)}</span>
                   {v.location ? (
@@ -257,7 +257,7 @@ export function InfusionHistory() {
         </ul>
       )}
 
-      <p className="flex items-start gap-1.5 font-mono text-[10px] leading-relaxed tracking-wide text-ink-faint">
+      <p className="flex items-start gap-1.5 text-xs leading-relaxed text-ink-faint">
         <DropIcon className="mt-0.5 h-2.5 w-2 flex-none" />
         Your log is private to your account and is a personal record, not a medical chart.
       </p>

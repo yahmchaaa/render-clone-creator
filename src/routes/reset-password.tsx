@@ -62,7 +62,7 @@ function ResetPassword() {
   return (
     <DetailShell label="Account">
       <div className="space-y-5 pt-2">
-        <h1 className="font-display text-2xl font-bold text-ink">Choose a new password</h1>
+        <h1 className="font-display text-[28px] font-semibold text-ink">Choose a new password</h1>
         {ready === "bad" ? (
           <p className="text-sm text-ink-soft">
             This reset link is invalid or has expired. Go to Log in, tap "Forgot password?" and request a new one.
@@ -77,7 +77,7 @@ function ResetPassword() {
             </div>
             {password && <p className="text-xs text-ink-faint">{s.label}</p>}
             {error && <p role="alert" className="text-sm text-coral-500">{error}</p>}
-            <button type="submit" disabled={busy || ready !== "ok"} className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-onfill disabled:opacity-50">
+            <button type="submit" disabled={busy || ready !== "ok"} className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-500 px-4 py-3 text-sm font-semibold text-onfill disabled:opacity-50">
               {busy && <Loader2 className="size-4 animate-spin" />}Update password
             </button>
           </form>

@@ -45,27 +45,27 @@ function Profile() {
   return (
     <DetailShell label="Profile">
       <div className="space-y-5">
-        <h1 className="font-display text-3xl font-bold text-ink">Profile</h1>
+        <h1 className="font-display text-[28px] font-semibold text-ink">Profile</h1>
         {loading ? (
           <p className="text-sm text-ink-faint">Loading account…</p>
         ) : !user ? (
           <SignInPrompt title="No account yet" body="Create a free account to keep a profile, favorites and your tracker." next="/profile" />
         ) : (
-          <form onSubmit={(e) => { e.preventDefault(); void save(); }} className="space-y-4 rounded-2xl border border-line bg-paper-raised p-4 shadow-sm">
+          <form onSubmit={(e) => { e.preventDefault(); void save(); }} className="space-y-4 rounded-[20px] bg-paper-raised ring-1 ring-line/60 p-4">
             <label className="block space-y-1.5">
               <span className="text-xs font-semibold text-ink-soft">Name</span>
-              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" className="w-full rounded-xl border border-line bg-paper px-3.5 py-3 text-sm text-ink outline-none focus:border-teal-400" />
+              <input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoComplete="name" className="w-full rounded-xl border border-line bg-paper px-3.5 py-3 text-sm text-ink outline-none focus:ring-teal-400" />
             </label>
             <div className="space-y-1.5">
               <span className="text-xs font-semibold text-ink-soft">Email</span>
               <p className="truncate rounded-xl border border-line bg-paper px-3.5 py-3 text-sm text-ink-soft">{user.email}</p>
             </div>
-            <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-onfill disabled:opacity-50">
+            <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-500 px-4 py-3 text-sm font-semibold text-onfill disabled:opacity-50">
               {busy && <Loader2 className="size-4 animate-spin" />}Save
             </button>
           </form>
         )}
-        <Link to="/membership" className="block text-center text-sm font-semibold text-teal-700">Settings</Link>
+        <Link to="/membership" className="block text-center text-sm font-semibold text-teal-400">Settings</Link>
       </div>
     </DetailShell>
   );

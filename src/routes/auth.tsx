@@ -8,7 +8,7 @@ import { DropIcon } from "@/components/neoviv/DropIcon";
 import { SocialButtons } from "@/components/neoviv/AuthButtons";
 import { supabase } from "@/integrations/supabase/client";
 import { friendlyAuthError, passwordStrength, useAuth, WELCOMED_KEY } from "@/lib/auth";
-import { EDUCATIONAL_DISCLAIMER } from "@/lib/education";
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
 
 type Mode = "signin" | "signup" | "forgot";
 interface AuthSearch {
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/auth")({
 });
 
 const field =
-  "w-full rounded-xl border border-line bg-paper-raised px-3.5 py-3 text-sm text-ink shadow-sm outline-none placeholder:text-ink-faint focus:border-teal-400";
+  "w-full rounded-2xl bg-paper-raised px-4 py-3.5 ring-1 ring-line/60 text-sm text-ink outline-none placeholder:text-ink-faint focus:ring-teal-400";
 
 function AuthPage() {
   const search = Route.useSearch();
@@ -138,7 +138,7 @@ function AuthPage() {
           <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-teal-tint">
             <DropIcon className="h-6 w-5" />
           </span>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">{title}</h1>
+          <h1 className="font-display text-[28px] font-semibold text-ink">{title}</h1>
           <p className="text-sm leading-snug text-ink-soft">
             {mode === "forgot"
               ? "Enter your email and we'll send you a reset link."
@@ -148,14 +148,14 @@ function AuthPage() {
 
         {sent ? (
           <div className="space-y-3 rounded-2xl border border-teal-300/60 bg-teal-tint p-5 text-center">
-            <p className="font-display text-lg font-bold text-ink">Check your inbox</p>
+            <p className="font-display text-lg font-semibold text-ink">Check your inbox</p>
             <p className="text-sm leading-snug text-ink-soft">
               {sent === "confirm" ? "We sent a confirmation link to " : "We sent a password reset link to "}
               <span className="font-semibold text-ink">{email}</span>.
               {sent === "confirm" ? " Tap it to verify your email, then you're in." : " Tap it to choose a new password."}
             </p>
             {sent === "confirm" && (
-              <button type="button" onClick={() => void resend()} className="text-sm font-semibold text-teal-700 underline underline-offset-4">
+              <button type="button" onClick={() => void resend()} className="text-sm font-semibold text-teal-400 underline underline-offset-4">
                 Resend email
               </button>
             )}
@@ -170,7 +170,7 @@ function AuthPage() {
                 <SocialButtons />
                 <div className="flex items-center gap-3" aria-hidden="true">
                   <span className="h-px flex-1 bg-line" />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">or email</span>
+                  <span className="text-xs text-ink-faint">or email</span>
                   <span className="h-px flex-1 bg-line" />
                 </div>
               </>
@@ -218,7 +218,7 @@ function AuthPage() {
                 </div>
               )}
               {mode === "signin" && (
-                <button type="button" onClick={() => switchMode("forgot")} className="block text-xs font-semibold text-teal-700">
+                <button type="button" onClick={() => switchMode("forgot")} className="block text-xs font-semibold text-teal-400">
                   Forgot password?
                 </button>
               )}
@@ -226,13 +226,13 @@ function AuthPage() {
                 <div role="alert" className="rounded-xl border border-coral-500/40 bg-coral-500/10 px-3 py-2.5 text-sm text-ink">
                   {error}
                   {unverified && (
-                    <button type="button" onClick={() => void resend()} className="mt-1 block font-semibold text-teal-700 underline underline-offset-4">
+                    <button type="button" onClick={() => void resend()} className="mt-1 block font-semibold text-teal-400 underline underline-offset-4">
                       Resend confirmation email
                     </button>
                   )}
                 </div>
               )}
-              <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500 disabled:opacity-50">
+              <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-500 px-4 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500 disabled:opacity-50">
                 {busy && <Loader2 className="size-4 animate-spin" />}
                 {mode === "signin" ? "Log in" : mode === "signup" ? "Create account" : "Send reset link"}
               </button>
@@ -240,15 +240,15 @@ function AuthPage() {
 
             <p className="text-center text-sm text-ink-soft">
               {mode === "signup" ? "Already have an account? " : mode === "signin" ? "New to neoviv? " : "Remembered it? "}
-              <button type="button" onClick={() => switchMode(mode === "signup" ? "signin" : mode === "signin" ? "signup" : "signin")} className="font-semibold text-teal-700 underline underline-offset-4">
+              <button type="button" onClick={() => switchMode(mode === "signup" ? "signin" : mode === "signin" ? "signup" : "signin")} className="font-semibold text-teal-400 underline underline-offset-4">
                 {mode === "signin" ? "Sign up" : "Log in"}
               </button>
             </p>
           </div>
         )}
 
-        <p className="text-center text-xs leading-relaxed text-ink-faint">{EDUCATIONAL_DISCLAIMER}</p>
-        <p className="text-center font-mono text-[10px] tracking-wide text-ink-faint">
+        <div className="flex justify-center"><DisclaimerLine /></div>
+        <p className="text-center text-xs text-ink-faint">
           <Link to="/privacy" className="underline underline-offset-2">Privacy policy</Link>
         </p>
       </div>

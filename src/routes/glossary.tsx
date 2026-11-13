@@ -1,9 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { Eyebrow, LoadMore, TabShell } from "@/components/neoviv/chrome";
+import { LoadMore, TabShell } from "@/components/neoviv/chrome";
 import { usePaged } from "@/hooks/use-paged";
 import { GLOSSARY, termSlug } from "@/lib/data";
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
 import { cn } from "@/lib/utils";
 
 interface GlossarySearch {
@@ -72,11 +73,11 @@ function Glossary() {
     <TabShell eyebrow="Glossary">
       <div className="space-y-5">
         <div className="space-y-1">
-          <Eyebrow>A–Z</Eyebrow>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">Glossary</h1>
+          <h1 className="font-display text-[28px] font-semibold text-ink">Glossary</h1>
+          <p className="text-sm text-ink-faint">Key terms, A to Z</p>
         </div>
 
-        <label className="flex items-center gap-2.5 rounded-xl border border-line bg-paper-raised px-3.5 py-3 shadow-sm focus-within:border-teal-400">
+        <label className="flex items-center gap-2.5 rounded-2xl bg-paper-raised px-4 py-3.5 ring-1 ring-line/60 focus-within:ring-teal-400">
           <Search className="size-4 flex-none text-ink-faint" />
           <input
             type="search"
@@ -92,17 +93,17 @@ function Glossary() {
           <p className="py-8 text-center text-sm text-ink-faint">No terms match that search.</p>
         ) : (
           <>
-            <div className="divide-y divide-line rounded-2xl border border-line bg-paper-raised px-4 shadow-sm">
+            <div className="divide-y divide-line rounded-[20px] bg-paper-raised ring-1 ring-line/60 px-4">
               {visible.map((t) => (
                 <div
                   key={t.term}
                   id={`term-${termSlug(t.term)}`}
                   className={cn(
-                    "scroll-mt-24 rounded-lg py-3.5 transition-colors",
+                    "scroll-mt-24 rounded-xl py-4 transition-colors",
                     highlightSlug === termSlug(t.term) && "bg-teal-tint/70 px-2",
                   )}
                 >
-                  <h2 className="font-mono text-sm font-semibold text-teal-700">{t.term}</h2>
+                  <h2 className="text-[15px] font-semibold text-ink">{t.term}</h2>
                   <p className="mt-1 text-sm leading-snug text-ink-soft">{t.definition}</p>
                 </div>
               ))}
@@ -110,6 +111,7 @@ function Glossary() {
             <LoadMore remaining={remaining} onLoadMore={loadMore} label="terms" />
           </>
         )}
+        <DisclaimerLine />
       </div>
     </TabShell>
   );

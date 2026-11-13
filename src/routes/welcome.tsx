@@ -2,7 +2,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { DropIcon } from "@/components/neoviv/DropIcon";
 import { useAuth, WELCOMED_KEY } from "@/lib/auth";
-import { EDUCATIONAL_DISCLAIMER } from "@/lib/education";
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
+import heroImg from "@/assets/categories/longevity-and-cellular.webp";
 
 export const Route = createFileRoute("/welcome")({
   head: () => ({
@@ -31,29 +32,30 @@ function Welcome() {
   }, [loading, user, navigate]);
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-between px-6 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-16">
+    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-between px-5 pb-[max(env(safe-area-inset-bottom),1.5rem)] pt-10">
       <div className="animate-rise space-y-6 text-center">
-        <span className="mx-auto flex size-20 animate-bob items-center justify-center rounded-full bg-teal-tint">
-          <DropIcon className="h-11 w-8" />
+        <img src={heroImg} alt="" width={960} height={600} className="h-56 w-full rounded-[24px] object-cover ring-1 ring-line/60" />
+        <span className="mx-auto flex size-14 animate-bob items-center justify-center rounded-full bg-teal-tint">
+          <DropIcon className="h-8 w-6" />
         </span>
         <div className="space-y-2">
-          <h1 className="font-display text-5xl font-bold tracking-tight text-ink">neoviv</h1>
+          <h1 className="font-display text-4xl font-semibold text-ink">neoviv</h1>
           <p className="text-base leading-relaxed text-ink-soft">
             The plain-English field guide to peptides and infusions. Free, always.
           </p>
         </div>
       </div>
       <div className="space-y-3">
-        <Link to="/auth" search={{ mode: "signup" }} onClick={markSeen} className="pressable block rounded-2xl bg-teal-700 px-4 py-3.5 text-center text-sm font-semibold text-onfill">
+        <Link to="/auth" search={{ mode: "signup" }} onClick={markSeen} className="pressable block rounded-2xl bg-teal-500 px-4 py-3.5 text-center text-sm font-semibold text-onfill">
           Sign up
         </Link>
-        <Link to="/auth" search={{ mode: "signin" }} onClick={markSeen} className="pressable block rounded-2xl border border-line bg-paper-raised px-4 py-3.5 text-center text-sm font-semibold text-ink">
+        <Link to="/auth" search={{ mode: "signin" }} onClick={markSeen} className="pressable block rounded-[20px] bg-paper-raised ring-1 ring-line/60 px-4 py-3.5 text-center text-sm font-semibold text-ink">
           Log in
         </Link>
-        <Link to="/" onClick={markSeen} className="block py-2 text-center text-sm font-semibold text-teal-700">
+        <Link to="/" onClick={markSeen} className="block py-2 text-center text-sm font-semibold text-teal-400">
           Browse as guest
         </Link>
-        <p className="pt-2 text-center text-[11px] leading-relaxed text-ink-faint">{EDUCATIONAL_DISCLAIMER}</p>
+        <div className="flex justify-center pt-2"><DisclaimerLine /></div>
       </div>
     </div>
   );
