@@ -1,6 +1,7 @@
 # neoviv roadmap
 
 - [ ] Personal tracker: protocols, Today, dose calendar/site rotation, inventory, progress/photos, reminders and compliance settings; retain reference screens; no payments or publishing.
+- [ ] Apply corrections: all tracker features free; no website restyling/logo import, IV booking, website promotion or SMS links.
 
 - [x] App Store publish prep (icons, splash, privacy, account deletion) — re-verify before submit
 - [x] Backend persistence from BACKEND_HANDOFF.md:
