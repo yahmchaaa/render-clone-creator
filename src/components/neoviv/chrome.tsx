@@ -32,7 +32,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper-raised/95 backdrop-blur"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line/60 bg-paper/90 backdrop-blur"
     >
       <div className="mx-auto grid w-full max-w-md grid-cols-4 px-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2">
         {TABS.map(({ to, label, icon: Icon, exact }) => (
@@ -40,11 +40,11 @@ export function TabBar() {
             key={to}
             to={to}
             activeOptions={{ exact }}
-            className="flex flex-col items-center gap-0.5 rounded-lg py-1.5 text-ink-faint transition-all active:scale-90"
-            activeProps={{ className: "text-teal-700" }}
+            className="flex flex-col items-center gap-1 rounded-xl py-1.5 text-ink-faint transition-colors duration-200 active:scale-95"
+            activeProps={{ className: "text-teal-400" }}
           >
-            <Icon className="size-5" strokeWidth={2} />
-            <span className="font-mono text-[10px] font-medium tracking-wide">{label}</span>
+            <Icon className="size-[22px]" strokeWidth={1.6} />
+            <span className="text-[11px] font-medium">{label}</span>
           </Link>
         ))}
       </div>
@@ -67,7 +67,7 @@ export function TabShell({ children, eyebrow }: { children: ReactNode; eyebrow?:
           </span>
         </div>
       </header>
-      <main className="flex-1 px-4 pb-28 pt-4">{children}</main>
+      <main className="flex-1 px-5 pb-28 pt-5">{children}</main>
       <TabBar />
     </div>
   );
@@ -104,7 +104,7 @@ export function DetailShell({
           </span>
         </div>
       </header>
-      <main className="flex-1 px-4 pb-16 pt-4">{children}</main>
+      <main className="flex-1 px-5 pb-16 pt-4">{children}</main>
     </div>
   );
 }

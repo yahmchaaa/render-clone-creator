@@ -4,10 +4,9 @@ import { useMemo, useState } from "react";
 import { TabShell } from "@/components/neoviv/chrome";
 import { CATEGORIES, PEPTIDES } from "@/lib/data";
 
-import { EDUCATIONAL_DISCLAIMER as DISCLAIMER } from "@/lib/education";
 import { useSaved } from "@/lib/saved";
-import { Button } from "@/components/ui/button";
-import { StatusPill } from "@/components/neoviv/StatusPill";
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
+import { PeptideCard as Card } from "@/components/neoviv/PeptideCard";
 
 /** Card copy dictated for specific peptides; everything else is derived
  * from the same profile content the app already shows. */
@@ -114,18 +113,14 @@ function Peptides() {
   );
 
   return (
-    <TabShell eyebrow="Peptides">
-      <div className="space-y-4">
+    <TabShell eyebrow="Library">
+      <div className="space-y-5">
         <header className="space-y-1">
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">Peptides</h1>
-          <p className="text-sm leading-snug text-ink-soft">
-            {CARDS.length} profiles. What we know, what is still being studied, and what to consider.
-          </p>
+          <h1 className="font-display text-[28px] font-semibold text-ink">Library</h1>
+          <p className="text-sm text-ink-faint">{CARDS.length} plain-English peptide profiles</p>
         </header>
 
-        <LegalNote />
-
-        <label className="flex items-center gap-2.5 rounded-xl border border-line bg-paper-raised px-3.5 py-3 shadow-sm focus-within:border-teal-400">
+        <label className="flex items-center gap-3 rounded-2xl bg-paper-raised px-4 py-3.5 ring-1 ring-line/60 focus-within:ring-teal-400">
           <Search className="size-4 flex-none text-ink-faint" />
           <input
             type="search"
@@ -137,26 +132,20 @@ function Peptides() {
           />
         </label>
 
-        <Button variant={favoritesOnly ? "secondary" : "outline"} aria-pressed={favoritesOnly} onClick={() => setFavoritesOnly(v => !v)}><Bookmark /> Favorites {saved.length}</Button>
-        <div
-          className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4"
-          role="list"
-          aria-label="Filter by category"
-        >
+        <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5" role="list" aria-label="Filter by category">
+          <button
+            type="button"
+            aria-pressed={favoritesOnly}
+            onClick={() => setFavoritesOnly((v) => !v)}
+            className={chip(favoritesOnly)}
+          >
+            <Bookmark className="mr-1 inline size-3.5" />
+            Favorites {saved.length}
+          </button>
           {["All", ...CATEGORIES].map((c) => (
-            <Button
-              key={c}
-              type="button"
-              onClick={() => setCategory(c)}
-              aria-pressed={category === c}
-              className={
-                category === c
-                  ? "pressable flex-none rounded-full border border-teal-400 bg-teal-tint px-3.5 py-2 font-mono text-xs font-medium text-teal-700"
-                  : "pressable flex-none rounded-full border border-line bg-paper-raised px-3.5 py-2 font-mono text-xs font-medium text-ink-faint hover:border-teal-300"
-              }
-            >
+            <button key={c} type="button" onClick={() => setCategory(c)} aria-pressed={category === c} className={chip(category === c)}>
               {c}
-            </Button>
+            </button>
           ))}
         </div>
 
@@ -165,64 +154,42 @@ function Peptides() {
             No peptides match that. Try a shorter word, or pick All.
           </p>
         ) : (
-          <section aria-label="Peptide cards" className="space-y-2.5">
+          <section aria-label="Peptide cards" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {shown.map((c) => (
               <PeptideCardView key={c.code} card={c} />
             ))}
           </section>
         )}
 
-        <LegalNote />
+        <DisclaimerLine />
       </div>
     </TabShell>
   );
 }
 
-function LegalNote() {
-  return (
-    <p className="rounded-2xl border border-line bg-paper-raised px-3.5 py-3 text-[11px] leading-snug text-ink-soft">
-      {DISCLAIMER}
-    </p>
-  );
+function chip(active: boolean) {
+  return active
+    ? "pressable flex-none rounded-full bg-teal-500 px-3.5 py-2 text-xs font-medium text-onfill"
+    : "pressable flex-none rounded-full bg-paper-raised px-3.5 py-2 text-xs font-medium text-ink-soft ring-1 ring-line/60";
 }
 
 function PeptideCardView({ card }: { card: PeptideCard }) {
-  const {saved,toggle} = useSaved();
-  const peptide = PEPTIDES.find(p => p.code === card.code);
+  const { saved, toggle } = useSaved();
+  const peptide = PEPTIDES.find((p) => p.code === card.code);
+  if (!peptide) return null;
+  const on = saved.includes(card.code);
   return (
-    <article className="rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm">
-      <div className="flex items-start justify-between gap-2">
-        <Link
-          to="/peptide/$code"
-          params={{ code: card.code }}
-          className="min-w-0 rounded-lg transition-colors hover:text-teal-700"
-        >
-          <span className="block text-sm font-bold text-ink">{card.name}</span>
-          <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-faint">
-            {card.category}
-          </span>
-        </Link>
-        <Button variant="ghost" size="icon" aria-label={`${saved.includes(card.code) ? "Unsave" : "Save"} ${card.name}`} aria-pressed={saved.includes(card.code)} onClick={() => toggle(card.code)}><Bookmark className={saved.includes(card.code) ? "fill-primary text-primary" : "text-ink-faint"} /></Button>
-      </div>
-
-      {peptide && <StatusPill status={peptide.legalStatus} className="mt-3" />}
-      <p className="mt-2 text-sm leading-snug text-ink-soft">{card.whatItIs}</p>
-
-      <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-teal-700">
-        How it may help
-      </p>
-      <ul className="mt-1 space-y-1">
-        {card.helps.map((h) => (
-          <li key={h} className="flex items-start gap-2 text-sm leading-snug text-ink">
-            <span className="mt-1.5 size-1 flex-none rounded-full bg-teal-700" aria-hidden="true" />
-            {h}
-          </li>
-        ))}
-      </ul>
-
-      <Button asChild variant="outline" className="mt-4 w-full"><Link to="/peptide/$code" params={{code:card.code}}>Read full profile</Link></Button>
-    </article>
+    <div className="relative">
+      <Card peptide={peptide} line={card.whatItIs} />
+      <button
+        type="button"
+        aria-label={`${on ? "Unsave" : "Save"} ${card.name}`}
+        aria-pressed={on}
+        onClick={() => toggle(card.code)}
+        className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full bg-paper/70 backdrop-blur transition-transform active:scale-90"
+      >
+        <Bookmark className={on ? "size-4 fill-teal-400 text-teal-400" : "size-4 text-ink"} />
+      </button>
+    </div>
   );
 }
-
-

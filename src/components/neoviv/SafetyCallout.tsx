@@ -8,7 +8,7 @@ import { DropIcon } from "./DropIcon";
 export function SafetyCallout({ notes }: { notes: string[] }) {
   return (
     <section className="rounded-2xl border border-amber-line bg-amber-tint p-4">
-      <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-amber-ink">
+      <h2 className="flex items-center gap-2 text-xs font-semibold text-amber-ink">
         <TriangleAlert className="size-4" />
         Safety &amp; legal notes
       </h2>
