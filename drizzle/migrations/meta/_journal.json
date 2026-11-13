@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794587730572,
+      "tag": "0000_personal_tracker",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794587747762,
+      "tag": "0001_tracker_photo_policies",
+      "breakpoints": true
+    }
+  ]
+}
