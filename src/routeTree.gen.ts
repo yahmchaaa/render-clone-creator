@@ -15,15 +15,14 @@ import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as InfusionsRouteImport } from './routes/infusions'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as PeptidesRouteImport } from './routes/peptides'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as WhatsInsideRouteImport } from './routes/whats-inside'
 import { Route as ApiDroppyRouteImport } from './routes/api/droppy'
-import { Route as CheckoutReturnRouteImport } from './routes/checkout/return'
 import { Route as LibraryIndexRouteImport } from './routes/library.index'
 import { Route as LibraryCategoryRouteImport } from './routes/library.$category'
 import { Route as PeptideCodeRouteImport } from './routes/peptide.$code'
-import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -55,6 +54,11 @@ const MembershipRoute = MembershipRouteImport.update({
   path: '/membership',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PeptidesRoute = PeptidesRouteImport.update({
+  id: '/peptides',
+  path: '/peptides',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -75,11 +79,6 @@ const ApiDroppyRoute = ApiDroppyRouteImport.update({
   path: '/api/droppy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
-  id: '/checkout/return',
-  path: '/checkout/return',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LibraryIndexRoute = LibraryIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -95,12 +94,6 @@ const PeptideCodeRoute = PeptideCodeRouteImport.update({
   path: '/peptide/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicPaymentsWebhookRoute =
-  ApiPublicPaymentsWebhookRouteImport.update({
-    id: '/api/public/payments/webhook',
-    path: '/api/public/payments/webhook',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -109,15 +102,14 @@ export interface FileRoutesByFullPath {
   '/infusions': typeof InfusionsRoute
   '/library': typeof LibraryRouteWithChildren
   '/membership': typeof MembershipRoute
+  '/peptides': typeof PeptidesRoute
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
   '/whats-inside': typeof WhatsInsideRoute
   '/api/droppy': typeof ApiDroppyRoute
-  '/checkout/return': typeof CheckoutReturnRoute
   '/library/$category': typeof LibraryCategoryRoute
   '/peptide/$code': typeof PeptideCodeRoute
   '/library/': typeof LibraryIndexRoute
-  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -125,15 +117,14 @@ export interface FileRoutesByTo {
   '/glossary': typeof GlossaryRoute
   '/infusions': typeof InfusionsRoute
   '/membership': typeof MembershipRoute
+  '/peptides': typeof PeptidesRoute
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
   '/whats-inside': typeof WhatsInsideRoute
   '/api/droppy': typeof ApiDroppyRoute
-  '/checkout/return': typeof CheckoutReturnRoute
   '/library/$category': typeof LibraryCategoryRoute
   '/peptide/$code': typeof PeptideCodeRoute
   '/library': typeof LibraryIndexRoute
-  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -143,15 +134,14 @@ export interface FileRoutesById {
   '/infusions': typeof InfusionsRoute
   '/library': typeof LibraryRouteWithChildren
   '/membership': typeof MembershipRoute
+  '/peptides': typeof PeptidesRoute
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
   '/whats-inside': typeof WhatsInsideRoute
   '/api/droppy': typeof ApiDroppyRoute
-  '/checkout/return': typeof CheckoutReturnRoute
   '/library/$category': typeof LibraryCategoryRoute
   '/peptide/$code': typeof PeptideCodeRoute
   '/library/': typeof LibraryIndexRoute
-  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -162,15 +152,14 @@ export interface FileRouteTypes {
     | '/infusions'
     | '/library'
     | '/membership'
+    | '/peptides'
     | '/privacy'
     | '/saved'
     | '/whats-inside'
     | '/api/droppy'
-    | '/checkout/return'
     | '/library/$category'
     | '/peptide/$code'
     | '/library/'
-    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -178,15 +167,14 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/infusions'
     | '/membership'
+    | '/peptides'
     | '/privacy'
     | '/saved'
     | '/whats-inside'
     | '/api/droppy'
-    | '/checkout/return'
     | '/library/$category'
     | '/peptide/$code'
     | '/library'
-    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -195,15 +183,14 @@ export interface FileRouteTypes {
     | '/infusions'
     | '/library'
     | '/membership'
+    | '/peptides'
     | '/privacy'
     | '/saved'
     | '/whats-inside'
     | '/api/droppy'
-    | '/checkout/return'
     | '/library/$category'
     | '/peptide/$code'
     | '/library/'
-    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -213,13 +200,12 @@ export interface RootRouteChildren {
   InfusionsRoute: typeof InfusionsRoute
   LibraryRoute: typeof LibraryRouteWithChildren
   MembershipRoute: typeof MembershipRoute
+  PeptidesRoute: typeof PeptidesRoute
   PrivacyRoute: typeof PrivacyRoute
   SavedRoute: typeof SavedRoute
   WhatsInsideRoute: typeof WhatsInsideRoute
   ApiDroppyRoute: typeof ApiDroppyRoute
-  CheckoutReturnRoute: typeof CheckoutReturnRoute
   PeptideCodeRoute: typeof PeptideCodeRoute
-  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -266,6 +252,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MembershipRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/peptides': {
+      id: '/peptides'
+      path: '/peptides'
+      fullPath: '/peptides'
+      preLoaderRoute: typeof PeptidesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -294,13 +287,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiDroppyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/checkout/return': {
-      id: '/checkout/return'
-      path: '/checkout/return'
-      fullPath: '/checkout/return'
-      preLoaderRoute: typeof CheckoutReturnRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/library/': {
       id: '/library/'
       path: '/'
@@ -320,13 +306,6 @@ declare module '@tanstack/react-router' {
       path: '/peptide/$code'
       fullPath: '/peptide/$code'
       preLoaderRoute: typeof PeptideCodeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/public/payments/webhook': {
-      id: '/api/public/payments/webhook'
-      path: '/api/public/payments/webhook'
-      fullPath: '/api/public/payments/webhook'
-      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -352,13 +331,12 @@ const rootRouteChildren: RootRouteChildren = {
   InfusionsRoute: InfusionsRoute,
   LibraryRoute: LibraryRouteWithChildren,
   MembershipRoute: MembershipRoute,
+  PeptidesRoute: PeptidesRoute,
   PrivacyRoute: PrivacyRoute,
   SavedRoute: SavedRoute,
   WhatsInsideRoute: WhatsInsideRoute,
   ApiDroppyRoute: ApiDroppyRoute,
-  CheckoutReturnRoute: CheckoutReturnRoute,
   PeptideCodeRoute: PeptideCodeRoute,
-  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

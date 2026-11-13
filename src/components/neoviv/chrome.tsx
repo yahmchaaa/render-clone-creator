@@ -1,5 +1,5 @@
 import { Link, useRouter } from "@tanstack/react-router";
-import { BookA, Bookmark, ChevronLeft, House, LibraryBig } from "lucide-react";
+import { BookA, Bookmark, ChevronLeft, FlaskConical, House, LibraryBig } from "lucide-react";
 import type { ReactNode } from "react";
 import { DropIcon } from "./DropIcon";
 import { cn } from "@/lib/utils";
@@ -22,6 +22,7 @@ export function Wordmark({ className }: { className?: string }) {
 
 const TABS = [
   { to: "/", label: "Home", icon: House, exact: true },
+  { to: "/peptides", label: "Peptides", icon: FlaskConical, exact: false },
   { to: "/library", label: "Library", icon: LibraryBig, exact: false },
   { to: "/glossary", label: "Glossary", icon: BookA, exact: false },
   { to: "/saved", label: "Saved", icon: Bookmark, exact: false },
@@ -33,7 +34,7 @@ export function TabBar() {
       aria-label="Primary"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper-raised/95 backdrop-blur"
     >
-      <div className="mx-auto grid w-full max-w-md grid-cols-4 px-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2">
+      <div className="mx-auto grid w-full max-w-md grid-cols-5 px-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2">
         {TABS.map(({ to, label, icon: Icon, exact }) => (
           <Link
             key={to}

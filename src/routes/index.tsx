@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, Search, Sparkles } from "lucide-react";
+import { ChevronRight, FlaskConical, Search, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
 import { DailyDrop } from "@/components/neoviv/DailyDrop";
@@ -102,6 +102,20 @@ function Home() {
                 </Link>
               ))}
             </div>
+
+            <Link
+              to="/peptides"
+              className="pressable flex items-center gap-3 rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm transition-colors hover:border-teal-400"
+            >
+              <FlaskConical className="size-5 flex-none text-teal-700" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold text-ink">Every peptide, one screen</span>
+                <span className="block truncate text-xs text-ink-faint">
+                  What it is &amp; how it may help, all {PEPTIDES.length} of them
+                </span>
+              </span>
+              <ChevronRight className="size-4 flex-none text-teal-700" />
+            </Link>
 
             <Link
               to="/whats-inside"
