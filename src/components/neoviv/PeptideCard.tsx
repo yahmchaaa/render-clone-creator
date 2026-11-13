@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { Peptide } from "@/lib/data";
-import { categoryImage } from "@/lib/visuals";
+import { peptideImage } from "@/lib/visuals";
 import { cn } from "@/lib/utils";
 import { StatusPill } from "./StatusPill";
 
@@ -31,7 +31,7 @@ export function PeptideCard({
       )}
     >
       <img
-        src={categoryImage(peptide.category)}
+        src={peptideImage(peptide)}
         alt=""
         loading="lazy"
         width={960}

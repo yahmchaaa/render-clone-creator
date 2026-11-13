@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import type { Peptide } from "@/lib/data";
-import { categoryImage } from "@/lib/visuals";
+import { peptideImage } from "@/lib/visuals";
 import { StatusPill } from "./StatusPill";
 
 /** Compact peptide row with thumbnail, used in lists. */
@@ -14,7 +14,7 @@ export function PeptideRow({ peptide, index = 0 }: { peptide: Peptide; index?: n
       className="pressable animate-rise flex items-center gap-3 rounded-[18px] bg-paper-raised p-2.5 pr-4 shadow-[0_6px_20px_-12px_rgb(0_0_0/0.6)] ring-1 ring-line/60"
     >
       <img
-        src={categoryImage(peptide.category)}
+        src={peptideImage(peptide)}
         alt=""
         loading="lazy"
         width={96}

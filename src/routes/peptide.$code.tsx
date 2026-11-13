@@ -3,7 +3,7 @@ import { Bookmark, BookmarkCheck } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import { DetailShell } from "@/components/neoviv/chrome";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { categoryImage, recordView } from "@/lib/visuals";
+import { peptideImage, recordView } from "@/lib/visuals";
 import { SafetyCallout } from "@/components/neoviv/SafetyCallout";
 import { StatusPill } from "@/components/neoviv/StatusPill";
 import { SAFETY_BANNER_TEXT, getPeptide } from "@/lib/data";
@@ -140,8 +140,8 @@ function PeptideDetail() {
     >
       <div className="space-y-6">
         <img
-          src={categoryImage(peptide.category)}
-          alt={`${peptide.category} illustration`}
+          src={peptideImage(peptide)}
+          alt={`${peptide.name} vial`}
           width={960}
           height={600}
           className="animate-rise h-52 w-full rounded-[20px] object-cover ring-1 ring-line/60"

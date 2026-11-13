@@ -1,14 +1,19 @@
 import { useSyncExternalStore } from "react";
 import { categorySlug } from "./data";
 
-const images = import.meta.glob("../assets/categories/*.webp", {
+const images = import.meta.glob("../assets/vials/*.webp", {
   eager: true,
   import: "default",
 }) as Record<string, string>;
 
-/** Category hero illustration; peptides use their category's image. */
+/** Category tile: a group-of-vials photo. */
 export function categoryImage(category: string): string | undefined {
-  return images[`../assets/categories/${categorySlug(category)}.webp`];
+  return images[`../assets/vials/group-${categorySlug(category)}.webp`];
+}
+
+/** Per-peptide vial photo keyed by catalog code; falls back to the category shot. */
+export function peptideImage(peptide: { code: string; category: string }): string | undefined {
+  return images[`../assets/vials/${peptide.code.toLowerCase()}.webp`] ?? categoryImage(peptide.category);
 }
 
 /* Recently viewed profiles (device-local, max 8). */
