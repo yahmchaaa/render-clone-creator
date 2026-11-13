@@ -19,20 +19,15 @@ import {
 import { useMemo, useState } from "react";
 import { DetailShell, Eyebrow, LoadMore } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
-import { InfusionOffer } from "@/components/neoviv/InfusionOffer";
-import { MemberGate } from "@/components/neoviv/MemberGate";
 import { usePaged } from "@/hooks/use-paged";
 import {
   DRIP_GUIDES,
   INFUSION_PILLARS,
   INFUSION_SAFETY_NOTE,
-  INFUSION_STEPS,
   INFUSION_TYPE_CATEGORIES,
   INFUSION_TYPES,
-  NEOVIV_URL,
   type InfusionType,
 } from "@/lib/data";
-import { BILLING_LIVE, useMembership } from "@/lib/membership";
 import { cn } from "@/lib/utils";
 import { dripPhoto } from "@/lib/drip-photos";
 import { vialPhoto } from "@/lib/vial-photos";
@@ -86,7 +81,6 @@ function matchesDripQuery(d: InfusionType, q: string): boolean {
 }
 
 function Infusions() {
-  const membership = useMembership();
   const [openGuide, setOpenGuide] = useState<string | null>(null);
   const [dripFilter, setDripFilter] = useState<string>("All");
   const [dripQuery, setDripQuery] = useState("");
@@ -389,35 +383,6 @@ function Infusions() {
           {compareSlugs.length > 0 && <div className="h-16" aria-hidden="true" />}
         </section>
 
-        <section aria-labelledby="how-it-works" className="space-y-2.5">
-          <Eyebrow>
-            <span id="how-it-works">How a NeoViv visit works</span>
-          </Eyebrow>
-          <ol className="space-y-2.5">
-            {INFUSION_STEPS.map((s, i) => {
-              const Icon = STEP_ICONS[i] ?? DropIcon;
-              return (
-                <li
-                  key={s.title}
-                  className="flex items-start gap-3 rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm"
-                >
-                  <span className="flex size-9 flex-none items-center justify-center rounded-lg bg-teal-tint">
-                    <Icon className="size-4 text-teal-700" />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-bold text-ink">
-                      {i + 1}. {s.title}
-                    </span>
-                    <span className="mt-0.5 block text-sm leading-snug text-ink-soft">
-                      {s.detail}
-                    </span>
-                  </span>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
         <section aria-labelledby="drip-guides" className="space-y-2.5">
           <Eyebrow>
             <span id="drip-guides">Drip deep-dives</span>
@@ -468,40 +433,6 @@ function Infusions() {
             })}
           </div>
         </section>
-
-        {/* Deals tier, the only thing membership ever gates. The guide
-            itself (library, profiles, drip menu, deep-dives) stays free. */}
-        {!BILLING_LIVE || membership.isMember ? (
-          <InfusionOffer />
-        ) : membership.status === "loading" ? (
-          <div className="h-44 animate-pulse rounded-2xl bg-muted" aria-hidden="true" />
-        ) : (
-          <MemberGate
-            title="Drip deals are a member perk"
-            blurb="Members get 30% off their first NeoViv infusion, member-only drip pricing, and the Drop newsletter."
-          />
-        )}
-
-        <div className="space-y-3 rounded-2xl border border-teal-300/60 bg-teal-tint p-4">
-          <div className="flex items-center gap-1.5 font-display text-lg font-bold tracking-tight text-ink">
-            <DropIcon className="h-4 w-3" />
-            IV therapy, brought to your door.
-          </div>
-          <p className="text-sm leading-snug text-ink-soft">
-            NeoViv nurses deliver private IV hydration to homes, hotels, gyms, and events across
-            South Florida, from Miami to Palm Beach. Explore treatments and book your first visit on
-            the NeoViv site.
-          </p>
-          <a
-            href={NEOVIV_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500"
-          >
-            Visit neoviv.app
-            <ArrowUpRight className="size-4" />
-          </a>
-        </div>
 
         <p className="text-center font-mono text-[11px] leading-relaxed tracking-wide text-ink-faint">
           {INFUSION_SAFETY_NOTE}
@@ -679,7 +610,7 @@ function CompareSheet({
         </div>
 
         <p className="border-t border-line px-4 py-3 text-center font-mono text-[10px] leading-relaxed tracking-wide text-ink-faint">
-          Educational, not medical advice, a NeoViv nurse helps you pick at booking.
+          Educational reference only. Not medical advice or a treatment recommendation.
         </p>
       </div>
     </div>

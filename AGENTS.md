@@ -9,7 +9,6 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-## Tracker architecture
-- Store personal tracker records as individually versioned rows in `tracker_entries`, scoped by authenticated owner with RLS; this avoids whole-account JSON overwrites.
-- Use local-calendar schedule calculations with stable occurrence keys; inventory only subtracts compatible units and never converts IU or mL into mass.
-- Keep progress photos in a private owner-folder storage bucket and display short-lived signed URLs; health records must never be public.
+## Reference architecture
+- Keep the existing catalog as the single source of peptide identity; supplemental profile facts are keyed by catalog code and explicitly label unavailable evidence.
+- Reuse the existing owner-scoped infusion history in one optional My Tracker tab; the unused tracker storage is reserved, not populated by the app.

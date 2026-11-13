@@ -1,7 +1,8 @@
 # neoviv roadmap
 
-- [ ] Personal tracker: protocols, Today, dose calendar/site rotation, inventory, progress/photos, reminders and compliance settings; retain reference screens; no payments or publishing.
-- [ ] Apply corrections: all tracker features free; no website restyling/logo import, IV booking, website promotion or SMS links.
+- [x] Information-first update: library-led Home, detailed profiles, searchable/filterable favorites; retain all peptides and infusions.
+- [x] Optional My Tracker tab: retain only already-built infusion history; skip unbuilt tracking features.
+- [x] All features free; remove paid messaging and all booking, website promotion and SMS actions; add educational Settings disclaimer; do not publish.
 
 - [x] App Store publish prep (icons, splash, privacy, account deletion) — re-verify before submit
 - [x] Backend persistence from BACKEND_HANDOFF.md:
@@ -13,7 +14,7 @@
 - [x] Daily facts email newsletter: SKIPPED per user (Sep 16). Daily Drop stays in-app only.
 - [x] Member dashboard on /membership: saved profiles, membership status, infusion history log
 - [x] Real sign-in verified: email/password + Google enabled in Cloud auth
-- [x] Peptides screen (/peptides): 40 cards from data.ts, search + category filter, FDA disclaimer top and bottom, Book a consultation button, reachable from bottom nav and Home
-- [ ] Stripe billing: SKIPPED per user (Nov 13), membership stays Early Access free. When resuming: seamless Stripe (US seller), $4.99/mo with 3-day trial + $99.99 lifetime products, checkout fn, webhook, flip BILLING_LIVE, gate Droppy server-side.
+- [x] Peptides screen (/peptides): 40 cards from data.ts, search/category/favorites filters, educational disclaimer, full-profile links; no consultation actions
+- [x] Payments canceled: every feature free, no plans or paywalls.
 - [ ] Droppy rate limiting before public launch
 - Note: app is live on TestFlight, published changes reach the build directly

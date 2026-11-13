@@ -6,6 +6,9 @@ import { SafetyBanner } from "@/components/neoviv/SafetyBanner";
 import { SafetyCallout } from "@/components/neoviv/SafetyCallout";
 import { StatusPill } from "@/components/neoviv/StatusPill";
 import { getPeptide } from "@/lib/data";
+import { profileFacts } from "@/lib/profile-facts";
+import { EDUCATIONAL_DISCLAIMER } from "@/lib/education";
+import { Button } from "@/components/ui/button";
 import { useSaved } from "@/lib/saved";
 
 export const Route = createFileRoute("/peptide/$code")({
@@ -67,11 +70,12 @@ function PeptideDetail() {
     );
   }
 
+  const facts = profileFacts(peptide);
   return (
     <DetailShell
       label={peptide.category}
       action={
-        <button
+        <Button
           type="button"
           onClick={() => toggle(peptide.code)}
           aria-label={isSaved ? "Remove from saved" : "Save this profile"}
@@ -81,7 +85,7 @@ function PeptideDetail() {
           <span key={String(isSaved)} className="animate-pop flex">
             {isSaved ? <BookmarkCheck className="size-5" /> : <Bookmark className="size-5" />}
           </span>
-        </button>
+        </Button>
       }
     >
       <div className="space-y-6">
@@ -109,9 +113,11 @@ function PeptideDetail() {
           <p className="text-sm leading-relaxed text-ink-soft">{peptide.whatItIs}</p>
         </section>
 
+        <section className="space-y-2" aria-labelledby="mechanism"><Eyebrow><span id="mechanism">How it works</span></Eyebrow><p className="text-sm leading-relaxed text-ink-soft">{facts.mechanism}</p></section>
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2"><div className="space-y-2"><Eyebrow>Half-life</Eyebrow><p className="text-sm leading-relaxed text-ink-soft">{facts.halfLife}</p></div><div className="space-y-2"><Eyebrow>Regulatory status</Eyebrow><p className="text-sm leading-relaxed text-ink-soft">{facts.regulatory}</p></div></section>
         <section aria-labelledby="researched-for" className="space-y-2">
           <Eyebrow>
-            <span id="researched-for">Commonly researched for</span>
+            <span id="researched-for">Potential benefits / researched uses</span>
           </Eyebrow>
           <ul className="space-y-2">
             {peptide.commonlyResearchedFor.map((item) => (
@@ -125,12 +131,15 @@ function PeptideDetail() {
 
         <section aria-labelledby="research-says" className="space-y-2">
           <Eyebrow>
-            <span id="research-says">What the research says</span>
+            <span id="research-says">Research status and evidence</span>
           </Eyebrow>
           <p className="text-sm leading-relaxed text-ink-soft">{peptide.researchSummary}</p>
         </section>
 
-        <SafetyCallout notes={peptide.safetyNotes} />
+        <section className="space-y-2"><Eyebrow>Reported side effects</Eyebrow><ul className="list-disc space-y-2 pl-4 text-sm leading-relaxed text-ink-soft">{facts.sideEffects.map(effect => <li key={effect}>{effect}</li>)}</ul></section>
+        <section className="space-y-2"><Eyebrow>Considerations</Eyebrow><SafetyCallout notes={peptide.safetyNotes} /></section>
+        {facts.source && <a href={facts.source} target="_blank" rel="noopener noreferrer" className="text-sm text-teal-400 underline">FDA prescribing information</a>}
+        <p className="text-xs leading-relaxed text-ink-faint">{EDUCATIONAL_DISCLAIMER}</p>
 
         {peptide.relatedTerms.length > 0 && (
           <section aria-labelledby="related-terms" className="space-y-2.5">

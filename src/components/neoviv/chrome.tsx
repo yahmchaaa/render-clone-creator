@@ -1,7 +1,8 @@
 import { Link, useRouter } from "@tanstack/react-router";
-import { BookA, Bookmark, ChevronLeft, FlaskConical, House, LibraryBig } from "lucide-react";
+import { Bookmark, ChevronLeft, FlaskConical, House, LibraryBig, Settings, Activity } from "lucide-react";
 import type { ReactNode } from "react";
 import { DropIcon } from "./DropIcon";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function Wordmark({ className }: { className?: string }) {
@@ -10,7 +11,7 @@ export function Wordmark({ className }: { className?: string }) {
       to="/"
       aria-label="neoviv: home"
       className={cn(
-        "flex items-center gap-1.5 font-display text-lg font-bold tracking-tight text-ink",
+        "flex items-center gap-1.5 font-display text-lg font-bold tracking-normal text-ink",
         className,
       )}
     >
@@ -22,10 +23,9 @@ export function Wordmark({ className }: { className?: string }) {
 
 const TABS = [
   { to: "/", label: "Home", icon: House, exact: true },
-  { to: "/peptides", label: "Peptides", icon: FlaskConical, exact: false },
-  { to: "/library", label: "Library", icon: LibraryBig, exact: false },
-  { to: "/glossary", label: "Glossary", icon: BookA, exact: false },
-  { to: "/saved", label: "Saved", icon: Bookmark, exact: false },
+  { to: "/peptides", label: "Library", icon: LibraryBig, exact: false },
+  { to: "/saved", label: "Favorites", icon: Bookmark, exact: false },
+  { to: "/my-tracker", label: "My Tracker", icon: Activity, exact: false },
 ] as const;
 
 export function TabBar() {
@@ -34,7 +34,7 @@ export function TabBar() {
       aria-label="Primary"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper-raised/95 backdrop-blur"
     >
-      <div className="mx-auto grid w-full max-w-md grid-cols-5 px-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2">
+      <div className="mx-auto grid w-full max-w-md grid-cols-4 px-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2">
         {TABS.map(({ to, label, icon: Icon, exact }) => (
           <Link
             key={to}
@@ -60,12 +60,7 @@ export function TabShell({ children, eyebrow }: { children: ReactNode; eyebrow?:
         <div className="flex items-center justify-between px-5 py-3">
           <Wordmark />
           <span className="flex items-center gap-2">
-            <Link
-              to="/membership"
-              className="rounded-full border border-coral-line bg-coral-tint px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-coral-700 transition-colors hover:border-coral-500"
-            >
-              plus
-            </Link>
+            <Button asChild variant="ghost" size="icon"><Link to="/membership" aria-label="Settings"><Settings className="size-4" /></Link></Button>
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
               {eyebrow ?? "Field guide"}
             </span>

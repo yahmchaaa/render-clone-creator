@@ -89,7 +89,7 @@ function SavedSummary() {
   );
 }
 
-function InfusionHistory() {
+export function InfusionHistory() {
   const { visits, loading, add, remove } = useInfusionVisits();
   const [open, setOpen] = useState(false);
   const [slug, setSlug] = useState(INFUSION_TYPES[0]?.slug ?? "");

@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CalendarCheck, FlaskConical, Search } from "lucide-react";
+import { Bookmark, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { TabShell } from "@/components/neoviv/chrome";
-import { CATEGORIES, NEOVIV_URL, PEPTIDES } from "@/lib/data";
+import { CATEGORIES, PEPTIDES } from "@/lib/data";
 
-const DISCLAIMER =
-  "For educational purposes only. Not medical advice. Availability and treatment are determined by a licensed provider after consultation. These statements have not been evaluated by the FDA.";
+import { EDUCATIONAL_DISCLAIMER as DISCLAIMER } from "@/lib/education";
+import { useSaved } from "@/lib/saved";
+import { Button } from "@/components/ui/button";
+import { StatusPill } from "@/components/neoviv/StatusPill";
 
 /** Card copy dictated for specific peptides; everything else is derived
  * from the same profile content the app already shows. */
@@ -72,7 +74,7 @@ export const Route = createFileRoute("/peptides")({
       {
         name: "description",
         content:
-          "Every peptide in the neoviv guide on one screen: what it is, how it may help, and where to book a consultation. Educational reference only, not medical advice.",
+          "Every peptide in the neoviv guide on one screen: what it is, how it may help, research, safety and regulatory status. Educational reference only, not medical advice.",
       },
       { property: "og:title", content: "Peptides: neoviv" },
       {
@@ -89,12 +91,15 @@ export const Route = createFileRoute("/peptides")({
 
 function Peptides() {
   const [query, setQuery] = useState("");
+  const { saved } = useSaved();
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [category, setCategory] = useState<string>("All");
 
   const q = query.trim().toLowerCase();
   const shown = useMemo(
     () =>
       CARDS.filter((c) => {
+        if (favoritesOnly && !saved.includes(c.code)) return false;
         if (category !== "All" && c.category !== category) return false;
         if (!q) return true;
         return (
@@ -105,7 +110,7 @@ function Peptides() {
           c.helps.some((h) => h.toLowerCase().includes(q))
         );
       }),
-    [q, category],
+    [q, category, favoritesOnly, saved],
   );
 
   return (
@@ -114,8 +119,7 @@ function Peptides() {
         <header className="space-y-1">
           <h1 className="font-display text-2xl font-bold tracking-tight text-ink">Peptides</h1>
           <p className="text-sm leading-snug text-ink-soft">
-            {CARDS.length} profiles, one card each: what it is, how it may help, and where to talk
-            to a provider.
+            {CARDS.length} profiles. What we know, what is still being studied, and what to consider.
           </p>
         </header>
 
@@ -133,16 +137,16 @@ function Peptides() {
           />
         </label>
 
+        <Button variant={favoritesOnly ? "secondary" : "outline"} aria-pressed={favoritesOnly} onClick={() => setFavoritesOnly(v => !v)}><Bookmark /> Favorites {saved.length}</Button>
         <div
           className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4"
           role="list"
           aria-label="Filter by category"
         >
           {["All", ...CATEGORIES].map((c) => (
-            <button
+            <Button
               key={c}
               type="button"
-              role="listitem"
               onClick={() => setCategory(c)}
               aria-pressed={category === c}
               className={
@@ -152,7 +156,7 @@ function Peptides() {
               }
             >
               {c}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -183,6 +187,8 @@ function LegalNote() {
 }
 
 function PeptideCardView({ card }: { card: PeptideCard }) {
+  const {saved,toggle} = useSaved();
+  const peptide = PEPTIDES.find(p => p.code === card.code);
   return (
     <article className="rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm">
       <div className="flex items-start justify-between gap-2">
@@ -196,11 +202,10 @@ function PeptideCardView({ card }: { card: PeptideCard }) {
             {card.category}
           </span>
         </Link>
-        <span className="flex-none rounded-full border border-line px-2 py-0.5 font-mono text-[10px] text-ink-faint">
-          {card.code}
-        </span>
+        <Button variant="ghost" size="icon" aria-label={`${saved.includes(card.code) ? "Unsave" : "Save"} ${card.name}`} aria-pressed={saved.includes(card.code)} onClick={() => toggle(card.code)}><Bookmark className={saved.includes(card.code) ? "fill-primary text-primary" : "text-ink-faint"} /></Button>
       </div>
 
+      {peptide && <StatusPill status={peptide.legalStatus} className="mt-3" />}
       <p className="mt-2 text-sm leading-snug text-ink-soft">{card.whatItIs}</p>
 
       <p className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-teal-700">
@@ -215,15 +220,7 @@ function PeptideCardView({ card }: { card: PeptideCard }) {
         ))}
       </ul>
 
-      <a
-        href={NEOVIV_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="pressable mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-3 py-2.5 text-xs font-semibold text-onfill transition-colors hover:bg-teal-500"
-      >
-        <CalendarCheck className="size-3.5" />
-        Book a consultation
-      </a>
+      <Button asChild variant="outline" className="mt-4 w-full"><Link to="/peptide/$code" params={{code:card.code}}>Read full profile</Link></Button>
     </article>
   );
 }

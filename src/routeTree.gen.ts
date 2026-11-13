@@ -15,6 +15,7 @@ import { Route as GlossaryRouteImport } from './routes/glossary'
 import { Route as InfusionsRouteImport } from './routes/infusions'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as MyTrackerRouteImport } from './routes/my-tracker'
 import { Route as PeptidesRouteImport } from './routes/peptides'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SavedRouteImport } from './routes/saved'
@@ -52,6 +53,11 @@ const LibraryRoute = LibraryRouteImport.update({
 const MembershipRoute = MembershipRouteImport.update({
   id: '/membership',
   path: '/membership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyTrackerRoute = MyTrackerRouteImport.update({
+  id: '/my-tracker',
+  path: '/my-tracker',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PeptidesRoute = PeptidesRouteImport.update({
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/infusions': typeof InfusionsRoute
   '/library': typeof LibraryRouteWithChildren
   '/membership': typeof MembershipRoute
+  '/my-tracker': typeof MyTrackerRoute
   '/peptides': typeof PeptidesRoute
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/glossary': typeof GlossaryRoute
   '/infusions': typeof InfusionsRoute
   '/membership': typeof MembershipRoute
+  '/my-tracker': typeof MyTrackerRoute
   '/peptides': typeof PeptidesRoute
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/infusions': typeof InfusionsRoute
   '/library': typeof LibraryRouteWithChildren
   '/membership': typeof MembershipRoute
+  '/my-tracker': typeof MyTrackerRoute
   '/peptides': typeof PeptidesRoute
   '/privacy': typeof PrivacyRoute
   '/saved': typeof SavedRoute
@@ -152,6 +161,7 @@ export interface FileRouteTypes {
     | '/infusions'
     | '/library'
     | '/membership'
+    | '/my-tracker'
     | '/peptides'
     | '/privacy'
     | '/saved'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/infusions'
     | '/membership'
+    | '/my-tracker'
     | '/peptides'
     | '/privacy'
     | '/saved'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/infusions'
     | '/library'
     | '/membership'
+    | '/my-tracker'
     | '/peptides'
     | '/privacy'
     | '/saved'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   InfusionsRoute: typeof InfusionsRoute
   LibraryRoute: typeof LibraryRouteWithChildren
   MembershipRoute: typeof MembershipRoute
+  MyTrackerRoute: typeof MyTrackerRoute
   PeptidesRoute: typeof PeptidesRoute
   PrivacyRoute: typeof PrivacyRoute
   SavedRoute: typeof SavedRoute
@@ -250,6 +263,13 @@ declare module '@tanstack/react-router' {
       path: '/membership'
       fullPath: '/membership'
       preLoaderRoute: typeof MembershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-tracker': {
+      id: '/my-tracker'
+      path: '/my-tracker'
+      fullPath: '/my-tracker'
+      preLoaderRoute: typeof MyTrackerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/peptides': {
@@ -331,6 +351,7 @@ const rootRouteChildren: RootRouteChildren = {
   InfusionsRoute: InfusionsRoute,
   LibraryRoute: LibraryRouteWithChildren,
   MembershipRoute: MembershipRoute,
+  MyTrackerRoute: MyTrackerRoute,
   PeptidesRoute: PeptidesRoute,
   PrivacyRoute: PrivacyRoute,
   SavedRoute: SavedRoute,

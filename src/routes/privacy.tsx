@@ -1,22 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
-import { NEOVIV_URL, SUPPORT_EMAIL } from "@/lib/data";
+import { SUPPORT_EMAIL } from "@/lib/data";
 
-const LAST_UPDATED = "August 24, 2026";
+const LAST_UPDATED = "November 13, 2026";
 
 const SECTIONS: { heading: string; body: string[] }[] = [
   {
     heading: "What neoviv is",
     body: [
-      "neoviv is an educational field guide to peptides and IV infusions, published by NeoViv. It is a reference app, it does not provide medical advice, diagnosis, or treatment, and it never asks you to enter health information.",
+      "neoviv is an educational field guide to peptides and IV infusions, published by NeoViv. It is a reference app, it does not provide medical advice, diagnosis, or treatment, with optional, user-entered infusion history.",
     ],
   },
   {
     heading: "What we collect",
     body: [
       "Account email and password (if you create an account), used only to sign you in. You can also sign in with Google; we receive your name and email from Google and nothing else.",
-      "Membership status: once paid membership launches, we store your subscription state (trial, active, canceled) so the app knows which deals to show you. Payment details are handled by our payments provider and never touch our servers.",
-      "Saved profiles: your bookmarked peptides live in your device's local storage only. They are never uploaded to us.",
+      "All features are free. We do not collect payment details or require a subscription.",
+      "Saved profiles are stored locally and synced to your account when signed in. Optional infusion history stores the drip, date, location and notes you choose to enter, accessible only to your account.",
       "Droppy conversations: messages you send to Droppy are processed by our AI provider to generate an answer. Don't share personal or health details with Droppy; conversations aren't used to build a profile about you.",
     ],
   },
@@ -24,20 +24,20 @@ const SECTIONS: { heading: string; body: string[] }[] = [
     heading: "What we never do",
     body: [
       "We don't sell your data, share it with advertisers, or run third-party ad tracking.",
-      "We don't collect health records, symptoms, or medical history, the app has nowhere to enter them, by design.",
+      "Optional infusion history can contain health-related information. Only enter details you are comfortable storing; you can delete individual history entries.",
       "We don't send marketing email unless you explicitly join the Drop newsletter.",
     ],
   },
   {
     heading: "Third-party services",
     body: [
-      "We rely on a small number of processors to run the app: cloud hosting and authentication (to keep your account working), an AI provider (to power Droppy), and, once billing launches, a payments provider for membership checkout. Each processes only what's needed to provide its service.",
+      "We rely on a small number of processors to run the app: cloud hosting and authentication (to keep your account working), an AI provider (to power Droppy), with no payments provider used by the app. Each processes only what's needed to provide its service.",
     ],
   },
   {
     heading: "Deleting your account and data",
     body: [
-      "You can delete your account at any time, right in the app: open the Membership screen, scroll to Account, and tap Delete account. This permanently removes your sign-in and membership record.",
+      "You can delete your account at any time, right in the app: open the Settings screen, scroll to Account, and tap Delete account. This permanently removes your sign-in and account-linked records. Local favorites remain on your device until cleared.",
       `Prefer email? Write to ${SUPPORT_EMAIL} from your account address and we'll delete it for you.`,
     ],
   },
@@ -50,7 +50,7 @@ const SECTIONS: { heading: string; body: string[] }[] = [
   {
     heading: "Contact",
     body: [
-      `Questions about privacy or your data: ${SUPPORT_EMAIL}. For IV therapy services and bookings, see ${NEOVIV_URL}.`,
+      `Questions about privacy or your data: ${SUPPORT_EMAIL}.`,
     ],
   },
 ];

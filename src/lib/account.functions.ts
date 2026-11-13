@@ -11,6 +11,8 @@ export const deleteAccount = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { error: recordsError } = await supabaseAdmin.from("tracker_entries").delete().eq("user_id", context.userId);
+    if (recordsError) throw new Error("Couldn't remove your records. Your account has not been deleted.");
     const { error } = await supabaseAdmin.auth.admin.deleteUser(context.userId);
     if (error) {
       throw new Error("Couldn't delete your account: try again in a moment.");

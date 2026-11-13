@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, FlaskConical, Search, Sparkles } from "lucide-react";
+import { ChevronRight, FlaskConical, Search, BookOpen } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
 import { DailyDrop } from "@/components/neoviv/DailyDrop";
@@ -9,6 +9,7 @@ import { SafetyBanner } from "@/components/neoviv/SafetyBanner";
 import { StatusPill } from "@/components/neoviv/StatusPill";
 import { CATEGORIES, GLOSSARY, PEPTIDES, categorySlug, getFeatured } from "@/lib/data";
 import insideHero from "@/assets/whats-inside-hero.jpg.asset.json";
+import { EDUCATIONAL_DISCLAIMER } from "@/lib/education";
 import { vialPhoto } from "@/lib/vial-photos";
 
 const HOME_VIALS = [
@@ -66,7 +67,7 @@ function Home() {
   return (
     <TabShell>
       <div className="space-y-5">
-        <h1 className="sr-only">neoviv: a plain-language field guide for peptides and infusions</h1>
+        <header className="space-y-2 py-3"><p className="text-xs font-semibold text-teal-400">Your peptide field guide</p><h1 className="font-display text-3xl font-bold text-ink">A little more clarity.</h1><p className="text-sm text-ink-soft">Peptides, research and infusions. In plain English.</p></header>
         <SafetyBanner />
 
         <label className="flex items-center gap-2.5 rounded-xl border border-line bg-paper-raised px-3.5 py-3 shadow-sm focus-within:border-teal-400">
@@ -168,22 +169,13 @@ function Home() {
               </div>
             </section>
 
-            <Link
-              to="/membership"
-              className="flex items-center gap-3 rounded-2xl border border-coral-line bg-coral-tint p-3.5 shadow-sm transition-colors hover:border-coral-500"
-            >
-              <Sparkles className="size-5 flex-none text-coral-700" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-ink">Go limitless</span>
-                <span className="block truncate text-xs text-ink-faint">
-                  Every profile &amp; drip guide · try 3 days free
-                </span>
-              </span>
-              <ChevronRight className="size-4 flex-none text-coral-700" />
-            </Link>
-
+            <div className="grid grid-cols-2 gap-3">
+              <Link to="/saved" className="rounded-2xl border border-line bg-paper-raised p-4 text-sm font-semibold text-ink"><BookOpen className="mb-3 size-5 text-teal-400" />Your favorites</Link>
+              <Link to="/glossary" search={{ term: undefined }} className="rounded-2xl border border-line bg-paper-raised p-4 text-sm font-semibold text-ink"><Search className="mb-3 size-5 text-coral-700" />Glossary</Link>
+            </div>
             <DailyDrop />
             <InfusionPromo />
+            <p className="text-xs leading-relaxed text-ink-faint">{EDUCATIONAL_DISCLAIMER}</p>
           </>
         )}
       </div>

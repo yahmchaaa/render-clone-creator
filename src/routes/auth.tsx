@@ -8,6 +8,7 @@ import { DropIcon } from "@/components/neoviv/DropIcon";
 import { lovable } from "@/integrations/lovable/index";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
+import { EDUCATIONAL_DISCLAIMER } from "@/lib/education";
 
 interface AuthSearch {
   next?: string | undefined;
@@ -26,13 +27,13 @@ export const Route = createFileRoute("/auth")({
       {
         name: "description",
         content:
-          "Sign in to neoviv to start your 3-day free trial and unlock the full peptide field guide.",
+          "Sign in to save favorites and keep your optional infusion history across devices. All features are free.",
       },
       { property: "og:title", content: "Sign in: neoviv" },
       {
         property: "og:description",
         content:
-          "Sign in to neoviv to start your 3-day free trial and unlock the full peptide field guide.",
+          "Sign in to save favorites and keep your optional infusion history across devices. All features are free.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -111,8 +112,9 @@ function AuthPage() {
             {mode === "signin" ? "Welcome back" : "Create your account"}
           </h1>
           <p className="text-sm leading-snug text-ink-soft">
-            One account for your membership trial, saved profiles, and Droppy.
+            Save your favorites and optional infusion history. Everything is free.
           </p>
+          <p className="text-xs leading-relaxed text-ink-faint">{EDUCATIONAL_DISCLAIMER}</p>
         </header>
 
         {confirmSent ? (
