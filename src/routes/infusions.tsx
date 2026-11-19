@@ -20,7 +20,6 @@ import { useMemo, useState } from "react";
 import { DetailShell, Eyebrow, LoadMore } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
 import { InfusionOffer } from "@/components/neoviv/InfusionOffer";
-import { MemberGate } from "@/components/neoviv/MemberGate";
 import { usePaged } from "@/hooks/use-paged";
 import {
   DRIP_GUIDES,
@@ -32,7 +31,6 @@ import {
   NEOVIV_URL,
   type InfusionType,
 } from "@/lib/data";
-import { BILLING_LIVE, useMembership } from "@/lib/membership";
 import { cn } from "@/lib/utils";
 import { dripPhoto } from "@/lib/drip-photos";
 import { vialPhoto } from "@/lib/vial-photos";
@@ -86,7 +84,6 @@ function matchesDripQuery(d: InfusionType, q: string): boolean {
 }
 
 function Infusions() {
-  const membership = useMembership();
   const [openGuide, setOpenGuide] = useState<string | null>(null);
   const [dripFilter, setDripFilter] = useState<string>("All");
   const [dripQuery, setDripQuery] = useState("");
@@ -469,18 +466,7 @@ function Infusions() {
           </div>
         </section>
 
-        {/* Deals tier, the only thing membership ever gates. The guide
-            itself (library, profiles, drip menu, deep-dives) stays free. */}
-        {!BILLING_LIVE || membership.isMember ? (
-          <InfusionOffer />
-        ) : membership.status === "loading" ? (
-          <div className="h-44 animate-pulse rounded-2xl bg-muted" aria-hidden="true" />
-        ) : (
-          <MemberGate
-            title="Drip deals are a member perk"
-            blurb="Members get 30% off their first NeoViv infusion, member-only drip pricing, and the Drop newsletter."
-          />
-        )}
+        <InfusionOffer />
 
         <div className="space-y-3 rounded-2xl border border-teal-300/60 bg-teal-tint p-4">
           <div className="flex items-center gap-1.5 font-display text-lg font-bold tracking-tight text-ink">
