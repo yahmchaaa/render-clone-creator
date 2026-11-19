@@ -1,9 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
+import { TabShell } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
-import { PeptideRow } from "@/components/neoviv/PeptideRow";
+import { PeptideCard } from "@/components/neoviv/PeptideCard";
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
 import { PEPTIDES } from "@/lib/data";
 import { useSaved } from "@/lib/saved";
+import { useAuth } from "@/lib/auth";
+import { SignInPrompt } from "@/components/neoviv/SignInPrompt";
 
 export const Route = createFileRoute("/saved")({
   head: () => ({
@@ -24,30 +27,34 @@ export const Route = createFileRoute("/saved")({
 
 function Saved() {
   const { saved } = useSaved();
+  const { user, loading } = useAuth();
   const peptides = PEPTIDES.filter((p) => saved.includes(p.code));
 
   return (
-    <TabShell eyebrow="Saved">
+    <TabShell eyebrow="Favorites">
       <div className="space-y-5">
         <div className="space-y-1">
-          <Eyebrow>Bookmarks</Eyebrow>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">Saved</h1>
+          <h1 className="font-display text-[28px] font-semibold text-ink">Favorites</h1>
+          <p className="text-sm text-ink-faint">Profiles you've saved</p>
         </div>
 
-        {peptides.length === 0 ? (
-          <div className="flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line bg-paper-raised px-6 py-16 text-center shadow-sm">
+        {!loading && !user ? (
+          <SignInPrompt title="Save your favorites" body="Create a free account to bookmark peptides and see them on any device." next="/saved" />
+        ) : peptides.length === 0 ? (
+          <div className="flex flex-col items-center gap-4 rounded-2xl bg-paper-raised px-6 py-16 text-center ring-1 ring-line/60">
             <DropIcon className="h-9 w-7" />
             <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
               Nothing saved yet, tap the bookmark on any peptide profile to add it here.
             </p>
           </div>
         ) : (
-          <div className="space-y-2.5">
-            {peptides.map((p, i) => (
-              <PeptideRow key={p.code} peptide={p} index={i} />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {peptides.map((p) => (
+              <PeptideCard key={p.code} peptide={p} />
             ))}
           </div>
         )}
+        <DisclaimerLine />
       </div>
     </TabShell>
   );

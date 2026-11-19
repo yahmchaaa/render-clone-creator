@@ -3,11 +3,11 @@ import { cn } from "@/lib/utils";
 
 const VARIANTS: Record<LegalStatus, { label: string; className: string }> = {
   RUO: {
-    label: "RUO",
+    label: "Research only",
     className: "border-amber-line bg-amber-tint text-amber-ink",
   },
   "FDA-Approved": {
-    label: "FDA-Approved",
+    label: "FDA-approved",
     className: "border-mint-line bg-mint-tint text-mint-ink",
   },
   "Not Reviewed": {
@@ -22,7 +22,7 @@ export function StatusPill({ status, className }: { status: LegalStatus; classNa
   return (
     <span
       className={cn(
-        "flex-none rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wide whitespace-nowrap",
+        "flex-none rounded-full border px-2 py-0.5 text-[10px] font-semibold whitespace-nowrap",
         v.className,
         className,
       )}

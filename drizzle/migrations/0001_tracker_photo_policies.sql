@@ -1,0 +1,3 @@
+CREATE POLICY "Owners view progress photos" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'tracker-photos' AND (storage.foldername(name))[1] = (SELECT auth.uid()::text));
+CREATE POLICY "Owners upload progress photos" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'tracker-photos' AND (storage.foldername(name))[1] = (SELECT auth.uid()::text));
+CREATE POLICY "Owners delete progress photos" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'tracker-photos' AND (storage.foldername(name))[1] = (SELECT auth.uid()::text));

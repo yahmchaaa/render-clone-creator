@@ -1,23 +1,13 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, Search, Sparkles } from "lucide-react";
-import { useMemo, useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useAuth, WELCOMED_KEY } from "@/lib/auth";
+import { ChevronRight, Search } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
-import { InfusionPromo } from "@/components/neoviv/InfusionPromo";
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
+import { PeptideCard } from "@/components/neoviv/PeptideCard";
 import { PeptideRow } from "@/components/neoviv/PeptideRow";
-import { SafetyBanner } from "@/components/neoviv/SafetyBanner";
-import { StatusPill } from "@/components/neoviv/StatusPill";
 import { CATEGORIES, GLOSSARY, PEPTIDES, categorySlug, getFeatured } from "@/lib/data";
-import insideHero from "@/assets/whats-inside-hero.jpg.asset.json";
-import { vialPhoto } from "@/lib/vial-photos";
-
-const HOME_VIALS = [
-  "vita-complex",
-  "glutathione",
-  "mineral-blend",
-  "methylcobalamin",
-  "alpha-lipoic-acid",
-  "myers-premix",
-] as const;
+import { categoryImage, useRecent } from "@/lib/visuals";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,9 +32,23 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const navigate = useNavigate();
+  const { user, loading } = useAuth();
+  // First launch: show the welcome screen (sign up, log in or browse as guest).
+  useEffect(() => {
+    if (!loading && !user && !window.localStorage.getItem(WELCOMED_KEY)) {
+      void navigate({ to: "/welcome", replace: true });
+    }
+  }, [loading, user, navigate]);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
   const searching = q.length > 0;
+  const recent = useRecent()
+    .map((c) => PEPTIDES.find((p) => p.code === c))
+    .filter((p): p is (typeof PEPTIDES)[number] => !!p);
+  const name = (user?.user_metadata?.["full_name"] as string | undefined)?.split(" ")[0];
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
   const results = useMemo(() => {
     if (!searching) return null;
@@ -64,114 +68,104 @@ function Home() {
 
   return (
     <TabShell>
-      <div className="space-y-5">
-        <h1 className="sr-only">neoviv: a plain-language field guide for peptides and infusions</h1>
-        <SafetyBanner />
-
-        <label className="flex items-center gap-2.5 rounded-xl border border-line bg-paper-raised px-3.5 py-3 shadow-sm focus-within:border-teal-400">
-          <Search className="size-4 flex-none text-ink-faint" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search peptides, terms, categories…"
-            aria-label="Search peptides, terms, categories"
-            className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
-          />
-        </label>
+      <div className="space-y-8">
+        <header className="space-y-4">
+          <div className="space-y-1">
+            <p className="text-sm text-ink-faint" suppressHydrationWarning>
+              {greeting}
+              {name ? `, ${name}` : ""}
+            </p>
+            <h1 className="font-display text-[28px] font-semibold leading-tight text-ink">
+              What are you curious about?
+            </h1>
+          </div>
+          <label className="flex items-center gap-3 rounded-2xl bg-paper-raised px-4 py-3.5 ring-1 ring-line/60 transition-shadow focus-within:ring-teal-400">
+            <Search className="size-4 flex-none text-ink-faint" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search peptides, terms, categories"
+              aria-label="Search peptides, terms, categories"
+              className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
+            />
+          </label>
+          <DisclaimerLine />
+        </header>
 
         {results ? (
           <SearchResults results={results} />
         ) : (
           <>
-            <div
-              className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4"
-              role="list"
-              aria-label="Categories"
-            >
-              {CATEGORIES.map((c) => (
-                <Link
-                  key={c}
-                  to="/library/$category"
-                  params={{ category: categorySlug(c) }}
-                  role="listitem"
-                  className="pressable flex-none rounded-full border border-teal-300/60 bg-teal-tint px-3.5 py-2 font-mono text-xs font-medium text-teal-700 hover:border-teal-400"
-                >
-                  {c}
-                </Link>
-              ))}
-            </div>
-
-            <Link
-              to="/whats-inside"
-              className="pressable block overflow-hidden rounded-2xl border border-line bg-paper-raised shadow-sm transition-colors hover:border-teal-400"
-            >
-              <img
-                src={insideHero.url}
-                alt="Compounded vials and an IV bag on a clinic tray"
-                loading="lazy"
-                className="h-36 w-full object-cover"
-              />
-              <div className="space-y-2.5 p-3.5">
-                <span className="flex items-center gap-3">
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-bold text-ink">
-                      What&apos;s actually in the bag
-                    </span>
-                    <span className="block text-xs text-ink-faint">
-                      Real pharmacy kits, vials &amp; concentrations
-                    </span>
-                  </span>
-                  <ChevronRight className="size-4 flex-none text-teal-700" />
-                </span>
-                <span className="flex items-center gap-2">
-                  {HOME_VIALS.map((slug) => {
-                    const src = vialPhoto(slug);
-                    if (!src) return null;
-                    return (
-                      <img
-                        key={slug}
-                        src={src}
-                        alt=""
-                        loading="lazy"
-                        className="size-11 flex-none rounded-lg bg-paper-sunk object-contain p-0.5"
-                      />
-                    );
-                  })}
-                </span>
-              </div>
-            </Link>
-
             <section aria-labelledby="featured-heading" className="space-y-3">
-              <Eyebrow>
-                <span id="featured-heading">Frequently looked up</span>
-              </Eyebrow>
-              <div className="space-y-2.5">
-                {getFeatured().map((p, i) => (
-                  <PeptideRow key={p.code} peptide={p} index={i} />
+              <SectionTitle id="featured-heading" title="Featured" to="/peptides" />
+              <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2">
+                {getFeatured().map((p) => (
+                  <PeptideCard key={p.code} peptide={p} size="lg" className="w-[78%] flex-none snap-start" />
                 ))}
               </div>
             </section>
 
-            <Link
-              to="/membership"
-              className="flex items-center gap-3 rounded-2xl border border-coral-line bg-coral-tint p-3.5 shadow-sm transition-colors hover:border-coral-500"
-            >
-              <Sparkles className="size-5 flex-none text-coral-700" />
-              <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-ink">Go limitless</span>
-                <span className="block truncate text-xs text-ink-faint">
-                  Every profile &amp; drip guide · try 3 days free
-                </span>
-              </span>
-              <ChevronRight className="size-4 flex-none text-coral-700" />
-            </Link>
+            <section aria-labelledby="cat-heading" className="space-y-3">
+              <SectionTitle id="cat-heading" title="Categories" />
+              <div className="grid grid-cols-2 gap-3">
+                {CATEGORIES.map((c) => (
+                  <Link
+                    key={c}
+                    to="/library/$category"
+                    params={{ category: categorySlug(c) }}
+                    className="pressable relative block h-28 overflow-hidden rounded-[20px] ring-1 ring-line/60"
+                  >
+                    <img
+                      src={categoryImage(c)}
+                      alt=""
+                      loading="lazy"
+                      width={960}
+                      height={600}
+                      className="absolute inset-0 size-full object-cover"
+                    />
+                    <span className="absolute inset-0 bg-gradient-to-t from-paper/90 via-paper/30 to-transparent" />
+                    <span className="absolute inset-x-3 bottom-2.5 text-sm font-semibold leading-tight text-ink">
+                      {c}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
 
-            <InfusionPromo />
+            {recent.length > 0 && (
+              <section aria-labelledby="recent-heading" className="space-y-3">
+                <SectionTitle id="recent-heading" title="Recently viewed" />
+                <div className="space-y-2.5">
+                  {recent.slice(0, 5).map((p, i) => (
+                    <PeptideRow key={p.code} peptide={p} index={i} />
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <nav aria-label="More" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
+              <Link to="/infusions" className="hover:text-teal-400">Infusions</Link>
+              <Link to="/whats-inside" className="hover:text-teal-400">What&apos;s inside</Link>
+              <Link to="/glossary" search={{ term: undefined }} className="hover:text-teal-400">Glossary</Link>
+            </nav>
           </>
         )}
       </div>
     </TabShell>
+  );
+}
+
+function SectionTitle({ id, title, to }: { id: string; title: string; to?: "/peptides" }) {
+  return (
+    <div className="flex items-center justify-between">
+      <h2 id={id} className="font-display text-lg font-semibold text-ink">{title}</h2>
+      {to && (
+        <Link to={to} className="flex items-center text-sm text-teal-400">
+          See all <ChevronRight className="size-4" />
+        </Link>
+      )}
+    </div>
   );
 }
 

@@ -36,8 +36,7 @@ export const Route = createFileRoute("/api/droppy")({
         }
 
         const lovableApiKey = process.env["LOVABLE_API_KEY"];
-        if (!lovableApiKey) {
-          return Response.json(
+        if (!lovableApiKey) {          return Response.json(
             { error: "Droppy isn't configured yet (missing AI key)." },
             { status: 500 },
           );

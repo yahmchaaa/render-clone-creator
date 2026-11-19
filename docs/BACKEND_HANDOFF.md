@@ -141,8 +141,18 @@ Notes for whoever writes the webhook: there is **no INSERT/UPDATE policy** — w
 service-role only, by design. `UNIQUE (user_id)` makes
 `upsert(..., { onConflict: 'user_id' })` the right write shape.
 
-There is no `user_roles` table, no `profiles` table, no saved-items table, and no content
-tables. All content is static TypeScript.
+Since Sep 15, 2026 there are also `public.profiles` (id → auth.users, display_name,
+timestamps, updated_at trigger; owner SELECT/INSERT/UPDATE policies) and
+`public.saved_peptides` (PK `(user_id, code)`; owner SELECT/INSERT/DELETE policies).
+`subscriptions` additionally allows an authenticated user to INSERT their own row so a
+membership record exists before Stripe is wired; UPDATE remains service-role only.
+
+Both rows are created client-side on sign-in by `useAccountBootstrap()` in `src/lib/account.ts`
+(ignoreDuplicates upserts). Bookmarks: `useSaved()` in `src/lib/saved.ts` now treats
+`saved_peptides` as the source of truth when signed in, keeps localStorage as an offline
+mirror for signed-out users, and migrates local codes up on first sign-in.
+
+There is no `user_roles` table and no content tables. All content is static TypeScript.
 
 ---
 
