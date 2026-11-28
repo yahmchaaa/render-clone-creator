@@ -5,6 +5,7 @@ import { TabShell } from "@/components/neoviv/chrome";
 import { CATEGORIES, PEPTIDES } from "@/lib/data";
 import { useSaved } from "@/lib/saved";
 import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
+import { MeetDroppy } from "@/components/neoviv/MeetDroppy";
 import { PeptideCard as Card } from "@/components/neoviv/PeptideCard";
 
 /** Card copy dictated for specific peptides; everything else is derived
@@ -166,7 +167,7 @@ function Peptides() {
           </section>
         )}
 
-        <DisclaimerLine />
+        <div className="mx-auto max-w-2xl"><MeetDroppy compact /></div>
       </div>
     </TabShell>
   );

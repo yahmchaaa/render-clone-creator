@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { Wordmark } from "@/components/neoviv/chrome";
 import { useAuth, WELCOMED_KEY } from "@/lib/auth";
 import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
+import { MeetDroppy } from "@/components/neoviv/MeetDroppy";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/vials/group-longevity-and-cellular.webp";
 
@@ -103,6 +104,8 @@ function Welcome() {
             </div>
           </div>
         </section>
+
+        <div className="mx-auto mt-12 max-w-3xl md:mt-16"><MeetDroppy /></div>
 
         <section aria-labelledby="start-flow" className="mt-12 md:mt-16">
           <div className="mb-4 flex items-center gap-3">

@@ -20,6 +20,7 @@ import { useMemo, useState } from "react";
 import { DetailShell, Eyebrow, LoadMore } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
 import { BookingCard } from "@/components/neoviv/BookingCard";
+import { MeetDroppy } from "@/components/neoviv/MeetDroppy";
 import { usePaged } from "@/hooks/use-paged";
 import {
   DRIP_GUIDES,
@@ -464,6 +465,8 @@ function Infusions() {
             })}
           </div>
         </section>
+
+        <MeetDroppy compact />
 
         <BookingCard />
 

@@ -15,3 +15,5 @@
 - Auth state comes from the single shared store in src/lib/auth.ts (one listener, forced resolve after 1.5s); never call getSession per component, it stalled screens on "Loading account".
 - Account deletion server fn must delete every per-user table before the auth user; add new user tables to it.
 - Peptide art: one vial photo per peptide (src/assets/vials/<code lowercase>.webp) via peptideImage(); category tiles use group-<slug>.webp via categoryImage().
+
+- Meet Droppy explainer (src/components/neoviv/MeetDroppy.tsx) is code-drawn SVG + browser speechSynthesis started from a tap; why: no video file, works on iPhone Safari.
