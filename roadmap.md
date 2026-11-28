@@ -1,5 +1,9 @@
 # neoviv roadmap
 
+- [x] Replace Droppy narration with tap-start recorded audio and supplied caption timings; clean up playback on navigation/backgrounding.
+- [x] Bound peptide grids with pagination, keep images lazy/async, and remove mobile backdrop compositing overhead.
+- [x] Verify audio, pagination, filters and layouts at 390px; report physical iPhone Safari verification limits.
+
 - [x] Information-first update: library-led Home, detailed profiles, searchable/filterable favorites; retain all peptides and infusions.
 - [x] Optional My Tracker tab: retain only already-built infusion history; skip unbuilt tracking features.
 - [x] All features free; remove paid messaging and SMS actions; keep only the user-approved low-key booking card; add educational Settings disclaimer; do not publish.

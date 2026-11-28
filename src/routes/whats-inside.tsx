@@ -96,6 +96,8 @@ function WhatsInside() {
           <img
             src={heroAsset.url}
             alt="Glass medical vials beside an IV bag on a dark surface"
+            loading="lazy"
+            decoding="async"
             width={1200}
             height={800}
             className="aspect-[3/2] w-full rounded-[26px] border border-line/60 object-cover shadow-glass"
@@ -226,6 +228,7 @@ function KitCard({ kit, open, onToggle }: { kit: IvKit; open: boolean; onToggle:
             width={56}
             height={56}
             loading="lazy"
+            decoding="async"
             className="mt-0.5 size-14 shrink-0 rounded-lg bg-muted object-contain p-1"
           />
         ) : (
@@ -319,6 +322,7 @@ function IngredientCard({
             width={56}
             height={56}
             loading="lazy"
+            decoding="async"
             className="mt-0.5 size-14 shrink-0 rounded-lg bg-muted object-contain p-1"
           />
         )}

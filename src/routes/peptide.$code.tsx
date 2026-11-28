@@ -24,6 +24,10 @@ export const Route = createFileRoute("/peptide/$code")({
             content: "This peptide profile doesn't exist in the neoviv guide.",
           },
           { name: "robots", content: "noindex" },
+          { property: "og:title", content: "Profile not found: neoviv" },
+          { property: "og:description", content: "This peptide profile doesn't exist in the neoviv guide." },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary" },
         ],
       };
     }
@@ -143,6 +147,8 @@ function PeptideDetail() {
         <img
           src={peptideImage(peptide)}
           alt={`${peptide.name} vial`}
+          loading="lazy"
+          decoding="async"
           width={960}
           height={600}
           className="animate-rise h-56 w-full rounded-[26px] border border-line/60 object-cover shadow-glass md:h-80"

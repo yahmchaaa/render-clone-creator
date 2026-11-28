@@ -36,6 +36,7 @@ export function PeptideCard({
           src={peptideImage(peptide)}
           alt=""
           loading="lazy"
+          decoding="async"
           width={960}
           height={600}
           className={cn(

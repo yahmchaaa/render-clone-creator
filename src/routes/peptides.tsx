@@ -7,6 +7,8 @@ import { useSaved } from "@/lib/saved";
 import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
 import { MeetDroppy } from "@/components/neoviv/MeetDroppy";
 import { PeptideCard as Card } from "@/components/neoviv/PeptideCard";
+import { Pagination } from "@/components/neoviv/Pagination";
+import { usePageWindow } from "@/hooks/use-page-window";
 
 /** Card copy dictated for specific peptides; everything else is derived
  * from the same profile content the app already shows. */
@@ -86,7 +88,7 @@ export const Route = createFileRoute("/peptides")({
 
 function Peptides() {
   const [query, setQuery] = useState("");
-  const { saved } = useSaved();
+  const { saved, toggle } = useSaved();
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [category, setCategory] = useState<string>("All");
 
@@ -107,6 +109,7 @@ function Peptides() {
       }),
     [q, category, favoritesOnly, saved],
   );
+  const { visible, page, pages, start, setPage } = usePageWindow(shown, `${q}|${category}|${favoritesOnly}|${saved.join(",")}`);
 
   return (
     <TabShell eyebrow="Library">
@@ -153,7 +156,7 @@ function Peptides() {
           </div>
         </div>
 
-        <p aria-live="polite" className="text-xs text-ink-faint">Showing {shown.length} {shown.length === 1 ? "profile" : "profiles"}</p>
+        <p aria-live="polite" className="text-xs text-ink-faint">Showing {shown.length ? `${start + 1}–${start + visible.length} of ${shown.length}` : "0"} {shown.length === 1 ? "profile" : "profiles"}</p>
 
         {shown.length === 0 ? (
           <p className="glass-subtle rounded-[20px] py-10 text-center text-sm text-ink-soft">
@@ -161,11 +164,13 @@ function Peptides() {
           </p>
         ) : (
           <section aria-label="Peptide cards" className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {shown.map((c) => (
-              <PeptideCardView key={c.code} card={c} />
+            {visible.map((c) => (
+              <PeptideCardView key={c.code} card={c} saved={saved.includes(c.code)} onToggle={toggle} />
             ))}
           </section>
         )}
+
+        <Pagination page={page} pages={pages} onChange={setPage} />
 
         <div className="mx-auto max-w-2xl"><MeetDroppy compact /></div>
       </div>
@@ -179,11 +184,9 @@ function chip(active: boolean) {
     : "pressable flex-none rounded-full border border-line bg-paper-raised/65 px-4 py-2.5 text-xs font-semibold text-ink-soft backdrop-blur-xl hover:border-teal-400/40 hover:text-teal-300";
 }
 
-function PeptideCardView({ card }: { card: PeptideCard }) {
-  const { saved, toggle } = useSaved();
+function PeptideCardView({ card, saved: on, onToggle }: { card: PeptideCard; saved: boolean; onToggle: (code: string) => void }) {
   const peptide = PEPTIDES.find((p) => p.code === card.code);
   if (!peptide) return null;
-  const on = saved.includes(card.code);
   return (
     <div className="relative">
       <Card peptide={peptide} line={card.whatItIs} />
@@ -191,7 +194,7 @@ function PeptideCardView({ card }: { card: PeptideCard }) {
         type="button"
         aria-label={`${on ? "Unsave" : "Save"} ${card.name}`}
         aria-pressed={on}
-        onClick={() => toggle(card.code)}
+        onClick={() => onToggle(card.code)}
         className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full border border-line/60 bg-paper/75 text-ink shadow-sm backdrop-blur-xl transition-all hover:border-teal-400/50 hover:text-teal-300 active:scale-90"
       >
         <Bookmark className={on ? "size-4 fill-teal-400 text-teal-400" : "size-4"} strokeWidth={1.8} />

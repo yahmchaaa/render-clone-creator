@@ -7,6 +7,8 @@ import { PEPTIDES } from "@/lib/data";
 import { useSaved } from "@/lib/saved";
 import { useAuth } from "@/lib/auth";
 import { SignInPrompt } from "@/components/neoviv/SignInPrompt";
+import { Pagination } from "@/components/neoviv/Pagination";
+import { usePageWindow } from "@/hooks/use-page-window";
 
 export const Route = createFileRoute("/saved")({
   head: () => ({
@@ -29,6 +31,7 @@ function Saved() {
   const { saved } = useSaved();
   const { user, loading } = useAuth();
   const peptides = PEPTIDES.filter((p) => saved.includes(p.code));
+  const { visible, page, pages, setPage } = usePageWindow(peptides, saved.join(","));
 
   return (
     <TabShell eyebrow="Favorites">
@@ -48,10 +51,13 @@ function Saved() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {peptides.map((p) => (
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {visible.map((p) => (
               <PeptideCard key={p.code} peptide={p} />
             ))}
+            </div>
+            <Pagination page={page} pages={pages} onChange={setPage} />
           </div>
         )}
         <DisclaimerLine />

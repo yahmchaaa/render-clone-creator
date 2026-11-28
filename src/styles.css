@@ -114,6 +114,7 @@
 
   --shadow-glass-value: 0 24px 70px -36px color-mix(in oklab, var(--scrim) 92%, transparent);
   --shadow-float-value: 0 20px 55px -18px color-mix(in oklab, var(--scrim) 88%, transparent);
+  --droppy-stage-background: radial-gradient(ellipse at 30% 20%, var(--teal-tint), var(--paper-raised) 55%, var(--paper));
 }
 
 @layer base {
@@ -288,6 +289,31 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+.droppy-stage {
+  background: var(--droppy-stage-background);
+}
+
+/* Touch Safari: avoid an offscreen compositing texture for every glass surface.
+   Cover shared utilities AND responsive/arbitrary Tailwind backdrop classes. */
+@media (max-width: 767px), (pointer: coarse) {
+  :root {
+    --shadow-glass-value: 0 6px 18px -12px var(--scrim);
+    --shadow-float-value: 0 8px 24px -14px var(--scrim);
+  }
+  html { scroll-behavior: auto; }
+  body { background-attachment: scroll; }
+  .glass-card, .glass-subtle, .premium-input, [class*="backdrop-blur"] {
+    backdrop-filter: none !important;
+  }
+  .glass-card, .glass-subtle, .premium-input {
+    background-color: var(--paper-raised);
+  }
+  header[class*="backdrop-blur"] { background-color: var(--paper); }
+  [class*="blur-3xl"] { display: none; }
+  .animate-bob { animation: none; }
+  .animate-page { animation: none; }
 }
 
 /* Droppy markdown bubbles (no typography plugin in this project) */

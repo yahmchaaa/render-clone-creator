@@ -17,6 +17,7 @@ export function PeptideRow({ peptide, index = 0 }: { peptide: Peptide; index?: n
         src={peptideImage(peptide)}
         alt=""
         loading="lazy"
+        decoding="async"
         width={96}
         height={96}
         className="size-14 flex-none rounded-2xl object-cover ring-1 ring-line/50 transition-transform duration-300 group-hover:scale-[1.03]"

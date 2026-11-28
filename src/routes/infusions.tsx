@@ -184,6 +184,7 @@ function Infusions() {
                   width={48}
                   height={48}
                   loading="lazy"
+                  decoding="async"
                   className="size-12 shrink-0 rounded-lg bg-paper-raised object-contain p-1"
                 />
               ) : null;
@@ -277,6 +278,7 @@ function Infusions() {
                             width={768}
                             height={512}
                             loading="lazy"
+                            decoding="async"
                             className="size-14 flex-none rounded-lg border border-line object-cover"
                           />
                         )}

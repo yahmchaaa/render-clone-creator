@@ -8,6 +8,8 @@ import { DailyDrop } from "./DailyDrop";
 import { INFUSION_TYPES, PEPTIDES } from "@/lib/data";
 import { useSaved } from "@/lib/saved";
 import { useInfusionVisits } from "@/lib/visits";
+import { Pagination } from "./Pagination";
+import { usePageWindow } from "@/hooks/use-page-window";
 
 function todayISO(): string {
   return new Date().toISOString().slice(0, 10);
@@ -91,6 +93,7 @@ function SavedSummary() {
 
 export function InfusionHistory() {
   const { visits, loading, add, remove } = useInfusionVisits();
+  const { visible, page, pages, setPage } = usePageWindow(visits, String(visits.length));
   const [open, setOpen] = useState(false);
   const [slug, setSlug] = useState(INFUSION_TYPES[0]?.slug ?? "");
   const [date, setDate] = useState(todayISO());
@@ -216,7 +219,7 @@ export function InfusionHistory() {
         </p>
       ) : (
         <ul className="space-y-2">
-          {visits.map((v) => (
+          {visible.map((v) => (
             <li
               key={v.id}
               className="flex items-start gap-2.5 rounded-xl border border-line bg-paper p-3"
@@ -256,6 +259,8 @@ export function InfusionHistory() {
           ))}
         </ul>
       )}
+
+      {!loading && <Pagination page={page} pages={pages} onChange={setPage} />}
 
       <p className="flex items-start gap-1.5 text-xs leading-relaxed text-ink-faint">
         <DropIcon className="mt-0.5 h-2.5 w-2 flex-none" />

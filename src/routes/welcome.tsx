@@ -90,6 +90,8 @@ function Welcome() {
               <img
                 src={heroImg}
                 alt="A curated set of research vials"
+                loading="lazy"
+                decoding="async"
                 width={960}
                 height={600}
                 className="aspect-[4/3] w-full rounded-[22px] object-cover"

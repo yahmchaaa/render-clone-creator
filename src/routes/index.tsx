@@ -8,6 +8,8 @@ import { PeptideCard } from "@/components/neoviv/PeptideCard";
 import { PeptideRow } from "@/components/neoviv/PeptideRow";
 import { CATEGORIES, GLOSSARY, PEPTIDES, categorySlug, getFeatured } from "@/lib/data";
 import { categoryImage, useRecent } from "@/lib/visuals";
+import { Pagination } from "@/components/neoviv/Pagination";
+import { usePageWindow } from "@/hooks/use-page-window";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -92,7 +94,7 @@ function Home() {
         </header>
 
         {results ? (
-          <SearchResults results={results} />
+          <SearchResults results={results} query={q} />
         ) : (
           <>
             <section aria-labelledby="featured-heading" className="space-y-4">
@@ -118,6 +120,7 @@ function Home() {
                       src={categoryImage(c)}
                       alt=""
                       loading="lazy"
+                      decoding="async"
                       width={960}
                       height={600}
                       className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -170,13 +173,16 @@ function SectionTitle({ id, title, to }: { id: string; title: string; to?: "/pep
 
 function SearchResults({
   results,
+  query,
 }: {
+  query: string;
   results: {
     peptides: typeof PEPTIDES;
     categories: readonly string[];
     terms: typeof GLOSSARY;
   };
 }) {
+  const { visible, page, pages, setPage } = usePageWindow(results.peptides, query);
   const empty = results.peptides.length === 0 && results.categories.length === 0 && results.terms.length === 0;
 
   if (empty) {
@@ -193,10 +199,11 @@ function SearchResults({
         <section className="space-y-3">
           <Eyebrow>Peptides</Eyebrow>
           <div className="grid gap-3 md:grid-cols-2">
-            {results.peptides.map((p, i) => (
+            {visible.map((p, i) => (
               <PeptideRow key={p.code} peptide={p} index={i} />
             ))}
           </div>
+          <Pagination page={page} pages={pages} onChange={setPage} />
         </section>
       )}
 

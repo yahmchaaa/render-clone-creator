@@ -16,5 +16,8 @@
 - Account deletion server fn must delete every per-user table before the auth user; add new user tables to it.
 - Peptide art: one vial photo per peptide (src/assets/vials/<code lowercase>.webp) via peptideImage(); category tiles use group-<slug>.webp via categoryImage().
 
-- Meet Droppy explainer (src/components/neoviv/MeetDroppy.tsx) is code-drawn SVG + browser speechSynthesis started from a tap; why: no video file, works on iPhone Safari.
+- Meet Droppy uses tap-start HTML audio from public assets; captions/scenes derive only from currentTime and supplied cue timings, without playback timers; why: reliable iOS playback and bounded rendering work.
+- Peptide collection and category lists use bounded 12-profile pages with lazy, async images; why: previous cards are unmounted to limit mobile memory rather than accumulating the entire catalog.
+- Library cards receive bookmark state/actions from one parent hook, never a per-card subscription; why: prevent duplicate cloud reads and listeners for each rendered profile.
+- On mobile/coarse-pointer devices, glass surfaces use opaque tokens without backdrop filters or fixed backgrounds; why: avoid Safari's costly offscreen compositing while retaining the desktop design.
 - Catalog = 40 core entries in data.ts + EXTENDED_PEPTIDES in src/lib/peptides-extended.ts; statuses FDA-Approved / Clinical / RUO / Not Reviewed (cosmetic, supplement, ex-US). Why: keeps one catalog shape and core codes stable.

@@ -1,163 +1,138 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { NEOVIV_URL } from "@/lib/data";
 import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
-
-type Scene = "hello" | "drip" | "peptide" | "provider" | "cta";
-const SCRIPT: { scene: Scene; text: string; ms: number }[] = [
-  { scene: "hello", text: "Hey, I'm Droppy! Let's talk drips and peptides.", ms: 4500 },
-  { scene: "drip", text: "An IV drip sends fluids, vitamins and minerals straight into your bloodstream, so your body can use them fast. People use them for hydration, energy and recovery.", ms: 13000 },
-  { scene: "peptide", text: "Peptides are short chains of amino acids, the building blocks of protein. Your body uses them as messengers for things like healing, skin and metabolism.", ms: 12500 },
-  { scene: "provider", text: "Everyone is different, so always talk to a licensed provider first.", ms: 6000 },
-  { scene: "cta", text: "Want to try a drip or peptide plan? Tap below to explore with Neoviv.", ms: 6500 },
-];
-const TOTAL = SCRIPT.reduce((s, x) => s + x.ms, 0);
-
-function pickVoice(): SpeechSynthesisVoice | undefined {
-  const voices = window.speechSynthesis?.getVoices() ?? [];
-  const en = voices.filter((v) => v.lang.toLowerCase().startsWith("en"));
-  const pref = ["Samantha", "Google US English", "Ava", "Allison", "Karen", "Jenny", "Aria"];
-  return en.find((v) => pref.some((p) => v.name.includes(p))) ?? en[0];
-}
+import { Button } from "@/components/ui/button";
+import { DROPPY_DURATION, droppyCueAt, type DroppyScene } from "@/lib/droppy-timeline";
 
 export function MeetDroppy({ compact = false }: { compact?: boolean }) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const mounted = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
-  const [idx, setIdx] = useState(0);
-  const [talking, setTalking] = useState(false);
   const [muted, setMuted] = useState(false);
   const [elapsed, setElapsed] = useState(0);
+  const [duration, setDuration] = useState(DROPPY_DURATION);
   const [done, setDone] = useState(false);
-  const run = useRef(0);
-  const mutedRef = useRef(false);
-  mutedRef.current = muted;
+  const [error, setError] = useState("");
 
-  const stopAll = useCallback(() => {
-    run.current++;
-    window.speechSynthesis?.cancel();
-    setTalking(false);
-  }, []);
-
-  useEffect(() => () => stopAll(), [stopAll]);
-
-  // Progress clock
   useEffect(() => {
-    if (!playing) return;
-    const offset = SCRIPT.slice(0, idx).reduce((s, x) => s + x.ms, 0);
-    const t0 = performance.now();
-    let raf = 0;
-    const tick = () => {
-      setElapsed(Math.min(offset + Math.min(performance.now() - t0, (SCRIPT[idx]?.ms ?? 0)), TOTAL));
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [playing, idx]);
-
-  const playFrom = useCallback((start: number) => {
-    const id = ++run.current;
-    const synth = typeof window !== "undefined" ? window.speechSynthesis : undefined;
-    const step = (i: number) => {
-      if (id !== run.current) return;
-      if (i >= SCRIPT.length) {
-        setPlaying(false); setTalking(false); setDone(true); setElapsed(TOTAL);
-        return;
-      }
-      setIdx(i);
-      const seg = SCRIPT[i]!;
-      const t0 = Date.now();
-      let spoken = false, timed = false;
-      const next = () => { if (spoken && timed) step(i + 1); };
-      // Minimum scene length keeps visuals in sync even without speech.
-      window.setTimeout(() => { timed = true; next(); }, mutedRef.current || !synth ? seg.ms : Math.min(seg.ms, 2500));
-      if (synth && !mutedRef.current) {
-        const u = new SpeechSynthesisUtterance(seg.text);
-        const v = pickVoice();
-        if (v) u.voice = v;
-        u.rate = 1.05; u.pitch = 1.25;
-        u.onstart = () => setTalking(true);
-        const finish = () => {
-          if (id !== run.current) return;
-          setTalking(false);
-          window.setTimeout(() => { spoken = true; next(); }, Math.max(300, 0));
-        };
-        u.onend = finish; u.onerror = finish;
-        // Safety net if a browser never fires onend
-        window.setTimeout(() => { if (!spoken && id === run.current) { spoken = true; setTalking(false); next(); } }, seg.ms + 8000);
-        synth.speak(u);
-        void t0;
-      } else {
-        setTalking(true);
-        window.setTimeout(() => { if (id === run.current) setTalking(false); }, seg.ms - 400);
-        spoken = true;
+    mounted.current = true;
+    const audio = audioRef.current;
+    const pause = () => audio?.pause();
+    const onVisibility = () => { if (document.hidden) pause(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", pause);
+    // Stop hidden players rather than retaining offscreen audio/animation work.
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry && !entry.isIntersecting) pause();
+    });
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => {
+      mounted.current = false;
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", pause);
+      if (audio) {
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.load();
       }
     };
-    step(start);
   }, []);
 
   const onPlay = () => {
-    if (playing) { stopAll(); setPlaying(false); return; }
-    const start = done ? 0 : idx;
-    setDone(false); setStarted(true); setPlaying(true);
-    window.speechSynthesis?.cancel();
-    playFrom(start);
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.paused) { audio.pause(); return; }
+    if (audio.ended) { audio.currentTime = 0; setElapsed(0); }
+    setError("");
+    setStarted(true);
+    setDone(false);
+    // Call play directly in the tap handler; no async fetch/timer before iOS activation.
+    void audio.play().catch(() => {
+      if (mounted.current) {
+        setPlaying(false);
+        setError("Audio couldn't start. Tap play to try again.");
+      }
+    });
   };
 
   const toggleMute = () => {
-    const m = !muted;
-    setMuted(m);
-    mutedRef.current = m;
-    if (playing) { stopAll(); setPlaying(true); playFrom(idx); }
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.muted = !audio.muted;
+    setMuted(audio.muted);
   };
 
-  const seg = SCRIPT[idx] ?? SCRIPT[0]!;
-  const pct = (elapsed / TOTAL) * 100;
+  const cue = droppyCueAt(elapsed);
+  const scene = cue?.scene ?? "hello";
+  const talking = playing && Boolean(cue && elapsed >= cue.start && elapsed < cue.end);
+  const pct = Math.min(100, (elapsed / duration) * 100);
 
   return (
-    <section aria-labelledby={compact ? undefined : "meet-droppy"} aria-label={compact ? "Meet Droppy video" : undefined} className="space-y-4">
+    <section ref={sectionRef} data-playing={playing} className="droppy-player space-y-4" aria-labelledby={compact ? undefined : "meet-droppy"} aria-label={compact ? "Meet Droppy video" : undefined}>
       <style>{DROPPY_CSS}</style>
+      <audio
+        ref={audioRef}
+        src="/droppy_voice.mp3"
+        preload="none"
+        muted={muted}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onTimeUpdate={(e) => setElapsed(e.currentTarget.currentTime)}
+        onDurationChange={(e) => {
+          const value = e.currentTarget.duration;
+          if (Number.isFinite(value) && value > 0) setDuration(value);
+        }}
+        onEnded={() => { setPlaying(false); setDone(true); setElapsed(duration); }}
+        onError={() => { setPlaying(false); setError("Audio is unavailable. Tap play to try again."); }}
+      />
       {!compact && (
         <div className="space-y-1.5 text-center md:text-left">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-300">45 second explainer</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-300">Meet your guide</p>
           <h2 id="meet-droppy" className="font-display text-4xl font-medium leading-none tracking-[-0.02em] text-ink">Meet Droppy</h2>
           <p className="text-sm text-ink-soft">Your tiny guide to drips and peptides. Tap play, sound on.</p>
         </div>
       )}
 
       <div className={`glass-card relative overflow-hidden rounded-[28px] p-2 shadow-float ${compact ? "" : "md:p-2.5"}`}>
-        <div className={`relative overflow-hidden rounded-[22px] bg-[radial-gradient(ellipse_at_30%_20%,#123a3f_0%,#0b1a24_55%,#070d12_100%)] ${compact ? "aspect-[16/9]" : "aspect-[4/3] sm:aspect-[16/9]"}`}>
-          <Stage scene={seg.scene} talking={talking} playing={playing} />
+        <div className={`relative overflow-hidden rounded-[22px] droppy-stage ${compact ? "aspect-[16/9]" : "aspect-[4/3] sm:aspect-[16/9]"}`}>
+          <Stage scene={scene} talking={talking} playing={playing} />
 
 
           {!playing && (
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={onPlay}
               aria-label={done ? "Replay Meet Droppy" : "Play Meet Droppy"}
-              className="pressable absolute inset-0 flex items-center justify-center bg-black/20 transition-colors hover:bg-black/10"
+              className="pressable absolute inset-0 h-full w-full rounded-none flex items-center justify-center bg-scrim/20 transition-colors hover:bg-scrim/10"
             >
-              <span className="flex size-16 items-center justify-center rounded-full border border-white/25 bg-teal-500/85 text-white shadow-[0_0_40px_rgba(45,212,191,0.45)] backdrop-blur-md">
+              <span className="flex size-16 items-center justify-center rounded-full border border-teal-300/25 bg-teal-500/85 text-onfill shadow-float">
                 {done ? <RotateCcw className="size-7" /> : <Play className="ml-1 size-7" fill="currentColor" />}
               </span>
-            </button>
+            </Button>
           )}
         </div>
 
-        <p aria-live="polite" className="mx-1 mt-2 flex min-h-[4.5rem] items-center justify-center rounded-2xl bg-black/40 px-3 py-2 text-center text-[13px] leading-snug text-white sm:min-h-[3.25rem] sm:text-sm">
-          {started ? seg.text : "Tap play to hear Droppy. Captions show here."}
+        <p aria-live="polite" className="mx-1 mt-2 flex min-h-[4.5rem] items-center justify-center rounded-2xl bg-scrim/40 px-3 py-2 text-center text-[13px] leading-snug text-ink sm:min-h-[3.25rem] sm:text-sm">
+          {started ? cue?.text : "Tap play to hear Droppy. Captions show here."}
         </p>
 
+        {error && <p role="alert" className="px-3 pt-2 text-xs text-coral-500">{error}</p>}
+
         <div className="flex items-center gap-3 px-2 pb-1 pt-2.5">
-          <button type="button" onClick={onPlay} aria-label={playing ? "Pause" : "Play"} className="pressable flex size-8 shrink-0 items-center justify-center rounded-full text-ink hover:bg-white/5">
+          <Button variant="ghost" type="button" onClick={onPlay} aria-label={playing ? "Pause" : "Play"} className="pressable flex size-8 shrink-0 items-center justify-center rounded-full text-ink hover:bg-ink/5">
             {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
-          </button>
-          <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-label="Video progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
+          </Button>
+          <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-ink/10" role="progressbar" aria-label="Video progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
             <div className="h-full rounded-full bg-teal-400" style={{ width: `${pct}%` }} />
           </div>
-          <span className="shrink-0 text-[11px] tabular-nums text-ink-faint">0:{String(Math.round(elapsed / 1000)).padStart(2, "0")} / 0:{Math.round(TOTAL / 1000)}</span>
-          <button type="button" onClick={toggleMute} aria-label={muted ? "Unmute" : "Mute"} className="pressable flex size-8 shrink-0 items-center justify-center rounded-full text-ink hover:bg-white/5">
+          <span className="shrink-0 text-[11px] tabular-nums text-ink-faint">0:{String(Math.floor(elapsed)).padStart(2, "0")} / 0:{Math.round(duration)}</span>
+          <Button variant="ghost" type="button" onClick={toggleMute} aria-label={muted ? "Unmute" : "Mute"} className="pressable flex size-8 shrink-0 items-center justify-center rounded-full text-ink hover:bg-ink/5">
             {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -171,15 +146,16 @@ export function MeetDroppy({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function Stage({ scene, talking, playing }: { scene: Scene; talking: boolean; playing: boolean }) {
+const Stage = memo(function Stage({ scene, talking, playing }: { scene: DroppyScene; talking: boolean; playing: boolean }) {
+  const id = useId().replace(/:/g, "");
   const side = scene === "drip" || scene === "peptide";
   return (
     <svg viewBox="0 0 320 180" className="absolute inset-0 size-full" aria-hidden="true">
       <defs>
-        <linearGradient id="dropBody" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`${id}-body`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#5eead4" /><stop offset="1" stopColor="#0d9488" />
         </linearGradient>
-        <radialGradient id="glow"><stop offset="0" stopColor="#2dd4bf" stopOpacity=".35" /><stop offset="1" stopColor="#2dd4bf" stopOpacity="0" /></radialGradient>
+        <radialGradient id={`${id}-glow`}><stop offset="0" stopColor="#2dd4bf" stopOpacity=".35" /><stop offset="1" stopColor="#2dd4bf" stopOpacity="0" /></radialGradient>
       </defs>
       {/* sparkles */}
       {[[30, 30], [290, 40], [260, 140], [50, 130], [160, 20]].map(([x, y], i) => (
@@ -205,17 +181,17 @@ function Stage({ scene, talking, playing }: { scene: Scene; talking: boolean; pl
       </g>
 
       <g style={{ transform: `translateX(${side ? -70 : 0}px)`, transition: "transform .8s cubic-bezier(.2,.8,.2,1)" }}>
-        <Droppy talking={talking} playing={playing} waving={scene === "hello" || scene === "cta"} />
+        <Droppy id={id} talking={talking} playing={playing} waving={scene === "hello" || scene === "cta"} />
       </g>
     </svg>
   );
-}
+});
 
-function Droppy({ talking, playing, waving }: { talking: boolean; playing: boolean; waving: boolean }) {
+function Droppy({ id, talking, playing, waving }: { id: string; talking: boolean; playing: boolean; waving: boolean }) {
   return (
     <g transform="translate(160 92)">
       <ellipse cx="0" cy="58" rx="26" ry="4" fill="#000" opacity=".35" className={playing ? "dp-shadow" : ""} />
-      <circle cx="0" cy="10" r="60" fill="url(#glow)" />
+      <circle cx="0" cy="10" r="60" fill={`url(#${id}-glow)`} />
       <g className={playing ? "dp-bounce" : "dp-idle"}>
         {/* arms */}
         <g className={waving && playing ? "dp-wave" : "dp-arm"} style={{ transformOrigin: "26px 18px" }}>
@@ -227,7 +203,7 @@ function Droppy({ talking, playing, waving }: { talking: boolean; playing: boole
           <circle cx="-42" cy="39" r="4.5" fill="#5eead4" />
         </g>
         {/* body */}
-        <path d="M0 -48 C10 -30 32 -8 32 18 C32 38 18 52 0 52 C-18 52 -32 38 -32 18 C-32 -8 -10 -30 0 -48 Z" fill="url(#dropBody)" stroke="#99f6e4" strokeOpacity=".5" strokeWidth="1.5" />
+        <path d="M0 -48 C10 -30 32 -8 32 18 C32 38 18 52 0 52 C-18 52 -32 38 -32 18 C-32 -8 -10 -30 0 -48 Z" fill={`url(#${id}-body)`} stroke="#99f6e4" strokeOpacity=".5" strokeWidth="1.5" />
         <ellipse cx="-14" cy="0" rx="5" ry="10" fill="#fff" opacity=".35" transform="rotate(20 -14 0)" />
         {/* eyes */}
         <g className="dp-blink" style={{ transformOrigin: "0px 12px" }}>
@@ -291,6 +267,9 @@ function Molecules() {
 }
 
 const DROPPY_CSS = `
+.droppy-player[data-playing="false"] [class^="dp-"],.droppy-player[data-playing="false"] [class*=" dp-"]{animation-play-state:paused!important}
+@media (max-width:767px),(pointer:coarse){.droppy-player .dp-twinkle,.droppy-player .dp-confetti,.droppy-player .dp-shadow,.droppy-player .dp-arm,.droppy-player .dp-wiggle{animation:none}}
+
 @keyframes dp-bounce{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-10px) scale(.97,1.03)}90%{transform:translateY(0) scale(1.04,.96)}}
 @keyframes dp-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes dp-shadow{0%,100%{transform:scaleX(1);opacity:.35}45%{transform:scaleX(.75);opacity:.2}}
