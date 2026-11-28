@@ -10,13 +10,17 @@ const VARIANTS: Record<LegalStatus, { label: string; className: string }> = {
     label: "FDA-approved",
     className: "border-mint-line bg-mint-tint text-mint-ink",
   },
+  Clinical: {
+    label: "Clinical trials",
+    className: "border-sky-400/30 bg-sky-400/10 text-sky-300",
+  },
   "Not Reviewed": {
     label: "Not Reviewed",
     className: "border-line bg-muted text-ink-soft",
   },
 };
 
-/** Legal-status pill, exactly 3 variants, colors fixed by compliance spec. */
+/** Legal-status pill, 4 variants, colors fixed by compliance spec. */
 export function StatusPill({ status, className }: { status: LegalStatus; className?: string }) {
   const v = VARIANTS[status];
   return (

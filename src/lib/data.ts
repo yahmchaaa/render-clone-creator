@@ -6,7 +6,9 @@
  * on the types and accessor functions below.
  */
 
-export type LegalStatus = "RUO" | "FDA-Approved" | "Not Reviewed";
+export type LegalStatus = "RUO" | "FDA-Approved" | "Clinical" | "Not Reviewed";
+
+import { EXTENDED_PEPTIDES } from "./peptides-extended";
 
 export interface Peptide {
   /** short mono badge, e.g. "BPC" */
@@ -42,6 +44,8 @@ export const CATEGORIES = [
   "Immune & Vitality",
   "Cognitive & Mood",
   "Libido & Sexual Health",
+  "Hormone & Reproductive",
+  "Prescription Medicines",
 ] as const;
 
 export function categorySlug(name: string): string {
@@ -82,7 +86,7 @@ const WADA_NOTE = "Prohibited in competitive sport under WADA rules.";
 const HEDGE =
   "Treat anecdotal or forum claims with caution, and don't treat this page as a recommendation to use anything.";
 
-export const PEPTIDES: Peptide[] = [
+const CORE_PEPTIDES: Peptide[] = [
   // ── Healing & Recovery ──────────────────────────────────────────────
   {
     code: "BPC",
@@ -760,6 +764,9 @@ export const PEPTIDES: Peptide[] = [
     relatedTerms: ["Endogenous", "Bioavailability"],
   },
 ];
+
+export const CORE_PEPTIDE_COUNT = CORE_PEPTIDES.length;
+export const PEPTIDES: Peptide[] = [...CORE_PEPTIDES, ...EXTENDED_PEPTIDES];
 
 export const GLOSSARY: GlossaryTerm[] = [
   {

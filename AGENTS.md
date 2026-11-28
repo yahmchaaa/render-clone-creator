@@ -17,3 +17,4 @@
 - Peptide art: one vial photo per peptide (src/assets/vials/<code lowercase>.webp) via peptideImage(); category tiles use group-<slug>.webp via categoryImage().
 
 - Meet Droppy explainer (src/components/neoviv/MeetDroppy.tsx) is code-drawn SVG + browser speechSynthesis started from a tap; why: no video file, works on iPhone Safari.
+- Catalog = 40 core entries in data.ts + EXTENDED_PEPTIDES in src/lib/peptides-extended.ts; statuses FDA-Approved / Clinical / RUO / Not Reviewed (cosmetic, supplement, ex-US). Why: keeps one catalog shape and core codes stable.

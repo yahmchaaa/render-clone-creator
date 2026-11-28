@@ -150,7 +150,10 @@ function PeptideDetail() {
         <header className="space-y-2">
           <h1 className="font-display text-[42px] font-medium leading-none tracking-[-0.025em] text-ink md:text-5xl">{peptide.name}</h1>
           {peptide.fullName !== peptide.name && <p className="text-sm text-ink-faint">{peptide.fullName}</p>}
-          <StatusPill status={peptide.legalStatus} className="px-2.5 py-1 text-[11px]" />
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusPill status={peptide.legalStatus} className="px-2.5 py-1 text-[11px]" />
+            <span className="text-[11px] text-ink-faint">Educational only, not medical advice</span>
+          </div>
         </header>
 
         <Accordion type="multiple" defaultValue={["what"]} className="glass-card overflow-hidden rounded-[22px] px-5">

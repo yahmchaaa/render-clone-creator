@@ -8,7 +8,11 @@ const images = import.meta.glob("../assets/vials/*.webp", {
 
 /** Category tile: a group-of-vials photo. */
 export function categoryImage(category: string): string | undefined {
-  return images[`../assets/vials/group-${categorySlug(category)}.webp`];
+  const fallback: Record<string, string> = { "Hormone & Reproductive": "Libido & Sexual Health", "Prescription Medicines": "Immune & Vitality" };
+  return (
+    images[`../assets/vials/group-${categorySlug(category)}.webp`] ??
+    images[`../assets/vials/group-${categorySlug(fallback[category] ?? "Healing & Recovery")}.webp`]
+  );
 }
 
 /** Per-peptide vial photo keyed by catalog code; falls back to the category shot. */
