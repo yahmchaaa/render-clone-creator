@@ -107,7 +107,7 @@ export function useSaved() {
         } else {
           await supabase
             .from("saved_peptides")
-            .upsert({ user_id: userId, code }, { onConflict: "user_id,code" });
+            .upsert({ user_id: userId, code }, { onConflict: "user_id,code", ignoreDuplicates: true });
         }
       })();
     },
