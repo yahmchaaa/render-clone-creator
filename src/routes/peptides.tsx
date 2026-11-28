@@ -135,7 +135,7 @@ function Peptides() {
             />
           </label>
 
-          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0" role="list" aria-label="Filter by category">
+          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:px-0" role="group" aria-label="Filter by category">
             <button
               type="button"
               aria-pressed={favoritesOnly}
