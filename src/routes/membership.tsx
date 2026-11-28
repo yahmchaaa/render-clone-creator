@@ -18,8 +18,8 @@ function SettingsPage() {
   const { user } = useAuth();
   return (
     <DetailShell label="Settings">
-      <div className="space-y-6">
-        <h1 className="font-display text-[28px] font-semibold text-ink">Settings</h1>
+      <div className="mx-auto w-full max-w-2xl space-y-6">
+        <h1 className="font-display text-[42px] font-medium leading-none tracking-[-0.025em] text-ink md:text-5xl">Settings</h1>
         <Group>
           {user ? (
             <Row to="/profile" icon={UserRound} label="Profile" />
@@ -29,14 +29,14 @@ function SettingsPage() {
           <Row to="/privacy" icon={Lock} label="Privacy policy" />
         </Group>
         <AccountSection />
-        <section className="flex gap-3 rounded-[20px] bg-paper-raised p-4 ring-1 ring-line/60">
+        <section className="glass-card flex gap-3 rounded-[22px] p-5">
           <ShieldCheck className="size-5 flex-none text-teal-400" />
           <div className="space-y-1">
             <h2 className="text-sm font-semibold text-ink">Always free</h2>
             <p className="text-sm text-ink-soft">Every profile, infusion guide, favorite, Droppy answer and optional tracking feature is free. No subscription or payment required.</p>
           </div>
         </section>
-        <section className="space-y-2 rounded-[20px] bg-paper-raised p-4 ring-1 ring-line/60">
+        <section className="glass-card space-y-2.5 rounded-[22px] p-5">
           <h2 className="text-sm font-semibold text-ink">Educational use</h2>
           <p className="text-sm leading-relaxed text-ink-soft">{SAFETY_BANNER_TEXT}</p>
           <p className="text-sm leading-relaxed text-ink-soft">{EDUCATIONAL_DISCLAIMER}</p>
@@ -47,7 +47,7 @@ function SettingsPage() {
 }
 
 function Group({ children }: { children: ReactNode }) {
-  return <div className="divide-y divide-line/60 overflow-hidden rounded-[20px] bg-paper-raised ring-1 ring-line/60">{children}</div>;
+  return <div className="glass-card divide-y divide-line/60 overflow-hidden rounded-[22px]">{children}</div>;
 }
 
 function Row({ to, search, icon: Icon, label }: { to: "/profile" | "/privacy" | "/auth"; search?: { next: string; mode: "signin" }; icon: LucideIcon; label: string }) {
@@ -101,7 +101,7 @@ function AccountSection() {
   return (
     <section
       aria-label="Account"
-      className="space-y-3 rounded-[20px] bg-paper-raised p-4 ring-1 ring-line/60"
+      className="glass-card space-y-3 rounded-[22px] p-5"
     >
       <Eyebrow>Account</Eyebrow>
       <p className="truncate text-sm font-semibold text-ink">{user.email}</p>
@@ -118,7 +118,7 @@ function AccountSection() {
           type="button"
           onClick={() => void onDelete()}
           disabled={deleting}
-          className="pressable flex items-center justify-center gap-1.5 rounded-xl border border-line bg-paper px-3 py-2.5 text-xs font-semibold text-ink-soft transition-colors hover:border-red-300 hover:text-red-600 disabled:opacity-50"
+          className="pressable flex items-center justify-center gap-1.5 rounded-xl border border-line bg-paper px-3 py-2.5 text-xs font-semibold text-ink-soft transition-colors hover:border-destructive-line hover:bg-destructive-tint hover:text-destructive disabled:opacity-50"
         >
           {deleting ? (
             <Loader2 className="size-3.5 animate-spin" />

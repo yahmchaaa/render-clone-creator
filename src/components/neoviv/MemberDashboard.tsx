@@ -45,7 +45,7 @@ function SavedSummary() {
   return (
     <section
       aria-label="Saved profiles"
-      className="space-y-3 rounded-[20px] bg-paper-raised ring-1 ring-line/60 p-4"
+      className="glass-card space-y-3 rounded-[22px] p-5"
     >
       <div className="flex items-center justify-between gap-2">
         <Eyebrow>Saved profiles</Eyebrow>
@@ -122,7 +122,7 @@ export function InfusionHistory() {
   return (
     <section
       aria-label="Infusion history"
-      className="space-y-3 rounded-[20px] bg-paper-raised ring-1 ring-line/60 p-4"
+      className="glass-card space-y-3 rounded-[22px] p-5"
     >
       <div className="flex items-center justify-between gap-2">
         <Eyebrow>Infusion history</Eyebrow>
@@ -145,7 +145,7 @@ export function InfusionHistory() {
             <select
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
-              className="w-full rounded-lg border border-line bg-paper-raised px-2.5 py-2 text-sm text-ink focus:border-teal-500 focus:outline-none"
+              className="premium-input w-full rounded-xl px-3 py-2.5 text-sm text-ink focus:outline-none"
             >
               {INFUSION_TYPES.map((t) => (
                 <option key={t.slug} value={t.slug}>
@@ -163,7 +163,7 @@ export function InfusionHistory() {
               value={date}
               max={todayISO()}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-lg border border-line bg-paper-raised px-2.5 py-2 text-sm text-ink focus:border-teal-500 focus:outline-none"
+              className="premium-input w-full rounded-xl px-3 py-2.5 text-sm text-ink focus:outline-none"
             />
           </label>
           <label className="block space-y-1">
@@ -175,7 +175,7 @@ export function InfusionHistory() {
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               placeholder="Home, hotel, office"
-              className="w-full rounded-lg border border-line bg-paper-raised px-2.5 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-teal-500 focus:outline-none"
+              className="premium-input w-full rounded-xl px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:outline-none"
             />
           </label>
           <label className="block space-y-1">
@@ -187,13 +187,13 @@ export function InfusionHistory() {
               rows={2}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Energy the next morning, soreness, sleep"
-              className="w-full resize-none rounded-lg border border-line bg-paper-raised px-2.5 py-2 text-sm text-ink placeholder:text-ink-faint focus:border-teal-500 focus:outline-none"
+              className="premium-input w-full resize-none rounded-xl px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:outline-none"
             />
           </label>
           <button
             type="submit"
             disabled={add.isPending}
-            className="pressable flex w-full items-center justify-center gap-1.5 rounded-xl bg-teal-500 px-3 py-2.5 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500 disabled:opacity-50"
+            className="pressable flex w-full items-center justify-center gap-1.5 rounded-2xl bg-teal-500 px-3 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-400 disabled:opacity-50"
           >
             {add.isPending ? (
               <Loader2 className="size-4 animate-spin" />
@@ -248,7 +248,7 @@ export function InfusionHistory() {
                     .then(() => toast.success("Removed."))
                     .catch(() => toast.error("Couldn't remove that, try again."));
                 }}
-                className="pressable flex-none rounded-lg p-1.5 text-ink-faint hover:text-red-500"
+                className="pressable flex-none rounded-lg p-1.5 text-ink-faint hover:bg-destructive-tint hover:text-destructive"
               >
                 <Trash2 className="size-3.5" />
               </button>

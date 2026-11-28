@@ -30,7 +30,7 @@ function Library() {
       <div className="space-y-5">
         <div className="space-y-1">
           <Eyebrow>Browse</Eyebrow>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-ink">Library</h1>
+          <h1 className="font-display text-[42px] font-medium leading-none tracking-[-0.025em] text-ink">Library</h1>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
@@ -39,7 +39,7 @@ function Library() {
               key={c}
               to="/library/$category"
               params={{ category: categorySlug(c) }}
-              className="flex min-h-24 flex-col justify-between gap-4 rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm transition-colors hover:border-teal-300"
+              className="pressable glass-card flex min-h-28 flex-col justify-between gap-4 rounded-[20px] p-4 hover:border-teal-400/40"
             >
               <span className="h-1 w-6 rounded-full bg-teal-500" aria-hidden="true" />
               <span>

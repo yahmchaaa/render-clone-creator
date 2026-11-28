@@ -39,7 +39,7 @@ export const Route = createFileRoute("/auth")({
 });
 
 const field =
-  "w-full rounded-2xl bg-paper-raised px-4 py-3.5 ring-1 ring-line/60 text-sm text-ink outline-none placeholder:text-ink-faint focus:ring-teal-400";
+  "premium-input w-full rounded-2xl px-4 py-3.5 text-sm text-ink outline-none placeholder:text-ink-faint";
 
 function AuthPage() {
   const search = Route.useSearch();
@@ -133,12 +133,12 @@ function AuthPage() {
 
   return (
     <DetailShell label="Account">
-      <div className="space-y-5 pt-2">
+      <div className="mx-auto w-full max-w-md space-y-6 pt-2">
         <header className="space-y-2 text-center">
           <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-teal-tint">
             <DropIcon className="h-6 w-5" />
           </span>
-          <h1 className="font-display text-[28px] font-semibold text-ink">{title}</h1>
+          <h1 className="font-display text-[42px] font-medium leading-none tracking-[-0.025em] text-ink">{title}</h1>
           <p className="text-sm leading-snug text-ink-soft">
             {mode === "forgot"
               ? "Enter your email and we'll send you a reset link."
@@ -147,7 +147,7 @@ function AuthPage() {
         </header>
 
         {sent ? (
-          <div className="space-y-3 rounded-2xl border border-teal-300/60 bg-teal-tint p-5 text-center">
+          <div className="glass-card space-y-3 rounded-[22px] border-teal-400/25 bg-teal-tint/70 p-5 text-center">
             <p className="font-display text-lg font-semibold text-ink">Check your inbox</p>
             <p className="text-sm leading-snug text-ink-soft">
               {sent === "confirm" ? "We sent a confirmation link to " : "We sent a password reset link to "}
@@ -232,7 +232,7 @@ function AuthPage() {
                   )}
                 </div>
               )}
-              <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-500 px-4 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500 disabled:opacity-50">
+              <button type="submit" disabled={busy} className="pressable flex w-full items-center justify-center gap-2 rounded-2xl border border-teal-300/20 bg-teal-500 px-4 py-3.5 text-sm font-semibold text-onfill shadow-[0_12px_30px_-18px_var(--teal-500)] hover:bg-teal-400 disabled:opacity-50">
                 {busy && <Loader2 className="size-4 animate-spin" />}
                 {mode === "signin" ? "Log in" : mode === "signup" ? "Create account" : "Send reset link"}
               </button>

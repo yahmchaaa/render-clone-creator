@@ -61,8 +61,8 @@ function ResetPassword() {
   const s = passwordStrength(password);
   return (
     <DetailShell label="Account">
-      <div className="space-y-5 pt-2">
-        <h1 className="font-display text-[28px] font-semibold text-ink">Choose a new password</h1>
+      <div className="mx-auto w-full max-w-md space-y-6 pt-2">
+        <h1 className="font-display text-[42px] font-medium leading-[0.98] tracking-[-0.025em] text-ink">Choose a new password</h1>
         {ready === "bad" ? (
           <p className="text-sm text-ink-soft">
             This reset link is invalid or has expired. Go to Log in, tap "Forgot password?" and request a new one.
@@ -70,14 +70,14 @@ function ResetPassword() {
         ) : (
           <form onSubmit={(e) => { e.preventDefault(); void submit(); }} className="space-y-2.5">
             <div className="relative">
-              <input aria-label="New password" type={show ? "text" : "password"} required minLength={8} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="New password (8+ characters)" className="w-full rounded-xl border border-line bg-paper-raised px-3.5 py-3 pr-11 text-sm text-ink outline-none focus:border-teal-400" />
+              <input aria-label="New password" type={show ? "text" : "password"} required minLength={8} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="New password (8+ characters)" className="premium-input w-full rounded-2xl px-4 py-3.5 pr-11 text-sm text-ink outline-none" />
               <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} className="absolute inset-y-0 right-0 flex w-11 items-center justify-center text-ink-faint">
                 {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
               </button>
             </div>
             {password && <p className="text-xs text-ink-faint">{s.label}</p>}
             {error && <p role="alert" className="text-sm text-coral-500">{error}</p>}
-            <button type="submit" disabled={busy || ready !== "ok"} className="flex w-full items-center justify-center gap-2 rounded-xl bg-teal-500 px-4 py-3 text-sm font-semibold text-onfill disabled:opacity-50">
+            <button type="submit" disabled={busy || ready !== "ok"} className="pressable flex w-full items-center justify-center gap-2 rounded-2xl bg-teal-500 px-4 py-3.5 text-sm font-semibold text-onfill hover:bg-teal-400 disabled:opacity-50">
               {busy && <Loader2 className="size-4 animate-spin" />}Update password
             </button>
           </form>

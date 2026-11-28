@@ -13,7 +13,7 @@ export function DailyDrop({ compact = false }: { compact?: boolean }) {
   return (
     <section
       aria-label="The Daily Drop"
-      className="space-y-3 rounded-2xl border border-line bg-paper-raised p-4 shadow-sm"
+      className="glass-card space-y-3 rounded-[22px] p-5"
     >
       <div className="flex items-center justify-between gap-2">
         <Eyebrow>

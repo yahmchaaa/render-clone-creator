@@ -19,7 +19,7 @@ import {
 import { useMemo, useState } from "react";
 import { DetailShell, Eyebrow, LoadMore } from "@/components/neoviv/chrome";
 import { DropIcon } from "@/components/neoviv/DropIcon";
-import { InfusionOffer } from "@/components/neoviv/InfusionOffer";
+import { BookingCard } from "@/components/neoviv/BookingCard";
 import { usePaged } from "@/hooks/use-paged";
 import {
   DRIP_GUIDES,
@@ -28,7 +28,6 @@ import {
   INFUSION_STEPS,
   INFUSION_TYPE_CATEGORIES,
   INFUSION_TYPES,
-  NEOVIV_URL,
   type InfusionType,
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -129,7 +128,7 @@ function Infusions() {
       <div className="space-y-6">
         <header className="space-y-2">
           <Eyebrow>NeoViv IV therapy</Eyebrow>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink">Drip smarter.</h1>
+          <h1 className="font-display text-5xl font-medium leading-none tracking-[-0.03em] text-ink">Drip smarter.</h1>
           <p className="text-sm leading-relaxed text-ink-soft">
             An IV infusion skips the line, your digestive system, and delivers fluids, vitamins, and
             aminos straight to your bloodstream. Translation: faster recovery, real energy, and glow
@@ -141,13 +140,13 @@ function Infusions() {
           <Eyebrow>
             <span id="infusion-pillars">What a drip does for you</span>
           </Eyebrow>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {INFUSION_PILLARS.map((p, i) => {
               const Icon = PILLAR_ICONS[i] ?? DropIcon;
               return (
                 <div
                   key={p.title}
-                  className="rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm"
+                  className="glass-card rounded-[20px] p-4"
                 >
                   <Icon className="size-4 text-teal-700" />
                   <p className="mt-2 text-sm leading-tight font-bold text-ink">{p.title}</p>
@@ -214,7 +213,7 @@ function Infusions() {
               }}
               placeholder="Search drips or ingredients: try “glutathione”"
               aria-label="Search drips by name or ingredient"
-              className="w-full rounded-xl border border-line bg-paper-raised py-3 pr-3.5 pl-10 text-sm text-ink shadow-sm placeholder:text-ink-faint focus:border-teal-500 focus:ring-2 focus:ring-teal-500/30 focus:outline-none"
+              className="premium-input w-full rounded-2xl py-3.5 pr-4 pl-11 text-sm text-ink placeholder:text-ink-faint"
             />
           </div>
 
@@ -245,7 +244,7 @@ function Infusions() {
           </div>
 
           {filteredDrips.length === 0 ? (
-            <p className="rounded-2xl border border-line bg-paper-raised p-4 text-center text-sm text-ink-soft">
+            <p className="glass-subtle rounded-[20px] p-5 text-center text-sm text-ink-soft">
               No drips match “{dripQuery.trim()}”, try an ingredient like “magnesium” or “B12”.
             </p>
           ) : (
@@ -259,7 +258,7 @@ function Infusions() {
                     key={d.slug}
                     style={{ animationDelay: `${Math.min(i, 5) * 60}ms` }}
                     className={cn(
-                      "animate-rise rounded-2xl border bg-paper-raised shadow-sm transition-colors",
+                      "glass-card animate-rise rounded-[20px] transition-all",
                       selected ? "border-teal-500" : "border-line",
                     )}
                   >
@@ -390,13 +389,13 @@ function Infusions() {
           <Eyebrow>
             <span id="how-it-works">How a NeoViv visit works</span>
           </Eyebrow>
-          <ol className="space-y-2.5">
+          <ol className="grid gap-3 md:grid-cols-3">
             {INFUSION_STEPS.map((s, i) => {
               const Icon = STEP_ICONS[i] ?? DropIcon;
               return (
                 <li
                   key={s.title}
-                  className="flex items-start gap-3 rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm"
+                  className="glass-card flex items-start gap-3 rounded-[20px] p-4"
                 >
                   <span className="flex size-9 flex-none items-center justify-center rounded-lg bg-teal-tint">
                     <Icon className="size-4 text-teal-700" />
@@ -426,7 +425,7 @@ function Infusions() {
               return (
                 <article
                   key={g.slug}
-                  className="rounded-2xl border border-line bg-paper-raised shadow-sm"
+                  className="glass-card rounded-[20px]"
                 >
                   <button
                     type="button"
@@ -466,37 +465,16 @@ function Infusions() {
           </div>
         </section>
 
-        <InfusionOffer />
+        <BookingCard />
 
-        <div className="space-y-3 rounded-2xl border border-teal-300/60 bg-teal-tint p-4">
-          <div className="flex items-center gap-1.5 font-display text-lg font-bold tracking-tight text-ink">
-            <DropIcon className="h-4 w-3" />
-            IV therapy, brought to your door.
-          </div>
-          <p className="text-sm leading-snug text-ink-soft">
-            NeoViv nurses deliver private IV hydration to homes, hotels, gyms, and events across
-            South Florida, from Miami to Palm Beach. Explore treatments and book your first visit on
-            the NeoViv site.
-          </p>
-          <a
-            href={NEOVIV_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-4 py-3 text-sm font-semibold text-onfill transition-colors hover:bg-teal-500"
-          >
-            Visit neoviv.app
-            <ArrowUpRight className="size-4" />
-          </a>
-        </div>
-
-        <p className="text-center font-mono text-[11px] leading-relaxed tracking-wide text-ink-faint">
+        <p className="mx-auto max-w-2xl text-center text-xs leading-relaxed text-ink-soft">
           {INFUSION_SAFETY_NOTE}
         </p>
       </div>
 
       {compareSlugs.length > 0 && !compareOpen && (
         <div className="fixed inset-x-4 bottom-4 z-40 mx-auto max-w-md">
-          <div className="animate-rise flex items-center gap-2.5 rounded-2xl border border-teal-300/60 bg-paper-raised p-2.5 shadow-lg">
+          <div className="glass-card animate-rise flex items-center gap-2.5 rounded-[20px] border-teal-400/30 p-2.5 shadow-float">
             <span className="flex size-9 flex-none items-center justify-center rounded-xl bg-teal-tint">
               <ArrowLeftRight className="size-4 text-teal-700" />
             </span>
@@ -558,7 +536,7 @@ function CompareSheet({
       role="dialog"
       aria-modal="true"
       aria-label="Compare drips side by side"
-      className="fixed inset-0 z-50 flex flex-col justify-end bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex flex-col justify-end bg-scrim/70 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -592,7 +570,7 @@ function CompareSheet({
             {drips.map((d) => (
               <article
                 key={d.slug}
-                className="flex flex-col gap-3 rounded-2xl border border-line bg-paper-raised p-3.5 shadow-sm"
+                className="glass-card flex flex-col gap-3 rounded-[20px] p-4"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">

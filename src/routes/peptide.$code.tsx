@@ -10,6 +10,7 @@ import { SAFETY_BANNER_TEXT, getPeptide } from "@/lib/data";
 import { profileFacts } from "@/lib/profile-facts";
 import { EDUCATIONAL_DISCLAIMER } from "@/lib/education";
 import { useSaved } from "@/lib/saved";
+import { BookingCard } from "@/components/neoviv/BookingCard";
 
 export const Route = createFileRoute("/peptide/$code")({
   head: ({ params }) => {
@@ -144,15 +145,15 @@ function PeptideDetail() {
           alt={`${peptide.name} vial`}
           width={960}
           height={600}
-          className="animate-rise h-52 w-full rounded-[20px] object-cover ring-1 ring-line/60"
+          className="animate-rise h-56 w-full rounded-[26px] border border-line/60 object-cover shadow-glass md:h-80"
         />
         <header className="space-y-2">
-          <h1 className="font-display text-[28px] font-semibold leading-tight text-ink">{peptide.name}</h1>
+          <h1 className="font-display text-[42px] font-medium leading-none tracking-[-0.025em] text-ink md:text-5xl">{peptide.name}</h1>
           {peptide.fullName !== peptide.name && <p className="text-sm text-ink-faint">{peptide.fullName}</p>}
           <StatusPill status={peptide.legalStatus} className="px-2.5 py-1 text-[11px]" />
         </header>
 
-        <Accordion type="multiple" defaultValue={["what"]} className="overflow-hidden rounded-[20px] bg-paper-raised px-4 ring-1 ring-line/60">
+        <Accordion type="multiple" defaultValue={["what"]} className="glass-card overflow-hidden rounded-[22px] px-5">
           {sections.map((s) => (
             <AccordionItem key={s.id} value={s.id} className="border-line/60 last:border-b-0">
               <AccordionTrigger className="py-4 text-[15px] font-semibold text-ink hover:no-underline">
@@ -168,7 +169,7 @@ function PeptideDetail() {
             <h2 className="text-sm font-semibold text-ink">Related terms</h2>
             <div className="flex flex-wrap gap-2">
               {peptide.relatedTerms.map((t) => (
-                <Link key={t} to="/glossary" search={{ term: t }} className="rounded-full bg-paper-raised px-3 py-1.5 text-xs text-ink-soft ring-1 ring-line/60 hover:text-teal-400">
+                <Link key={t} to="/glossary" search={{ term: t }} className="pressable rounded-full border border-line bg-paper-raised/70 px-3.5 py-2 text-xs text-ink-soft hover:border-teal-400/40 hover:text-teal-300">
                   {t}
                 </Link>
               ))}
@@ -176,7 +177,9 @@ function PeptideDetail() {
           </section>
         )}
 
-        <div className="space-y-1.5 rounded-[20px] bg-paper-raised p-4 text-xs leading-relaxed text-ink-faint ring-1 ring-line/60">
+        <BookingCard />
+
+        <div className="glass-subtle space-y-2 rounded-[20px] p-4 text-xs leading-relaxed text-ink-soft">
           <p>{SAFETY_BANNER_TEXT}</p>
           <p>{EDUCATIONAL_DISCLAIMER}</p>
         </div>

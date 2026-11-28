@@ -80,10 +80,10 @@ export const Route = createFileRoute("/privacy")({
 function Privacy() {
   return (
     <DetailShell label="Legal">
-      <div className="space-y-6 pt-2">
+      <div className="mx-auto w-full max-w-2xl space-y-7 pt-2">
         <header className="space-y-2">
           <Eyebrow>neoviv legal</Eyebrow>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h1 className="font-display text-5xl font-medium leading-none tracking-[-0.03em] text-ink">
             Privacy policy
           </h1>
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-faint">
@@ -102,7 +102,7 @@ function Privacy() {
                 {s.heading}
               </span>
             </Eyebrow>
-            <div className="space-y-2 rounded-2xl border border-line bg-paper-raised p-4 shadow-sm">
+            <div className="glass-card space-y-2.5 rounded-[20px] p-5">
               {s.body.map((p) => (
                 <p key={p.slice(0, 32)} className="text-sm leading-relaxed text-ink-soft">
                   {p}

@@ -22,16 +22,16 @@ function AccountBootstrap() {
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+      <div className="glass-card w-full max-w-md rounded-[24px] p-8 text-center">
+        <h1 className="font-display text-7xl font-semibold text-foreground">404</h1>
+        <h2 className="mt-4 font-display text-3xl font-semibold text-foreground">Page not found</h2>
         <p className="mt-2 text-sm text-muted-foreground">
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="pressable inline-flex items-center justify-center rounded-2xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-teal-400"
           >
             Go home
           </Link>
@@ -61,7 +61,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "theme-color", content: "#0D0B08" },
+      { name: "theme-color", content: "#070D12" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
@@ -107,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap",
       },
     ],
   }),
@@ -165,7 +165,7 @@ function RootComponent() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0D0B08",
+          background: "var(--paper)",
           transition: "opacity 320ms ease",
           opacity: hydrated ? 0 : 1,
           visibility: hydrated ? "hidden" : "visible",
@@ -186,9 +186,9 @@ function RootComponent() {
               y2="27"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor="#93E3D3" />
-              <stop offset="0.55" stopColor="#14B8A6" />
-              <stop offset="1" stopColor="#0D9488" />
+              <stop stopColor="var(--teal-300)" />
+              <stop offset="0.55" stopColor="var(--teal-500)" />
+              <stop offset="1" stopColor="var(--teal-700)" />
             </linearGradient>
           </defs>
         </svg>

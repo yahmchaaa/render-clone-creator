@@ -12,7 +12,7 @@ const VARIANTS: Record<LegalStatus, { label: string; className: string }> = {
   },
   "Not Reviewed": {
     label: "Not Reviewed",
-    className: "border-line bg-muted text-ink-faint",
+    className: "border-line bg-muted text-ink-soft",
   },
 };
 

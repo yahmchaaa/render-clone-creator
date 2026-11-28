@@ -32,23 +32,23 @@ function Saved() {
 
   return (
     <TabShell eyebrow="Favorites">
-      <div className="space-y-5">
-        <div className="space-y-1">
-          <h1 className="font-display text-[28px] font-semibold text-ink">Favorites</h1>
-          <p className="text-sm text-ink-faint">Profiles you've saved</p>
+      <div className="space-y-6">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-[42px] font-medium leading-none tracking-[-0.025em] text-ink md:text-5xl">Favorites</h1>
+          <p className="text-sm text-ink-soft">Profiles you've saved</p>
         </div>
 
         {!loading && !user ? (
           <SignInPrompt title="Save your favorites" body="Create a free account to bookmark peptides and see them on any device." next="/saved" />
         ) : peptides.length === 0 ? (
-          <div className="flex flex-col items-center gap-4 rounded-2xl bg-paper-raised px-6 py-16 text-center ring-1 ring-line/60">
+          <div className="glass-card flex flex-col items-center gap-4 rounded-[24px] px-6 py-16 text-center">
             <DropIcon className="h-9 w-7" />
             <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
               Nothing saved yet, tap the bookmark on any peptide profile to add it here.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {peptides.map((p) => (
               <PeptideCard key={p.code} peptide={p} />
             ))}

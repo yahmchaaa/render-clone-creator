@@ -18,7 +18,7 @@ async function oauth(provider: "google" | "apple") {
 /** Apple + Google buttons, equal size, Apple first (App Store guideline 4.8). */
 export function SocialButtons() {
   const cls =
-    "pressable flex h-12 w-full items-center justify-center gap-2.5 rounded-xl border px-3 text-sm font-medium";
+    "pressable flex h-12 w-full items-center justify-center gap-2.5 rounded-2xl border px-3 text-sm font-semibold shadow-sm";
   return (
     <div className="space-y-2.5">
       <button type="button" onClick={() => void oauth("apple")} className={cls} style={APPLE_STYLE}>

@@ -34,7 +34,7 @@ export function Droppy() {
       {open && (
         <section
           aria-label="Droppy assistant"
-          className="fixed inset-x-4 bottom-24 z-50 mx-auto flex h-[62dvh] max-h-[540px] w-auto max-w-sm flex-col overflow-hidden rounded-2xl border border-line bg-paper-raised shadow-2xl sm:inset-x-auto sm:right-4 sm:w-full"
+          className="glass-card fixed inset-x-4 bottom-24 z-50 mx-auto flex h-[62dvh] max-h-[540px] w-auto max-w-sm flex-col overflow-hidden rounded-[24px] shadow-float sm:inset-x-auto sm:right-5 sm:w-full"
         >
           <header className="flex items-center gap-2.5 border-b border-line bg-teal-tint px-4 py-3">
             <span className="flex size-8 items-center justify-center rounded-full bg-paper-raised shadow-sm">
@@ -113,7 +113,7 @@ export function Droppy() {
             )}
 
             {error && (
-              <p className="rounded-xl border border-red-300/60 bg-red-50 px-3.5 py-2.5 text-xs leading-snug text-red-700">
+              <p className="rounded-xl border border-destructive-line bg-destructive-tint px-3.5 py-2.5 text-xs leading-snug text-destructive">
                 {error.message || "Droppy hit a snag: try again."}
               </p>
             )}

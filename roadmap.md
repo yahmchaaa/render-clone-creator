@@ -2,7 +2,7 @@
 
 - [x] Information-first update: library-led Home, detailed profiles, searchable/filterable favorites; retain all peptides and infusions.
 - [x] Optional My Tracker tab: retain only already-built infusion history; skip unbuilt tracking features.
-- [x] All features free; remove paid messaging and all booking, website promotion and SMS actions; add educational Settings disclaimer; do not publish.
+- [x] All features free; remove paid messaging and SMS actions; keep only the user-approved low-key booking card; add educational Settings disclaimer; do not publish.
 
 - [x] App Store publish prep (icons, splash, privacy, account deletion) — re-verify before submit
 - [x] Backend persistence from BACKEND_HANDOFF.md:
@@ -14,8 +14,13 @@
 - [x] Daily facts email newsletter: SKIPPED per user (Sep 16). Daily Drop stays in-app only.
 - [x] Member dashboard on /membership: saved profiles, membership status, infusion history log
 - [x] Real sign-in verified: email/password + Google enabled in Cloud auth
-- [x] Peptides screen (/peptides): 40 cards from data.ts, search/category/favorites filters, educational disclaimer, full-profile links; no consultation actions
+- [x] Peptides screen (/peptides): 40 cards from data.ts, search/category/favorites filters, educational disclaimer and full-profile links
 - [x] Payments canceled: every feature free, no plans or paywalls.
 - [x] Real auth: welcome screen, email+password, reset, verify, Apple+Google, profile, delete account, guest prompts, tracker loading fix
 - [ ] Droppy rate limiting before public launch
+- [x] Premium navy/teal visual system: typography, glass surfaces, responsive shells, navigation, controls and motion
+- [x] Premium landing hero and clear Start here flow without changing authentication behavior
+- [x] Polish peptide library cards, search, filters and profiles; add the requested low-key Neoviv booking card
+- [x] Polish infusion/drip views and replace stacked promotions with one low-key Neoviv booking card
+- [x] Verify all routes at phone and desktop sizes, test existing rules, review build logs; do not publish
 - Note: app is live on TestFlight, published changes reach the build directly

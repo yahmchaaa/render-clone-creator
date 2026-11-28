@@ -1,9 +1,6 @@
 import { useId } from "react";
 
-/**
- * The neoviv teardrop logomark, the dot over the "i".
- * Never recolor; usable standalone as bullet, divider, or loading motif.
- */
+/** The neoviv teardrop logomark, the dot over the "i". */
 export function DropIcon({ className }: { className?: string }) {
   const id = useId();
   return (
@@ -20,9 +17,9 @@ export function DropIcon({ className }: { className?: string }) {
       />
       <defs>
         <linearGradient id={id} x1="4" y1="2" x2="20" y2="27" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#93E3D3" />
-          <stop offset="0.55" stopColor="#14B8A6" />
-          <stop offset="1" stopColor="#0D9488" />
+          <stop stopColor="var(--teal-300)" />
+          <stop offset="0.55" stopColor="var(--teal-500)" />
+          <stop offset="1" stopColor="var(--teal-700)" />
         </linearGradient>
       </defs>
     </svg>

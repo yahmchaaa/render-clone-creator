@@ -11,7 +11,7 @@ export function PeptideRow({ peptide, index = 0 }: { peptide: Peptide; index?: n
       to="/peptide/$code"
       params={{ code: peptide.code }}
       style={{ "--rise-delay": `${Math.min(index, 10) * 40}ms` } as never}
-      className="pressable animate-rise flex items-center gap-3 rounded-[18px] bg-paper-raised p-2.5 pr-4 shadow-[0_6px_20px_-12px_rgb(0_0_0/0.6)] ring-1 ring-line/60"
+      className="pressable glass-card animate-rise group flex items-center gap-3 rounded-[20px] p-3 pr-4 hover:border-teal-400/30"
     >
       <img
         src={peptideImage(peptide)}
@@ -19,14 +19,14 @@ export function PeptideRow({ peptide, index = 0 }: { peptide: Peptide; index?: n
         loading="lazy"
         width={96}
         height={96}
-        className="size-12 flex-none rounded-xl object-cover"
+        className="size-14 flex-none rounded-2xl object-cover ring-1 ring-line/50 transition-transform duration-300 group-hover:scale-[1.03]"
       />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-semibold text-ink">{peptide.name}</span>
-        <span className="block truncate text-xs text-ink-faint">{peptide.category}</span>
+        <span className="block truncate font-display text-xl font-semibold leading-tight text-ink">{peptide.name}</span>
+        <span className="mt-0.5 block truncate text-xs text-ink-soft">{peptide.category}</span>
       </span>
-      <StatusPill status={peptide.legalStatus} />
-      <ChevronRight className="size-4 flex-none text-ink-faint" />
+      <StatusPill status={peptide.legalStatus} className="hidden min-[390px]:flex" />
+      <ChevronRight className="size-4 flex-none text-ink-faint transition-all group-hover:translate-x-0.5 group-hover:text-teal-300" />
     </Link>
   );
 }

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useAuth, WELCOMED_KEY } from "@/lib/auth";
-import { ChevronRight, Search } from "lucide-react";
+import { ArrowRight, ChevronRight, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Eyebrow, TabShell } from "@/components/neoviv/chrome";
 import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
@@ -15,14 +15,12 @@ export const Route = createFileRoute("/")({
       { title: "neoviv: a field guide for peptides" },
       {
         name: "description",
-        content:
-          "Plain-language peptide profiles, categories, and a glossary. Educational reference only, not medical advice.",
+        content: "Plain-language peptide profiles, categories, and a glossary. Educational reference only, not medical advice.",
       },
       { property: "og:title", content: "neoviv: a field guide for peptides" },
       {
         property: "og:description",
-        content:
-          "Plain-language peptide profiles, categories, and a glossary. Educational reference only, not medical advice.",
+        content: "Plain-language peptide profiles, categories, and a glossary. Educational reference only, not medical advice.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -34,7 +32,6 @@ export const Route = createFileRoute("/")({
 function Home() {
   const navigate = useNavigate();
   const { user, loading } = useAuth();
-  // First launch: show the welcome screen (sign up, log in or browse as guest).
   useEffect(() => {
     if (!loading && !user && !window.localStorage.getItem(WELCOMED_KEY)) {
       void navigate({ to: "/welcome", replace: true });
@@ -68,53 +65,54 @@ function Home() {
 
   return (
     <TabShell>
-      <div className="space-y-8">
-        <header className="space-y-4">
-          <div className="space-y-1">
-            <p className="text-sm text-ink-faint" suppressHydrationWarning>
-              {greeting}
-              {name ? `, ${name}` : ""}
-            </p>
-            <h1 className="font-display text-[28px] font-semibold leading-tight text-ink">
-              What are you curious about?
-            </h1>
+      <div className="space-y-10">
+        <header className="hero-surface relative overflow-hidden rounded-[26px] border border-line/60 p-5 shadow-glass md:p-8">
+          <div className="relative space-y-5">
+            <div className="space-y-2">
+              <p className="text-xs font-semibold text-teal-300" suppressHydrationWarning>
+                {greeting}{name ? `, ${name}` : ""}
+              </p>
+              <h1 className="max-w-xl font-display text-[38px] font-medium leading-[1.02] tracking-[-0.025em] text-ink md:text-5xl">
+                What are you curious about?
+              </h1>
+            </div>
+            <label className="premium-input flex max-w-2xl items-center gap-3 rounded-2xl px-4 py-3.5">
+              <Search className="size-[18px] flex-none text-teal-300" strokeWidth={1.7} />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search peptides, terms, categories"
+                aria-label="Search peptides, terms, categories"
+                className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
+              />
+            </label>
+            <DisclaimerLine />
           </div>
-          <label className="flex items-center gap-3 rounded-2xl bg-paper-raised px-4 py-3.5 ring-1 ring-line/60 transition-shadow focus-within:ring-teal-400">
-            <Search className="size-4 flex-none text-ink-faint" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search peptides, terms, categories"
-              aria-label="Search peptides, terms, categories"
-              className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-ink-faint"
-            />
-          </label>
-          <DisclaimerLine />
         </header>
 
         {results ? (
           <SearchResults results={results} />
         ) : (
           <>
-            <section aria-labelledby="featured-heading" className="space-y-3">
+            <section aria-labelledby="featured-heading" className="space-y-4">
               <SectionTitle id="featured-heading" title="Featured" to="/peptides" />
-              <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2">
+              <div className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 md:-mx-8 md:px-8 lg:-mx-10 lg:px-10">
                 {getFeatured().map((p) => (
-                  <PeptideCard key={p.code} peptide={p} size="lg" className="w-[78%] flex-none snap-start" />
+                  <PeptideCard key={p.code} peptide={p} size="lg" className="w-[82%] flex-none snap-start min-[480px]:w-[68%] md:w-[46%] lg:w-[31.5%]" />
                 ))}
               </div>
             </section>
 
-            <section aria-labelledby="cat-heading" className="space-y-3">
+            <section aria-labelledby="cat-heading" className="space-y-4">
               <SectionTitle id="cat-heading" title="Categories" />
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
                 {CATEGORIES.map((c) => (
                   <Link
                     key={c}
                     to="/library/$category"
                     params={{ category: categorySlug(c) }}
-                    className="pressable relative block h-28 overflow-hidden rounded-[20px] ring-1 ring-line/60"
+                    className="pressable group relative block h-32 overflow-hidden rounded-[22px] border border-line/70 shadow-glass md:h-36"
                   >
                     <img
                       src={categoryImage(c)}
@@ -122,11 +120,12 @@ function Home() {
                       loading="lazy"
                       width={960}
                       height={600}
-                      className="absolute inset-0 size-full object-cover"
+                      className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <span className="absolute inset-0 bg-gradient-to-t from-paper/90 via-paper/30 to-transparent" />
-                    <span className="absolute inset-x-3 bottom-2.5 text-sm font-semibold leading-tight text-ink">
+                    <span className="absolute inset-0 bg-gradient-to-t from-paper via-paper/45 to-transparent" />
+                    <span className="absolute inset-x-4 bottom-3.5 flex items-end justify-between gap-2 text-left font-display text-xl font-semibold leading-[1.05] text-ink">
                       {c}
+                      <ArrowRight className="mb-0.5 size-4 flex-none text-teal-300 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100" />
                     </span>
                   </Link>
                 ))}
@@ -134,9 +133,9 @@ function Home() {
             </section>
 
             {recent.length > 0 && (
-              <section aria-labelledby="recent-heading" className="space-y-3">
+              <section aria-labelledby="recent-heading" className="space-y-4">
                 <SectionTitle id="recent-heading" title="Recently viewed" />
-                <div className="space-y-2.5">
+                <div className="grid gap-3 md:grid-cols-2">
                   {recent.slice(0, 5).map((p, i) => (
                     <PeptideRow key={p.code} peptide={p} index={i} />
                   ))}
@@ -144,10 +143,10 @@ function Home() {
               </section>
             )}
 
-            <nav aria-label="More" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
-              <Link to="/infusions" className="hover:text-teal-400">Infusions</Link>
-              <Link to="/whats-inside" className="hover:text-teal-400">What&apos;s inside</Link>
-              <Link to="/glossary" search={{ term: undefined }} className="hover:text-teal-400">Glossary</Link>
+            <nav aria-label="More" className="glass-subtle flex flex-wrap justify-center gap-x-7 gap-y-3 rounded-[20px] px-5 py-4 text-sm text-ink-soft">
+              <Link to="/infusions" className="transition-colors hover:text-teal-300">Infusions</Link>
+              <Link to="/whats-inside" className="transition-colors hover:text-teal-300">What&apos;s inside</Link>
+              <Link to="/glossary" search={{ term: undefined }} className="transition-colors hover:text-teal-300">Glossary</Link>
             </nav>
           </>
         )}
@@ -159,10 +158,10 @@ function Home() {
 function SectionTitle({ id, title, to }: { id: string; title: string; to?: "/peptides" }) {
   return (
     <div className="flex items-center justify-between">
-      <h2 id={id} className="font-display text-lg font-semibold text-ink">{title}</h2>
+      <h2 id={id} className="font-display text-[28px] font-semibold leading-none text-ink">{title}</h2>
       {to && (
-        <Link to={to} className="flex items-center text-sm text-teal-400">
-          See all <ChevronRight className="size-4" />
+        <Link to={to} className="group flex items-center text-xs font-semibold text-teal-300">
+          See all <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}
     </div>
@@ -178,23 +177,22 @@ function SearchResults({
     terms: typeof GLOSSARY;
   };
 }) {
-  const empty =
-    results.peptides.length === 0 && results.categories.length === 0 && results.terms.length === 0;
+  const empty = results.peptides.length === 0 && results.categories.length === 0 && results.terms.length === 0;
 
   if (empty) {
     return (
-      <p className="py-8 text-center text-sm text-ink-faint">
+      <p className="glass-subtle rounded-[20px] py-10 text-center text-sm text-ink-soft">
         No matches, try a peptide name, category, or glossary term.
       </p>
     );
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-7">
       {results.peptides.length > 0 && (
         <section className="space-y-3">
           <Eyebrow>Peptides</Eyebrow>
-          <div className="space-y-2.5">
+          <div className="grid gap-3 md:grid-cols-2">
             {results.peptides.map((p, i) => (
               <PeptideRow key={p.code} peptide={p} index={i} />
             ))}
@@ -211,7 +209,7 @@ function SearchResults({
                 key={c}
                 to="/library/$category"
                 params={{ category: categorySlug(c) }}
-                className="rounded-full border border-teal-300/60 bg-teal-tint px-3.5 py-2 font-mono text-xs font-medium text-teal-700"
+                className="pressable rounded-full border border-teal-400/25 bg-teal-tint px-4 py-2 text-xs font-semibold text-teal-300 hover:border-teal-400/60"
               >
                 {c}
               </Link>
@@ -223,11 +221,11 @@ function SearchResults({
       {results.terms.length > 0 && (
         <section className="space-y-3">
           <Eyebrow>Glossary</Eyebrow>
-          <div className="divide-y divide-line rounded-2xl border border-line bg-paper-raised px-3.5 shadow-sm">
+          <div className="glass-card divide-y divide-line/70 rounded-[22px] px-4">
             {results.terms.map((t) => (
-              <Link key={t.term} to="/glossary" search={{ term: t.term }} className="block py-3">
-                <span className="font-mono text-xs font-semibold text-teal-700">{t.term}</span>
-                <span className="mt-0.5 block text-xs leading-snug text-ink-soft">
+              <Link key={t.term} to="/glossary" search={{ term: t.term }} className="group block py-4">
+                <span className="font-display text-xl font-semibold text-teal-300">{t.term}</span>
+                <span className="mt-1 block text-xs leading-relaxed text-ink-soft group-hover:text-ink">
                   {t.definition}
                 </span>
               </Link>

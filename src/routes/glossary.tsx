@@ -71,13 +71,13 @@ function Glossary() {
 
   return (
     <TabShell eyebrow="Glossary">
-      <div className="space-y-5">
-        <div className="space-y-1">
-          <h1 className="font-display text-[28px] font-semibold text-ink">Glossary</h1>
-          <p className="text-sm text-ink-faint">Key terms, A to Z</p>
+      <div className="mx-auto w-full max-w-3xl space-y-6">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-[42px] font-medium leading-none tracking-[-0.025em] text-ink md:text-5xl">Glossary</h1>
+          <p className="text-sm text-ink-soft">Key terms, A to Z</p>
         </div>
 
-        <label className="flex items-center gap-2.5 rounded-2xl bg-paper-raised px-4 py-3.5 ring-1 ring-line/60 focus-within:ring-teal-400">
+        <label className="premium-input flex items-center gap-3 rounded-2xl px-4 py-3.5">
           <Search className="size-4 flex-none text-ink-faint" />
           <input
             type="search"
@@ -93,7 +93,7 @@ function Glossary() {
           <p className="py-8 text-center text-sm text-ink-faint">No terms match that search.</p>
         ) : (
           <>
-            <div className="divide-y divide-line rounded-[20px] bg-paper-raised ring-1 ring-line/60 px-4">
+            <div className="glass-card divide-y divide-line/70 rounded-[22px] px-5">
               {visible.map((t) => (
                 <div
                   key={t.term}

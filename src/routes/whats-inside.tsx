@@ -86,7 +86,7 @@ function WhatsInside() {
       <div className="space-y-6">
         <header className="space-y-3">
           <Eyebrow>Pharmacy reference</Eyebrow>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
+          <h1 className="font-display text-5xl font-medium leading-none tracking-[-0.03em] text-ink">
             What's actually in the bag.
           </h1>
           <p className="text-sm leading-relaxed text-ink-soft">
@@ -98,11 +98,11 @@ function WhatsInside() {
             alt="Glass medical vials beside an IV bag on a dark surface"
             width={1200}
             height={800}
-            className="aspect-[3/2] w-full rounded-2xl border border-line object-cover"
+            className="aspect-[3/2] w-full rounded-[26px] border border-line/60 object-cover shadow-glass"
           />
         </header>
 
-        <p className="flex gap-2 rounded-xl border border-line bg-paper-raised px-3.5 py-3 text-xs leading-relaxed text-ink-soft">
+        <p className="glass-subtle flex gap-2 rounded-[20px] px-4 py-3.5 text-xs leading-relaxed text-ink-soft">
           <ShieldAlert className="mt-0.5 size-4 shrink-0 text-coral-700" />
           <span>{PHARMACY_NOTE}</span>
         </p>
@@ -131,7 +131,7 @@ function WhatsInside() {
             ))}
           </div>
 
-          <label className="flex items-center gap-2 rounded-xl border border-line bg-paper-raised px-3 py-2.5">
+          <label className="premium-input flex items-center gap-3 rounded-2xl px-4 py-3.5">
             <Search className="size-4 shrink-0 text-ink-faint" />
             <input
               type="search"
@@ -212,7 +212,7 @@ function EmptyState() {
 function KitCard({ kit, open, onToggle }: { kit: IvKit; open: boolean; onToggle: () => void }) {
   const photo = vialPhoto(kit.slug);
   return (
-    <article className="animate-rise overflow-hidden rounded-2xl border border-line bg-paper-raised">
+    <article className="glass-card animate-rise overflow-hidden rounded-[20px]">
       <button
         type="button"
         onClick={onToggle}
@@ -305,7 +305,7 @@ function IngredientCard({
 }) {
   const photo = vialPhoto(ing.slug);
   return (
-    <article className="animate-rise overflow-hidden rounded-2xl border border-line bg-paper-raised">
+    <article className="glass-card animate-rise overflow-hidden rounded-[20px]">
       <button
         type="button"
         onClick={onToggle}

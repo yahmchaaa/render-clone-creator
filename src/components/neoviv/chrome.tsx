@@ -1,5 +1,5 @@
 import { Link, useRouter } from "@tanstack/react-router";
-import { Bookmark, ChevronLeft, FlaskConical, House, LibraryBig, Settings, Activity } from "lucide-react";
+import { Bookmark, ChevronLeft, House, LibraryBig, Settings, Activity } from "lucide-react";
 import type { ReactNode } from "react";
 import { DropIcon } from "./DropIcon";
 import { Button } from "@/components/ui/button";
@@ -11,11 +11,11 @@ export function Wordmark({ className }: { className?: string }) {
       to="/"
       aria-label="neoviv: home"
       className={cn(
-        "flex items-center gap-1.5 font-display text-lg font-bold tracking-normal text-ink",
+        "group flex items-center gap-2 font-display text-[26px] font-semibold leading-none tracking-[-0.02em] text-ink",
         className,
       )}
     >
-      <DropIcon className="h-4 w-3" />
+      <DropIcon className="h-[18px] w-[15px] transition-transform duration-300 group-hover:-translate-y-0.5" />
       neoviv
     </Link>
   );
@@ -30,21 +30,18 @@ const TABS = [
 
 export function TabBar() {
   return (
-    <nav
-      aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line/60 bg-paper/90 backdrop-blur"
-    >
-      <div className="mx-auto grid w-full max-w-md grid-cols-4 px-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2">
+    <nav aria-label="Primary" className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
+      <div className="glass-card pointer-events-auto mx-auto grid w-full max-w-md grid-cols-4 rounded-[22px] p-1.5 shadow-float">
         {TABS.map(({ to, label, icon: Icon, exact }) => (
           <Link
             key={to}
             to={to}
             activeOptions={{ exact }}
-            className="flex flex-col items-center gap-1 rounded-xl py-1.5 text-ink-faint transition-colors duration-200 active:scale-95"
-            activeProps={{ className: "text-teal-400" }}
+            className="group flex flex-col items-center gap-1 rounded-2xl px-1 py-2 text-ink-faint transition-all duration-200 hover:bg-muted/70 hover:text-ink active:scale-95"
+            activeProps={{ className: "bg-teal-tint text-teal-300 shadow-sm" }}
           >
-            <Icon className="size-[22px]" strokeWidth={1.6} />
-            <span className="text-[11px] font-medium">{label}</span>
+            <Icon className="size-[20px] transition-transform duration-200 group-hover:-translate-y-0.5" strokeWidth={1.65} />
+            <span className="text-[10px] font-semibold tracking-[-0.01em]">{label}</span>
           </Link>
         ))}
       </div>
@@ -52,28 +49,30 @@ export function TabBar() {
   );
 }
 
-/** Root tab screens: top app bar with wordmark + bottom tab bar. */
+/** Root tab screens: premium glass app bar, responsive canvas and floating tabs. */
 export function TabShell({ children, eyebrow }: { children: ReactNode; eyebrow?: string }) {
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/90 backdrop-blur">
-        <div className="flex items-center justify-between px-5 py-3">
+    <div className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col">
+      <header className="sticky top-0 z-40 border-b border-line/50 bg-paper/75 backdrop-blur-2xl">
+        <div className="flex items-center justify-between px-5 py-3.5 md:px-8 lg:px-10">
           <Wordmark />
-          <span className="flex items-center gap-2">
-            <Button asChild variant="ghost" size="icon"><Link to="/membership" aria-label="Settings"><Settings className="size-4" /></Link></Button>
-            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+          <span className="flex items-center gap-2.5">
+            <span className="hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-faint min-[380px]:block">
               {eyebrow ?? "Field guide"}
             </span>
+            <Button asChild variant="ghost" size="icon" className="rounded-full border border-line/60 bg-paper-raised/50 text-ink-soft hover:border-teal-400/40 hover:bg-teal-tint hover:text-teal-300">
+              <Link to="/membership" aria-label="Settings"><Settings className="size-4" strokeWidth={1.7} /></Link>
+            </Button>
           </span>
         </div>
       </header>
-      <main className="flex-1 px-5 pb-28 pt-5">{children}</main>
+      <main className="animate-page flex-1 px-5 pb-32 pt-6 md:px-8 md:pt-9 lg:px-10">{children}</main>
       <TabBar />
     </div>
   );
 }
 
-/** Detail/sub screens: back chevron + section label, no tab bar. */
+/** Detail/sub screens: quiet glass header and a generous reading canvas. */
 export function DetailShell({
   label,
   action,
@@ -85,18 +84,18 @@ export function DetailShell({
 }) {
   const router = useRouter();
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/90 backdrop-blur">
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center px-2 py-2">
+    <div className="mx-auto flex min-h-dvh w-full max-w-4xl flex-col">
+      <header className="sticky top-0 z-40 border-b border-line/50 bg-paper/75 backdrop-blur-2xl">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center px-3 py-2.5 md:px-6">
           <button
             type="button"
             onClick={() => router.history.back()}
-            className="flex items-center gap-0.5 justify-self-start rounded-lg px-2 py-1.5 text-sm font-medium text-ink-soft transition-colors hover:bg-muted"
+            className="pressable flex items-center gap-1 justify-self-start rounded-full px-2.5 py-2 text-sm font-semibold text-ink-soft hover:bg-muted hover:text-ink"
           >
-            <ChevronLeft className="size-4" />
+            <ChevronLeft className="size-4" strokeWidth={1.8} />
             Back
           </button>
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint">
+          <span className="max-w-40 truncate text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-faint sm:max-w-xs">
             {label}
           </span>
           <span className="flex items-center justify-end justify-self-end pr-1">
@@ -104,15 +103,14 @@ export function DetailShell({
           </span>
         </div>
       </header>
-      <main className="flex-1 px-5 pb-16 pt-4">{children}</main>
+      <main className="animate-page flex-1 px-5 pb-20 pt-6 md:px-8 md:pt-9">{children}</main>
     </div>
   );
 }
 
-/** Mono section eyebrow used across screens. */
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-ink-faint">
+    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-400">
       {children}
     </p>
   );
@@ -133,7 +131,7 @@ export function LoadMore({
     <button
       type="button"
       onClick={onLoadMore}
-      className="w-full rounded-xl border border-teal-300/60 bg-teal-tint px-3.5 py-3 font-mono text-xs font-medium text-teal-700 transition-colors hover:border-teal-400"
+      className="pressable w-full rounded-2xl border border-teal-400/25 bg-teal-tint/70 px-4 py-3.5 text-xs font-semibold text-teal-300 hover:border-teal-400/60 hover:bg-teal-tint"
     >
       Show more {label} · {remaining} remaining
     </button>

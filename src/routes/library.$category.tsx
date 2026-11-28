@@ -48,14 +48,14 @@ function CategoryList() {
   return (
     <DetailShell label="Library">
       <div className="space-y-5">
-        <img src={categoryImage(name)} alt="" width={960} height={600} className="h-44 w-full rounded-[20px] object-cover ring-1 ring-line/60" />
+        <img src={categoryImage(name)} alt="" width={960} height={600} className="h-52 w-full rounded-[26px] border border-line/60 object-cover shadow-glass md:h-72" />
         <div className="space-y-1">
           <Eyebrow>
             {peptides.length} {peptides.length === 1 ? "profile" : "profiles"}
           </Eyebrow>
-          <h1 className="font-display text-[28px] font-semibold text-ink">{name}</h1>
+          <h1 className="font-display text-[42px] font-medium leading-none tracking-[-0.025em] text-ink md:text-5xl">{name}</h1>
         </div>
-        <div className="space-y-2.5">
+        <div className="grid gap-3 md:grid-cols-2">
           {peptides.map((p, i) => (
             <PeptideRow key={p.code} peptide={p} index={i} />
           ))}
