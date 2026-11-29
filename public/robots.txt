@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://render-clone-creator.lovable.app/sitemap.xml

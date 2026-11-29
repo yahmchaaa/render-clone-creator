@@ -65,7 +65,7 @@ export const Route = createFileRoute("/infusions")({
           "Every IV drip on the US market, explained in plain language, search by ingredient, compare drips side by side, and see what each one does.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Infusions,

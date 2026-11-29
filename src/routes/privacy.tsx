@@ -71,7 +71,7 @@ export const Route = createFileRoute("/privacy")({
           "How neoviv handles your data: what we collect, what we never do, and how to delete your account.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Privacy,

@@ -1,3 +1,4 @@
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Eyebrow, LoadMore, TabShell } from "@/components/neoviv/chrome";
 import { usePaged } from "@/hooks/use-paged";
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/library/")({
         content: "Browse all peptide profiles by category.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Library,
@@ -57,6 +58,7 @@ function Library() {
         <p className="pt-2 text-center font-mono text-[11px] tracking-wide text-ink-faint">
           {PEPTIDES.length} peptide profiles · Updated {LAST_UPDATED}
         </p>
+        <div className="flex justify-center"><DisclaimerLine /></div>
       </div>
     </TabShell>
   );

@@ -80,7 +80,7 @@ export const Route = createFileRoute("/peptides")({
         content: "What each peptide is and how it may help, in plain language. Educational reference only, not medical advice.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Peptides,

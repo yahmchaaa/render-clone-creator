@@ -11,7 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { EDUCATIONAL_DISCLAIMER } from "@/lib/education";
 export const Route = createFileRoute("/membership")({
- head: () => ({ meta: [{title:"Settings and account: neoviv"},{name:"description",content:"Free access, educational safety information and neoviv account controls."},{property:"og:title",content:"Settings and account: neoviv"},{property:"og:description",content:"Free access, privacy and account controls."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}] }),
+ head: () => ({ meta: [{title:"Settings and account: neoviv"},{name:"description",content:"Free access, educational safety information and neoviv account controls."},{property:"og:title",content:"Settings and account: neoviv"},{property:"og:description",content:"Free access, privacy and account controls."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary_large_image"}] }),
  component: SettingsPage,
 });
 function SettingsPage() {

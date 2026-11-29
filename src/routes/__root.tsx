@@ -35,6 +35,12 @@ function NotFoundComponent() {
           >
             Go home
           </Link>
+          <Link
+            to="/peptides"
+            className="pressable ml-2 inline-flex items-center justify-center rounded-2xl border border-line/70 px-5 py-3 text-sm font-semibold text-foreground hover:border-teal-400/40"
+          >
+            Browse peptides
+          </Link>
         </div>
       </div>
     </div>
@@ -60,7 +66,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "A plain-language field guide to peptides: profiles, categories, and a glossary. Educational reference only, not medical advice.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:site_name", content: "neoviv" },
+      { property: "og:image", content: "https://render-clone-creator.lovable.app/og-image.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: "https://render-clone-creator.lovable.app/og-image.png" },
       { name: "theme-color", content: "#070D12" },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },

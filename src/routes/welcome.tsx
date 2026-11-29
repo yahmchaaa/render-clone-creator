@@ -16,7 +16,7 @@ export const Route = createFileRoute("/welcome")({
       { property: "og:title", content: "Welcome to neoviv" },
       { property: "og:description", content: "A free, plain-English field guide to peptides and infusions." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Welcome,

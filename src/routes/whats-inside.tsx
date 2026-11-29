@@ -1,3 +1,4 @@
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronDown, FlaskConical, Search, ShieldAlert } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -198,6 +199,7 @@ function WhatsInside() {
             )}
           </section>
         )}
+        <DisclaimerLine />
       </div>
     </DetailShell>
   );

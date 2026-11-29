@@ -1,3 +1,4 @@
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { DetailShell, Eyebrow } from "@/components/neoviv/chrome";
 import { PeptideRow } from "@/components/neoviv/PeptideRow";
@@ -11,15 +12,15 @@ export const Route = createFileRoute("/library/$category")({
     const category = CATEGORIES.find((c) => categorySlug(c) === params.category);
     return {
       meta: [
-        { title: `${category ?? "Category"} : neoviv` },
+        { title: `${category ?? "Category"}: neoviv` },
         {
           name: "description",
-          content: `Peptide profiles in ${category ?? "this category"} : educational reference only.`,
+          content: `Peptide profiles in ${category ?? "this category"}. Educational reference only.`,
         },
-        { property: "og:title", content: `${category ?? "Category"} : neoviv` },
+        { property: "og:title", content: `${category ?? "Category"}: neoviv` },
         { property: "og:description", content: `Explore ${category ?? "peptide"} profiles in the neoviv educational guide.` },
         { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },
@@ -36,7 +37,8 @@ function CategoryList() {
     return (
       <DetailShell label="Library">
         <div className="py-16 text-center">
-          <p className="text-sm text-ink-soft">That category doesn't exist.</p>
+          <h1 className="font-display text-3xl font-medium text-ink">Category not found</h1>
+          <p className="mt-2 text-sm text-ink-soft">That category doesn't exist.</p>
           <Link
             to="/library"
             className="mt-3 inline-block text-sm font-semibold text-teal-700 underline underline-offset-4"
@@ -51,7 +53,7 @@ function CategoryList() {
   return (
     <DetailShell label="Library">
       <div className="space-y-5">
-        <img src={categoryImage(name)} alt="" loading="lazy" decoding="async" width={960} height={600} className="h-52 w-full rounded-[26px] border border-line/60 object-cover shadow-glass md:h-72" />
+        <img src={categoryImage(name)} alt="" loading="eager" fetchPriority="high" decoding="async" width={960} height={600} className="h-52 w-full rounded-[26px] border border-line/60 object-cover shadow-glass md:h-72" />
         <div className="space-y-1">
           <Eyebrow>
             {peptides.length} {peptides.length === 1 ? "profile" : "profiles"}
@@ -64,6 +66,7 @@ function CategoryList() {
           ))}
         </div>
         <Pagination page={page} pages={pages} onChange={setPage} />
+        <DisclaimerLine />
       </div>
     </DetailShell>
   );

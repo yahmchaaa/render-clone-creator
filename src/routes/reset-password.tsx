@@ -14,7 +14,7 @@ export const Route = createFileRoute("/reset-password")({
       { property: "og:title", content: "Choose a new password: neoviv" },
       { property: "og:description", content: "Set a new password for your neoviv account." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ResetPassword,

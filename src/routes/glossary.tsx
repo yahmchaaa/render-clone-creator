@@ -27,7 +27,7 @@ export const Route = createFileRoute("/glossary")({
         content: "A–Z reference of peptide and research terms in plain language.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Glossary,

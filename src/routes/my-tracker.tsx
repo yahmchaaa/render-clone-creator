@@ -13,7 +13,7 @@ export const Route = createFileRoute("/my-tracker")({
       { property: "og:title", content: "My Tracker: neoviv" },
       { property: "og:description", content: "Your optional infusion history." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: MyTracker,

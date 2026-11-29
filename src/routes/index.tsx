@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
         content: "Plain-language peptide profiles, categories, and a glossary. Educational reference only, not medical advice.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,

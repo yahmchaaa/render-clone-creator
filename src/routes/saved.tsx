@@ -21,7 +21,7 @@ export const Route = createFileRoute("/saved")({
       { property: "og:title", content: "Saved: neoviv" },
       { property: "og:description", content: "Your bookmarked peptide profiles." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Saved,

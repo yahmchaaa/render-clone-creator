@@ -15,7 +15,7 @@ export const Route = createFileRoute("/profile")({
       { property: "og:title", content: "Your profile: neoviv" },
       { property: "og:description", content: "Your neoviv name and email." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Profile,

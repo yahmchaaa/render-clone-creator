@@ -27,21 +27,21 @@ export const Route = createFileRoute("/peptide/$code")({
           { property: "og:title", content: "Profile not found: neoviv" },
           { property: "og:description", content: "This peptide profile doesn't exist in the neoviv guide." },
           { property: "og:type", content: "website" },
-          { name: "twitter:card", content: "summary" },
+          { name: "twitter:card", content: "summary_large_image" },
         ],
       };
     }
     return {
       meta: [
-        { title: `${p.name} : neoviv` },
+        { title: `${p.name}: neoviv` },
         {
           name: "description",
           content: `${p.whatItIs} Educational reference only, not medical advice.`,
         },
-        { property: "og:title", content: `${p.name} : neoviv` },
+        { property: "og:title", content: `${p.name}: neoviv` },
         { property: "og:description", content: p.whatItIs },
         { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary" },
+        { name: "twitter:card", content: "summary_large_image" },
       ],
     };
   },

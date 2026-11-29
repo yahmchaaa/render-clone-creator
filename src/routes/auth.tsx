@@ -32,7 +32,7 @@ export const Route = createFileRoute("/auth")({
       { property: "og:title", content: "Sign in or sign up: neoviv" },
       { property: "og:description", content: "Create a free neoviv account to save favorites and keep your tracker in sync." },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,
