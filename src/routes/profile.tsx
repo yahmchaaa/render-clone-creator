@@ -1,3 +1,4 @@
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -66,6 +67,7 @@ function Profile() {
           </form>
         )}
         <Link to="/membership" className="block text-center text-sm font-semibold text-teal-400">Settings</Link>
+        <div className="flex justify-center"><DisclaimerLine /></div>
       </div>
     </DetailShell>
   );

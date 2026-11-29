@@ -1,3 +1,4 @@
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -82,6 +83,7 @@ function ResetPassword() {
             </button>
           </form>
         )}
+        <div className="flex justify-center"><DisclaimerLine /></div>
       </div>
     </DetailShell>
   );

@@ -1,3 +1,4 @@
+import { DisclaimerLine } from "@/components/neoviv/DisclaimerLine";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { Droplet, Loader2, SendHorizontal, X } from "lucide-react";
@@ -142,6 +143,7 @@ export function Droppy() {
               <SendHorizontal className="size-4" />
             </button>
           </form>
+          <div className="flex justify-center border-t border-line/60 px-3 py-1"><DisclaimerLine /></div>
         </section>
       )}
 
