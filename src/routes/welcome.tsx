@@ -33,6 +33,16 @@ function Welcome() {
   const { user, loading } = useAuth();
   const markSeen = () => window.localStorage.setItem(WELCOMED_KEY, "1");
 
+  // Once Welcome has been shown, Home opens normally, so the logo and
+  // "Start here" never bounce back to this screen.
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(WELCOMED_KEY, "1");
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+
   useEffect(() => {
     if (!loading && user) {
       markSeen();
