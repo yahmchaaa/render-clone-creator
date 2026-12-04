@@ -28,3 +28,11 @@
 - [x] Polish infusion/drip views and replace stacked promotions with one low-key Neoviv booking card
 - [x] Verify all routes at phone and desktop sizes, test existing rules, review build logs; do not publish
 - Note: app is live on TestFlight, published changes reach the build directly
+
+## Native iOS features
+
+- [x] Add Capacitor 8 Local Notifications, Share, and Haptics dependencies and web-safe helpers.
+- [x] Add native-only infusion reminder scheduling, pending-reminder list, and cancellation to My Tracker.
+- [x] Add native/web sharing to peptide profiles and expanded IV drip details.
+- [x] Add light haptics to bookmark toggles and bottom navigation.
+- [x] Test helper behavior, signed-in tracker persistence, sharing, and mobile web fallbacks.

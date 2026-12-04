@@ -22,3 +22,4 @@
 - On mobile/coarse-pointer devices, glass surfaces use opaque tokens without backdrop filters or fixed backgrounds; why: avoid Safari's costly offscreen compositing while retaining the desktop design.
 - Catalog = 40 core entries in data.ts + EXTENDED_PEPTIDES in src/lib/peptides-extended.ts; statuses FDA-Approved / Clinical / RUO / Not Reviewed (cosmetic, supplement, ex-US). Why: keeps one catalog shape and core codes stable.
 - Sitewide share image is public/og-image.png (1200x630) set in __root head; public/sitemap.xml lists public routes + every peptide code, regenerate when the catalog changes. Why: one default preview for every shared link.
+- Native integrations go through src/lib/native.ts and must check Capacitor.isNativePlatform(), with web sharing or no-op fallbacks; why: the same SSR site runs in browsers and the Capacitor shell.

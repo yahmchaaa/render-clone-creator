@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { DropIcon } from "./DropIcon";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { tapHaptic } from "@/lib/native";
 
 export function Wordmark({ className }: { className?: string }) {
   return (
@@ -36,6 +37,7 @@ export function TabBar() {
           <Link
             key={to}
             to={to}
+            onClick={() => void tapHaptic()}
             activeOptions={{ exact }}
             className="group flex flex-col items-center gap-1 rounded-2xl px-1 py-2 text-ink-faint transition-all duration-200 hover:bg-muted/70 hover:text-ink active:scale-95"
             activeProps={{ className: "bg-teal-tint text-teal-300 shadow-sm" }}

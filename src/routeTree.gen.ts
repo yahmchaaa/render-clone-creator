@@ -21,6 +21,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SavedRouteImport } from './routes/saved'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as WhatsInsideRouteImport } from './routes/whats-inside'
 import { Route as ApiDroppyRouteImport } from './routes/api/droppy'
@@ -88,6 +89,11 @@ const SavedRoute = SavedRouteImport.update({
   path: '/saved',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WelcomeRoute = WelcomeRouteImport.update({
   id: '/welcome',
   path: '/welcome',
@@ -132,6 +138,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
+  '/support': typeof SupportRoute
   '/welcome': typeof WelcomeRoute
   '/whats-inside': typeof WhatsInsideRoute
   '/api/droppy': typeof ApiDroppyRoute
@@ -151,6 +158,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
+  '/support': typeof SupportRoute
   '/welcome': typeof WelcomeRoute
   '/whats-inside': typeof WhatsInsideRoute
   '/api/droppy': typeof ApiDroppyRoute
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/reset-password': typeof ResetPasswordRoute
   '/saved': typeof SavedRoute
+  '/support': typeof SupportRoute
   '/welcome': typeof WelcomeRoute
   '/whats-inside': typeof WhatsInsideRoute
   '/api/droppy': typeof ApiDroppyRoute
@@ -194,6 +203,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/reset-password'
     | '/saved'
+    | '/support'
     | '/welcome'
     | '/whats-inside'
     | '/api/droppy'
@@ -213,6 +223,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/reset-password'
     | '/saved'
+    | '/support'
     | '/welcome'
     | '/whats-inside'
     | '/api/droppy'
@@ -233,6 +244,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/reset-password'
     | '/saved'
+    | '/support'
     | '/welcome'
     | '/whats-inside'
     | '/api/droppy'
@@ -254,6 +266,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SavedRoute: typeof SavedRoute
+  SupportRoute: typeof SupportRoute
   WelcomeRoute: typeof WelcomeRoute
   WhatsInsideRoute: typeof WhatsInsideRoute
   ApiDroppyRoute: typeof ApiDroppyRoute
@@ -346,6 +359,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SavedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/welcome': {
       id: '/welcome'
       path: '/welcome'
@@ -417,6 +437,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SavedRoute: SavedRoute,
+  SupportRoute: SupportRoute,
   WelcomeRoute: WelcomeRoute,
   WhatsInsideRoute: WhatsInsideRoute,
   ApiDroppyRoute: ApiDroppyRoute,

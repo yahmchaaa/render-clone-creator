@@ -11,6 +11,8 @@ import { profileFacts } from "@/lib/profile-facts";
 import { EDUCATIONAL_DISCLAIMER } from "@/lib/education";
 import { useSaved } from "@/lib/saved";
 import { BookingCard } from "@/components/neoviv/BookingCard";
+import { ShareButton } from "@/components/neoviv/ShareButton";
+import { summary } from "@/components/neoviv/PeptideCard";
 
 export const Route = createFileRoute("/peptide/$code")({
   head: ({ params }) => {
@@ -130,17 +132,24 @@ function PeptideDetail() {
     <DetailShell
       label={peptide.category}
       action={
-        <button
-          type="button"
-          onClick={() => toggle(peptide.code)}
-          aria-label={isSaved ? "Remove from saved" : "Save this profile"}
-          aria-pressed={isSaved}
-          className="flex size-9 items-center justify-center rounded-full text-teal-400 transition-colors hover:bg-teal-tint active:scale-90"
-        >
-          <span key={String(isSaved)} className="animate-pop flex">
-            {isSaved ? <BookmarkCheck className="size-5" /> : <Bookmark className="size-5" />}
-          </span>
-        </button>
+        <span className="flex items-center gap-0.5">
+          <ShareButton
+            title={`${peptide.name}: neoviv`}
+            text={summary(peptide.whatItIs)}
+            url={() => `${window.location.origin}/peptide/${encodeURIComponent(peptide.code)}`}
+          />
+          <button
+            type="button"
+            onClick={() => toggle(peptide.code)}
+            aria-label={isSaved ? "Remove from saved" : "Save this profile"}
+            aria-pressed={isSaved}
+            className="flex size-9 items-center justify-center rounded-full text-teal-400 transition-colors hover:bg-teal-tint active:scale-90"
+          >
+            <span key={String(isSaved)} className="animate-pop flex">
+              {isSaved ? <BookmarkCheck className="size-5" /> : <Bookmark className="size-5" />}
+            </span>
+          </button>
+        </span>
       }
     >
       <div className="space-y-6">

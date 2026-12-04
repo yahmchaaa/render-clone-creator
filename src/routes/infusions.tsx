@@ -34,6 +34,7 @@ import {
 import { cn } from "@/lib/utils";
 import { dripPhoto } from "@/lib/drip-photos";
 import { vialPhoto } from "@/lib/vial-photos";
+import { ShareButton } from "@/components/neoviv/ShareButton";
 
 /** A few real pharmacy vials as a teaser for the "what's inside" screen. */
 const PREVIEW_VIALS: string[] = [
@@ -258,6 +259,7 @@ function Infusions() {
                 return (
                   <article
                     key={d.slug}
+                    id={`drip-${d.slug}`}
                     style={{ animationDelay: `${Math.min(i, 5) * 60}ms` }}
                     className={cn(
                       "glass-card animate-rise rounded-[20px] transition-all",
@@ -373,6 +375,14 @@ function Infusions() {
                               </span>
                             ))}
                           </div>
+                        </div>
+                        <div className="flex justify-end border-t border-line/60 pt-2">
+                          <ShareButton
+                            showLabel
+                            title={`${d.name} IV infusion: neoviv`}
+                            text={d.tagline}
+                            url={() => `${window.location.origin}/infusions#drip-${d.slug}`}
+                          />
                         </div>
                       </div>
                     )}

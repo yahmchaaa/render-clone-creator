@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./auth";
+import { tapHaptic } from "./native";
 
 const KEY = "neoviv.saved.v1";
 const EVENT = "neoviv:saved-changed";
@@ -96,6 +97,7 @@ export function useSaved() {
         });
         return;
       }
+      void tapHaptic();
       const current = readLocal();
       const isSaved = current.includes(code);
       const next = isSaved ? current.filter((c) => c !== code) : [...current, code];
